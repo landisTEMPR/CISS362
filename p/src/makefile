@@ -1,6 +1,5 @@
 CXX      = g++
-# TODO: remove -Wno-unused-parameter once the stubs are filled in.
-CXXFLAGS = -std=c++17 -Wall -Wextra -Wno-unused-parameter -g
+CXXFLAGS = -std=c++17 -Wall -Wextra -g
 HEADERS  = todo.h STL_util.h DFA.h NFA.h Regex.h CFG.h PDA.h
 
 a.out: main.cpp $(HEADERS)

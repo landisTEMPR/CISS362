@@ -288,45 +288,57 @@ namespace std
     template < typename T, typename LESS >
     std::string to_string(const std::set< T > & x, const LESS & less)
     {
-        // TODO (optional): copy into a vector, std::sort with less, print.
-        (void) less;
-        return to_string(x);
+        std::vector< T > v(x.begin(), x.end());
+        std::sort(v.begin(), v.end(), less);
+        return container_to_string_(v, "{", "}");
     }
 
     template < typename T >
     std::string to_string(const std::unordered_set< T > & x)
     {
-        // NOTE: iteration order of an unordered_set is not fixed, so two
-        // EQUAL sets can print differently. That matters for hashing -- see
-        // hash< std::unordered_set< T > > below.
-        
-        
-        return container_to_string_(x, "{", "}");
+        // The iteration order of an unordered_set is not fixed, so two EQUAL
+        // sets can iterate differently. Sorting the element strings makes
+        // equal sets always print the same, which the hashes below rely on
+        // (including hashes of pairs/vectors that contain unordered_sets).
+        std::vector< std::string > v;
+        for (const auto & e : x) v.push_back(to_string(e));
+        std::sort(v.begin(), v.end());
+        return container_to_string_(v, "{", "}");
     }
 
     template < typename T, typename LESS >
     std::string to_string(const std::unordered_set< T > & x,
                           const LESS & less)
     {
-        // TODO (optional): copy into a vector, std::sort with less, print.
-        (void) less;
-        return to_string(x);
+        std::vector< T > v(x.begin(), x.end());
+        std::sort(v.begin(), v.end(), less);
+        return container_to_string_(v, "{", "}");
     }
 
     template < typename S, typename T >
     std::string to_string(const std::unordered_map< S, T > & x)
     {
-        // TODO: return "{k0:v0, k1:v1, ...}"
-        TODO("to_string(unordered_map)");
+        // "{k0:v0, k1:v1, ...}", sorted by string for the same reason as
+        // unordered_set.
+        std::vector< std::string > v;
+        for (const auto & kv : x)
+            v.push_back(to_string(kv.first) + ":" + to_string(kv.second));
+        std::sort(v.begin(), v.end());
+        return container_to_string_(v, "{", "}");
     }
 
     template < typename S, typename T, typename LESS >
     std::string to_string(const std::unordered_map< S, T > & x,
                           const LESS & less)
     {
-        // TODO (optional): same as above with keys ordered by less.
-        (void) less;
-        return to_string(x);
+        std::vector< std::pair< S, T > > v(x.begin(), x.end());
+        std::sort(v.begin(), v.end(),
+                  [&](const std::pair< S, T > & a, const std::pair< S, T > & b)
+                  { return less(a.first, b.first); });
+        std::vector< std::string > s;
+        for (const auto & kv : v)
+            s.push_back(to_string(kv.first) + ":" + to_string(kv.second));
+        return container_to_string_(s, "{", "}");
     }
 }
 
@@ -385,11 +397,9 @@ namespace std
     {
         size_t operator()(const std::unordered_set< T > & x) const
         {
-            // TODO: equal sets MUST get equal hashes. Two equal unordered_sets
-            // may iterate in different orders, so hashing to_string(x)
-            // directly is WRONG. Make it order-independent, e.g.
-            //   - sort the element strings before joining them, or
-            //   - sum the hashes of the elements.
+            // Equal sets MUST get equal hashes. This is safe because
+            // to_string(unordered_set) sorts the elements, so equal sets
+            // always produce the same string.
             return std::hash< std::string >{}(std::to_string(x));
         }
     };
@@ -399,7 +409,7 @@ namespace std
     {
         size_t operator()(const std::unordered_map< S, T > & x) const
         {
-            // TODO: same order-independence issue as unordered_set.
+            // Order-independent for the same reason as unordered_set.
             return std::hash< std::string >{}(std::to_string(x));
         }
     };
@@ -470,7 +480,9 @@ bool has(const T & X, const S & e)
 template < typename T >
 bool is_subset(const T & X, const T & Y)
 {
-    TODO("is_subset");
+    for (const auto & e : X)
+        if (!is_member(e, Y)) return false;
+    return true;
 }
 
 //-----------------------------------------------------------------------------
@@ -479,7 +491,8 @@ bool is_subset(const T & X, const T & Y)
 template < typename T >
 std::set< T > & operator|=(std::set< T > & X, const std::set< T > & Y)
 {
-    TODO("set union |= (std::set)");
+    if (&X != &Y) X.insert(Y.begin(), Y.end());
+    return X;
 }
 
 template < typename T >
@@ -493,7 +506,8 @@ template < typename T >
 std::unordered_set< T > & operator|=(std::unordered_set< T > & X,
                                      const std::unordered_set< T > & Y)
 {
-    TODO("set union |= (std::unordered_set)");
+    if (&X != &Y) X.insert(Y.begin(), Y.end());
+    return X;
 }
 
 template < typename T >
@@ -510,7 +524,12 @@ std::unordered_set< T > operator|(const std::unordered_set< T > & X,
 template < typename T >
 std::set< T > & operator&=(std::set< T > & X, const std::set< T > & Y)
 {
-    TODO("set intersection &= (std::set)");
+    for (auto p = X.begin(); p != X.end(); )
+    {
+        if (is_member(*p, Y)) ++p;
+        else p = X.erase(p);
+    }
+    return X;
 }
 
 template < typename T >
@@ -524,7 +543,12 @@ template < typename T >
 std::unordered_set< T > & operator&=(std::unordered_set< T > & X,
                                      const std::unordered_set< T > & Y)
 {
-    TODO("set intersection &= (std::unordered_set)");
+    for (auto p = X.begin(); p != X.end(); )
+    {
+        if (is_member(*p, Y)) ++p;
+        else p = X.erase(p);
+    }
+    return X;
 }
 
 template < typename T >
@@ -541,7 +565,9 @@ std::unordered_set< T > operator&(const std::unordered_set< T > & X,
 template < typename T >
 std::set< T > & operator-=(std::set< T > & X, const std::set< T > & Y)
 {
-    TODO("set difference -= (std::set)");
+    if (&X == &Y) { X.clear(); return X; }   // X - X; can't erase while iterating
+    for (const auto & e : Y) X.erase(e);
+    return X;
 }
 
 template < typename T >
@@ -555,7 +581,9 @@ template < typename T >
 std::unordered_set< T > & operator-=(std::unordered_set< T > & X,
                                      const std::unordered_set< T > & Y)
 {
-    TODO("set difference -= (std::unordered_set)");
+    if (&X == &Y) { X.clear(); return X; }   // X - X; can't erase while iterating
+    for (const auto & e : Y) X.erase(e);
+    return X;
 }
 
 template < typename T >
@@ -573,7 +601,11 @@ template < typename T0, typename T1 >
 std::set< std::pair< T0, T1 > > crossprod(const std::set< T0 > & X,
                                           const std::set< T1 > & Y)
 {
-    TODO("crossprod (std::set)");
+    std::set< std::pair< T0, T1 > > Z;
+    for (const auto & x : X)
+        for (const auto & y : Y)
+            Z.insert({x, y});
+    return Z;
 }
 
 template < typename T0, typename T1 >
@@ -581,23 +613,51 @@ std::unordered_set< std::pair< T0, T1 > > crossprod(
     const std::unordered_set< T0 > & X,
     const std::unordered_set< T1 > & Y)
 {
-    TODO("crossprod (std::unordered_set)");
+    std::unordered_set< std::pair< T0, T1 > > Z;
+    for (const auto & x : X)
+        for (const auto & y : Y)
+            Z.insert({x, y});
+    return Z;
 }
 
 //-----------------------------------------------------------------------------
 // Powerset
+//   Start with { {} }. For each x in X, add a copy of every subset so far
+//   with x added to it.
 //-----------------------------------------------------------------------------
 template < typename T >
 std::set< std::set< T > > powset(const std::set< T > & X)
 {
-    TODO("powset (std::set)");
+    std::set< std::set< T > > P;
+    P.insert(std::set< T >());
+    for (const auto & x : X)
+    {
+        auto old = P;
+        for (auto s : old)
+        {
+            s.insert(x);
+            P.insert(s);
+        }
+    }
+    return P;
 }
 
 template < typename T >
 std::unordered_set< std::unordered_set< T > > powset(
     const std::unordered_set< T > & X)
 {
-    TODO("powset (std::unordered_set)");
+    std::unordered_set< std::unordered_set< T > > P;
+    P.insert(std::unordered_set< T >());
+    for (const auto & x : X)
+    {
+        auto old = P;
+        for (auto s : old)
+        {
+            s.insert(x);
+            P.insert(s);
+        }
+    }
+    return P;
 }
 
 #endif
