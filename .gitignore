@@ -1,0 +1,11 @@
+# LaTeX build leftovers
+*.aux
+*.idx
+*.log
+
+# Output of the embedded python blocks
+*.py.out
+
+# Python bytecode
+__pycache__/
+*.pyc
