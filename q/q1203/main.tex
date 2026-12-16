@@ -1,0 +1,96 @@
+\input{thispreamble}
+
+Here's an example of the \LaTeX\ code to draw a state diagram:
+\begin{center}
+\begin{tikzpicture}[shorten >=1pt,node distance=2cm,auto,initial text=,
+                    >=triangle 60]
+\node[state,initial]                       (q_0)           {$q_0$};
+\node[state]                               (q_1) at (4, 0) {$q_1$};
+\node[state]                               (q_2) at (8, 0) {$q_2$};
+\node[state,accepting,double distance=2pt] (q_3) at (0,-4) {$q_3$};
+\node[state,accepting,double distance=2pt] (q_4) at (4,-4) {$q_4$};
+\node[state,accepting,double distance=2pt] (q_5) at (8,-4) {$q_5$};
+
+\path[->] (q_0) edge [bend left]  node {$a$} (q_1)
+          (q_0) edge              node {$b$} (q_3)
+          (q_1) edge [bend left]  node {$a$} (q_0)
+          (q_1) edge              node {$b$} (q_2)
+          (q_2) edge [loop right] node {$a$} ()
+          (q_2) edge              node {$b$} (q_5)
+          (q_5) edge [loop right] node {$a$} ()
+
+          (q_4) edge [bend left]  node {$b$} (q_5)
+          (q_5) edge [bend left]  node {$b$} (q_4)
+          (q_4) edge              node {$a$} (q_3)
+
+          (q_3) edge              node {$a$} (q_1)
+          (q_3) edge              node {$b$} (q_2)
+
+;
+\end{tikzpicture}
+\end{center}
+
+%------------------------------------------------------------------------------
+\nextq 
+Design a DFA $M$ such that $L(M) = \{a, ab\}$. 
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq Design a DFA $M$ such that $L(M) = \{b, ab\}$. 
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+Design a DFA $M$ such that $L(M) = \{w \in \Sigma^* \mid 
+w \text{ contains } ab \}$. 
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+Design a DFA $M$ such that $L(M) = \{w \in \Sigma^* \mid 
+w \text{ contains } abab \}$. 
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+Design a DFA $M$ such that $L(M) = \{w \in \Sigma^* \mid 
+w \text{ contains } abab \text{ or } baba \}$. 
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+Design a DFA $M$ such that $L(M) = \{a^nb \,|\, n \geq 0\}$. 
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\input{thispostamble}

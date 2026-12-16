@@ -1,0 +1,8 @@
+void test_my_dfa()
+{
+    auto M = handout_dfa();
+    check("M accepts bb", M({"b", "b"}));
+    check("minimize keeps 3 states", minimize(M).Q_set().size() == 3);
+}
+...
+run_test("my DFA", test_my_dfa);     // in main()

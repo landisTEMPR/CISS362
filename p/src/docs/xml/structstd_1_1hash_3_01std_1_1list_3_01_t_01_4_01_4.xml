@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1hash_3_01std_1_1list_3_01_t_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>std::hash&lt; std::list&lt; T &gt; &gt;</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structstd_1_1hash_3_01std_1_1list_3_01_t_01_4_01_4_1abd447f06cc9e2b134cb2314095b418b1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t std::hash&lt; std::list&lt; T &gt; &gt;::operator()</definition>
+        <argsstring>(const std::list&lt; T &gt; &amp;x) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>std::hash&lt; std::list&lt; T &gt; &gt;::operator()</qualifiedname>
+        <param>
+          <type>const std::list&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="432" column="16" bodyfile="STL_util.h" bodystart="432" bodyend="435"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="STL_util.h" line="430" column="5" bodyfile="STL_util.h" bodystart="431" bodyend="436"/>
+    <listofallmembers>
+      <member refid="structstd_1_1hash_3_01std_1_1list_3_01_t_01_4_01_4_1abd447f06cc9e2b134cb2314095b418b1" prot="public" virt="non-virtual"><scope>std::hash&lt; std::list&lt; T &gt; &gt;</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

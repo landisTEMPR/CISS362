@@ -1,0 +1,109 @@
+\doxysubsection{DFA.\+h File Reference}
+\hypertarget{_d_f_a_8h}{}\label{_d_f_a_8h}\index{DFA.h@{DFA.h}}
+
+
+Deterministic finite automata: the \doxylink{class_d_f_a}{DFA} class, complement, intersection (product construction) and minimization.  
+
+
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$stdexcept$>$}\newline
+{\ttfamily \+\#include $<$unordered\+\_\+set$>$}\newline
+{\ttfamily \+\#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \+\#include "{}STL\+\_\+util.\+h"{}}\newline
+\doxysubsubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_d_f_a}{DFA$<$ S, Q $>$}}
+\begin{DoxyCompactList}\small\item\em A deterministic finite automaton M = (Sigma, Q, q0, F, delta). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_d_f_a_8h_a16d258f18bf0724b630139c0b447feb2}\label{_d_f_a_8h_a16d258f18bf0724b630139c0b447feb2} 
+{\footnotesize template$<$typename S, typename Q$>$ }\\std::\+ostream \& {\bfseries operator$<$$<$} (std::\+ostream \&cout, const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ \&M)
+\begin{DoxyCompactList}\small\item\em Prints M.\+to\+\_\+string(). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q$>$ }\\\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ \doxymbox{\hyperlink{_d_f_a_8h_acb9baabee67a6cd5d34c701ce313aca3}{complement}} (const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ \&M)
+\begin{DoxyCompactList}\small\item\em Builds a \doxylink{class_d_f_a}{DFA} for the complement of L(\+M). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q1, typename Q2$>$ }\\\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, std::\+pair$<$ Q1, Q2 $>$ $>$ \doxymbox{\hyperlink{_d_f_a_8h_ac915f15668780b5ab2d2c9789ef9f7c3}{intersection}} (const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q1 $>$ \&M1, const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q2 $>$ \&M2)
+\begin{DoxyCompactList}\small\item\em Builds a \doxylink{class_d_f_a}{DFA} for L(\+M1) intersected with L(\+M2) (product construction). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q$>$ }\\\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, std::\+unordered\+\_\+set$<$ Q $>$ $>$ \doxymbox{\hyperlink{_d_f_a_8h_ab14dc1952f59b620eef1d05bc54a6c0d}{minimize}} (const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ \&M)
+\begin{DoxyCompactList}\small\item\em Builds the minimal \doxylink{class_d_f_a}{DFA} for L(\+M) (Moore\textquotesingle{}s partition refinement). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Deterministic finite automata: the \doxylink{class_d_f_a}{DFA} class, complement, intersection (product construction) and minimization. 
+
+
+
+\label{_d_f_a_8h_doc-func-members}
+\Hypertarget{_d_f_a_8h_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{_d_f_a_8h_acb9baabee67a6cd5d34c701ce313aca3}\index{DFA.h@{DFA.h}!complement@{complement}}
+\index{complement@{complement}!DFA.h@{DFA.h}}
+\doxyparagraph{\texorpdfstring{complement()}{complement()}}
+{\footnotesize\ttfamily \label{_d_f_a_8h_acb9baabee67a6cd5d34c701ce313aca3} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ complement (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ \&}]{M}{}\end{DoxyParamCaption})}
+
+
+
+Builds a \doxylink{class_d_f_a}{DFA} for the complement of L(\+M). 
+
+Same \doxylink{class_d_f_a}{DFA} with F\textquotesingle{} = Q -\/ F. This works only because delta is total: every word ends in exactly one state, so swapping accept and reject flips the answer for every word.
+
+
+\begin{DoxyParams}{Parameters}
+{\em M} & The \doxylink{class_d_f_a}{DFA}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A \doxylink{class_d_f_a}{DFA} that accepts exactly the words over Sigma that {\ttfamily M} rejects. 
+\end{DoxyReturn}
+\Hypertarget{_d_f_a_8h_ac915f15668780b5ab2d2c9789ef9f7c3}\index{DFA.h@{DFA.h}!intersection@{intersection}}
+\index{intersection@{intersection}!DFA.h@{DFA.h}}
+\doxyparagraph{\texorpdfstring{intersection()}{intersection()}}
+{\footnotesize\ttfamily \label{_d_f_a_8h_ac915f15668780b5ab2d2c9789ef9f7c3} 
+template$<$typename S, typename Q1, typename Q2$>$ \\
+\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, std::\+pair$<$ Q1, Q2 $>$ $>$ intersection (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q1 $>$ \&}]{M1}{, }\item[{const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q2 $>$ \&}]{M2}{}\end{DoxyParamCaption})}
+
+
+
+Builds a \doxylink{class_d_f_a}{DFA} for L(\+M1) intersected with L(\+M2) (product construction). 
+
+The new \doxylink{class_d_f_a}{DFA} runs {\ttfamily M1} and {\ttfamily M2} side by side. Its states are pairs (p, q), and (p, q) is final iff p is final in {\ttfamily M1} and q is final in {\ttfamily M2}. Only the pairs reachable from (q0\+\_\+1, q0\+\_\+2) are built.
+
+
+\begin{DoxyParams}{Parameters}
+{\em M1} & The first \doxylink{class_d_f_a}{DFA}. \\
+\hline
+{\em M2} & The second \doxylink{class_d_f_a}{DFA}. Must have the same alphabet as {\ttfamily M1}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A \doxylink{class_d_f_a}{DFA} whose states are pairs of states of {\ttfamily M1} and {\ttfamily M2}. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & if the alphabets differ. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{_d_f_a_8h_ab14dc1952f59b620eef1d05bc54a6c0d}\index{DFA.h@{DFA.h}!minimize@{minimize}}
+\index{minimize@{minimize}!DFA.h@{DFA.h}}
+\doxyparagraph{\texorpdfstring{minimize()}{minimize()}}
+{\footnotesize\ttfamily \label{_d_f_a_8h_ab14dc1952f59b620eef1d05bc54a6c0d} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, std::\+unordered\+\_\+set$<$ Q $>$ $>$ minimize (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ \&}]{M}{}\end{DoxyParamCaption})}
+
+
+
+Builds the minimal \doxylink{class_d_f_a}{DFA} for L(\+M) (Moore\textquotesingle{}s partition refinement). 
+
+First drops the states unreachable from q0. Then starts from the two classes F and Q -\/ F and splits classes until no two states in a class can be told apart by any word. Each state of the result is one class.
+
+
+\begin{DoxyParams}{Parameters}
+{\em M} & The \doxylink{class_d_f_a}{DFA}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The minimal \doxylink{class_d_f_a}{DFA} accepting L({\ttfamily M}). Each state is a set of states of {\ttfamily M} that behave the same on every word. 
+\end{DoxyReturn}

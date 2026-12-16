@@ -1,0 +1,1113 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex.fmt)
+ \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(thispreamble.tex
+(C:\Users\New User\texmf-yliow\tex/latex/yliow/preamble\myassignmentpreamble.te
+x
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrartcl
+.cls
+Document Class: scrartcl 2026/10/19 v3.49.3 KOMA-Script document class (article
+)
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrkbase
+.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrbase.
+sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile
+.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlfile
+-hook.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlogo.
+sty)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty)
+))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\tocbasic
+.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrsize1
+2pt.clo)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\typearea
+.sty)) (C:\Users\New User\texmf-yliow\tex/latex/yliow\myassignment.sty
+(C:\Users\New User\texmf-yliow\tex/latex/yliow\mymacro-new.sty
+(C:\Users\New User\texmf-yliow\tex/latex/yliow\useallpackages.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/marginnote\marginnot
+e.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.st
+y)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+For additional information on amsmath, use the `?' option.
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty))
+ (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty)
+ (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty)
+)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.st
+y))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amscls\amsthm.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/xpatch\xpatch.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-
+pdftex.def))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xp
+arse.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.st
+y))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mathtools.
+sty (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mhsetup.st
+y))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/lipsum\lipsum.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/l3keys2e\
+l3keys2e.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/lipsum\lipsum.ltd.te
+x))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/fancyvrb\fancyvrb.st
+y)
+
+Class scrartcl Warning: Usage of package `parskip' together
+(scrartcl)              with a KOMA-Script class is not recommended.
+(scrartcl)              I'd suggest to use option
+(scrartcl)              `parskip' with one of it's several values.
+(scrartcl)              Nevertheless, using requested
+(scrartcl)              package `parskip' on input line 28.
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/parskip\parskip.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.
+sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.st
+y)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.
+sty)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage.st
+y
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage2e.
+sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpagemod
+ern.sty) 
+))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/boxedminipage\boxedm
+inipage.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.st
+y)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.st
+y (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty)
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdef
+inekeys.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescap
+e.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexc
+mds.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarer
+r.sty)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty)
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.st
+y)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\get
+titlestring.sty))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringen
+c.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def)
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.st
+y)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintc
+alc.sty)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerun
+filecheck.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniq
+uecounter.sty)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/base\makeidx.sty)
+Writing index file main.idx
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics\color.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.c
+fg)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.
+def)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.l
+tx))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.st
+y
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.st
+y (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty)
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphic
+s.cfg)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.s
+ty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs
+.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+til-common.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfu
+til-latex.def)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfr
+cs.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.t
+ex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfco
+re.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfs
+ys.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eys.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eyslibraryfiltered.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+f.cfg)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-pdftex.def
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsys-common-pdf.def)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsyssoftpath.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pg
+fsysprotocol.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.c
+fg)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.l
+tx))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+core.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+ode.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathut
+il.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathpa
+rser.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.basic.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.trigonometric.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.random.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.comparison.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.base.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.round.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.misc.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfu
+nctions.integerarithmetics.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathca
+lc.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfl
+oat.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.co
+de.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepoints.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathconstruct.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathusage.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corescopes.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coregraphicstate.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coretransformations.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corequick.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreobjects.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepathprocessing.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corearrows.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreshade.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreimage.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coreexternal.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corelayers.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+coretransparency.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corepatterns.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgf
+corerdf.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uleshapes.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uleplot.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fcomp-version-0-65.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fcomp-version-1-18.sty))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/upquote\upquote.sty)
+ (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/xargs\xargs.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.te
+x
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.t
+ex)))) (C:\Users\New User\texmf-yliow\tex/latex/yliow/download\tobiShell.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\ti
+kz.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor
+.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkey
+s.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfk
+eys.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.c
+ode.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgff
+or.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz\tikz.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryplothandlers.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+ulematrix.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarytopaths.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/tikzmark\tikzlibrary
+tikzmark.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/tikzpagenodes\tikzpa
+genodes.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/ifoddpage\ifoddpage.
+sty))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarycalc.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.pathreplacing.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+uledecorations.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.pathreplacing.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryautomata.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryshapes.multipart.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shap
+es\pgflibraryshapes.multipart.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryarrows.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryarrows.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryfit.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+farrows.sty
+
+Package pgfarrows Warning: This package is obsolete. pgf.sty will load arrow ma
+nagement automatically on input line 17.
+
+)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pg
+fnodes.sty
+
+Package pgfnodes Warning: This package is obsolete. pgf.sty will load node mana
+gement automatically on input line 17.
+
+)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.st
+y
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+revision.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+ore.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfpl
+otssysgeneric.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfp
+lotslibrary.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+patib\pgfplotsoldpgfsupp_loader.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcom
+patib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsutil.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsliststructure.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsliststructureext.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsarray.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsmatrix.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\
+pgfplotstableshared.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststruc
+ture\pgfplotsdeque.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsbinary.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsbinary.data.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotsutil.verb.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfl
+ibrarypgfplots.surfshading.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfli
+brarypgfplots.surfshading.pgfsys-pdftex.def)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotscolormap.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfp
+lotscolor.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotss
+tackedplots.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsp
+lothandlers.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+eshplothandler.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsm
+eshplotimage.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+scaling.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsc
+oordprocessing.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+errorbars.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+markers.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotst
+icks.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.
+paths.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.pathmorphing.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.pathmorphing.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikz
+librarypgfplots.contourlua.code.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryplotmarks.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryplotmarks.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/circuitikz\circuitik
+z.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibraryarrows.meta.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarybending.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+ulebending.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmod
+ulenonlineartransformations.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgfl
+ibrarycurvilinear.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryfpu.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+.defines.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+utils.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+path.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+shapes.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+monopoles.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+bipoles.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+tripoles.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+quadpoles.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+multipoles.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+label.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+voltage.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+current.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/circuitikz\pgfcirc
+flow.tex))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries/circuits\tikzlibrarycircuits.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarydecorations.markings.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/deco
+rations\pgflibrarydecorations.markings.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries/circuits\tikzlibrarycircuits.logic.US.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries/circuits\tikzlibrarycircuits.logic.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shap
+es/circuits\pgflibraryshapes.gates.logic.US.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shap
+es/circuits\pgflibraryshapes.gates.logic.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryshapes.geometric.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shap
+es\pgflibraryshapes.geometric.code.tex))
+(C:\Users\New User\texmf-yliow\tex/latex/yliow/download\python.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/graphics\lscape.sty)
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/mathpartir\mathparti
+r.sty) (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/ulem\ulem.sty
+) (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/cancel\cancel.sty)
+ (C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/comment\comment.sty
+Excluding comment 'comment')
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\centernot.s
+ty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/mleftright\mleftri
+ght.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/tikz-cd\tikz-cd.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/tikz-cd\tikzlibraryc
+d.code.tex
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibrarymatrix.code.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/
+tikz/libraries\tikzlibraryquotes.code.tex)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/currfile\currfile.st
+y
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/filehook\filehook.st
+y
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/filehook\filehook-20
+20.sty)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pythontex\pythontex.
+sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/fvextra\fvextra.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/lineno\lineno.sty))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/xstring\xstring.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/generic/xstring\xstring.te
+x))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/pgfopts\pgfopts.sty)
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/newfloat\newfloat.st
+y)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.st
+y
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.st
+y)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cf
+g))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(C:\Users\New User\texmf-yliow\tex/latex/yliow\mymath.sty)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlayer
+-scrpage.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/koma-script\scrlayer
+.sty)) (C:\Users\New User\texmf-yliow\tex/latex/yliow\headerfooter.tex
+
+Package scrlayer-scrpage Warning: replacing deprecated \clearscrheadfoot by
+(scrlayer-scrpage)                \clearpairofpagestyles on input line 12.
+
+) (C:\Users\New User\texmf-yliow\tex/latex/yliow\myverbatim.tex
+(C:\Users\New User\texmf-yliow\tex/latex/yliow/download\atbeginend.sty))
+(C:\Users\New User\texmf-yliow\tex/latex/yliow\mylist.tex)
+(C:\Users\New User\texmf-yliow\tex/latex/yliow\myhyperref.tex
+
+Package hyperref Warning: Option `bookmarks' has already been used,
+(hyperref)                setting the option has no effect on input line 25.
+
+) (C:\Users\New User\texmf-yliow\tex/latex/yliow\mypython.tex
+Special comment 'python0')
+(C:\Users\New User\texmf-yliow\tex/latex/yliow\typewriter-cmtt.tex)))
+(C:\Users\New User\texmf-yliow\tex/latex/yliow\fix-old-font-command.tex))
+(C:\Users\New User\texmf-yliow\tex/latex/yliow/author\yliow.tex)
+(C:\Users\New User\texmf-yliow\tex/latex/yliow/course\ciss362.tex)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\pifont.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\upzd.fd)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\upsy.fd))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/environ\environ.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/trimspaces\trimspace
+s.sty)))
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/bookmark\bookmark.st
+y
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/bookmark\bkm-pdftex.
+def))
+
+LaTeX Warning: Unused global option(s):
+    [openany,chapterprefix].
+
+(main.aux)
+Couldn't patch \deferred@thm@head!
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf
+.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopd
+f-base.sty
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sy
+s.cfg))
+
+Package pgfplots Warning: running in backwards compatibility mode (unsuitable t
+ick labels; missing features). Consider writing \pgfplotsset{compat=1.18} into 
+your preamble.
+ on input line 5.
+
+No file pythontex-files-main/main.pytxmcr.
+Run PythonTeX to create it.
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty)
+Underfull \hbox (badness 10000) in paragraph at lines 6--7
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 17.
+
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd)
+(C:\Users\New User\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd)
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 17.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 17.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 17.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 17.
+
+[1{C:/Users/New User/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 82.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 82.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 82.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 82.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 82.
+
+[2]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 91.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 91.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 91.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 91.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 91.
+
+[3]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 149.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 149.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 149.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 149.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 149.
+
+[4]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 196.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 196.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 196.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 196.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 196.
+
+[5]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 215.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 215.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 215.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 215.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 215.
+
+[6]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 267.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 267.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 267.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 267.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 267.
+
+[7]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 306.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 306.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 306.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 306.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 306.
+
+[8]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 335.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 335.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 335.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 335.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 335.
+
+[9] (q1.tex
+Underfull \hbox (badness 10000) in paragraph at lines 14--16
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 58.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 58.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 58.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 58.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 58.
+
+[10])
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 349.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 349.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 349.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 349.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 349.
+
+[11]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 369.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 369.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 369.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 369.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 369.
+
+[12]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 385.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 385.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 385.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 385.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 385.
+
+[13] (q3.tex
+Underfull \hbox (badness 10000) in paragraph at lines 11--15
+
+)
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 412.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 412.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 412.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 412.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 412.
+
+[14]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 448.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 448.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 448.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 448.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 448.
+
+[15] (q4.tex)
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+[16]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 468.
+
+[17]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 494.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 494.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 494.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 494.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 494.
+
+[18]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 558.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 558.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 558.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 558.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 558.
+
+[19]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 566.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 566.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 566.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 566.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 566.
+
+[20]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 576.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 576.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 576.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 576.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 576.
+
+[21] (q5.tex)
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 593.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 593.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 593.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 593.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 593.
+
+[22]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 608.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 608.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 608.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 608.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 608.
+
+[23]
+Overfull \hbox (5.18745pt too wide) in paragraph at lines 616--619
+[]\OT1/cmr/m/n/12 Implement [][]\OT1/cmtt/m/n/12 is_palindrome(const std::strin
+g &) []\OT1/cmr/m/n/12 us-ing the bet-ter palin-drome
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 621.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 621.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 621.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 621.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/scsl' undefined
+(Font)              using `OT1/cmr/m/sc' instead on input line 621.
+
+[24] 
+enddocument/afterlastpage (AED): lastpage setting LastPage.
+(main.aux) )
+(see the transcript file for additional information)<C:/Users/New User/AppData/
+Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/New U
+ser/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmcsc10.pfb><C
+:/Users/New User/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
+mex10.pfb><C:/Users/New User/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
+msfonts/cm/cmmi12.pfb><C:/Users/New User/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/amsfonts/cm/cmmi8.pfb><C:/Users/New User/AppData/Local/Programs/MiKT
+eX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/New User/AppData/Local/Pr
+ograms/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/New User/AppDat
+a/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/New
+ User/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C
+:/Users/New User/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/c
+mti12.pfb><C:/Users/New User/AppData/Local/Programs/MiKTeX/fonts/type1/public/a
+msfonts/cm/cmtt10.pfb><C:/Users/New User/AppData/Local/Programs/MiKTeX/fonts/ty
+pe1/public/amsfonts/cm/cmtt12.pfb><C:/Users/New User/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/amsfonts/cm/cmtt8.pfb><C:/Users/New User/AppData/Local/P
+rograms/MiKTeX/fonts/type1/public/amsfonts/symbols/msam10.pfb>
+Output written on main.pdf (24 pages, 225061 bytes).
+Transcript written on main.log.
+pdflatex: major issue: So far, you have not checked for MiKTeX updates.

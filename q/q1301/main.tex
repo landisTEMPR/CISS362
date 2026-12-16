@@ -1,0 +1,123 @@
+\input{thispreamble}
+
+\newcommand\xxx{\underline{\,\hspace{2in}\,}}
+\newcommand\yyy{\underline{\,\hspace{.5in}\,}}
+
+The following CFG, $G_1$,
+has variables $S, T, U$ ($S$ is the start variable), 
+and terminals $a, b, c, d$:
+\begin{align*}
+S &\rightarrow TU    & & \text{(1)} \\
+S &\rightarrow \ep   & & \text{(2)} \\
+T &\rightarrow aTbb  & & \text{(3)} \\
+T &\rightarrow \ep   & & \text{(4)} \\
+U &\rightarrow cUdd  & & \text{(5)} \\
+U &\rightarrow \ep   & & \text{(6)}
+\end{align*}
+
+%------------------------------------------------------------------------------
+\nextq
+\tf: $\ep \in L(G_1)$
+
+\ANSWER
+\begin{answerlong}
+T
+\end{answerlong}
+(The above might be incorrect.)
+
+%------------------------------------------------------------------------------
+\nextq
+\tf: $a \in L(G_1)$
+
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+\tf: $abb \in L(G_1)$
+
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+\tf: $abbccdddd \in L(G_1)$
+
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+\tf: $abbcddcdd \in L(G_1)$
+
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+Complete the following derivation 
+to produce \textred{\textso{$a^2 b$}} $ab^2$,
+using one production rule of $G_1$ at a time.
+
+\ANSWER
+\begin{answerlong}
+\begin{align*}
+S 
+&\implies TU & & \text{by (1)} \\
+&\implies ?  & & \text{by ?} \\
+&\hspace{1cm} = ab^2
+\end{align*}
+\end{answerlong}
+(The first line might be incorrect. Add more lines if necessary.)
+
+%------------------------------------------------------------------------------
+\nextq
+Write down two different derivations of $\ep$ for $G_1$:
+
+\ANSWER
+\begin{answerlong}
+\begin{align*}
+S 
+&\implies TU & & \text{by (1)} \\ 
+&\implies ?  & & \text{by ?} \\
+&\hspace{1cm} = \ep
+\end{align*}
+and
+\begin{align*}
+S 
+&\implies TU & & \text{by (1)} \\ 
+&\implies ?  & & \text{by ?} \\
+&\hspace{1cm} = \ep
+\end{align*}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+\tf: If $G_2$ is the CFG $S \rightarrow aS\mid \ep$, then 
+$L(G_2)= \{a^n\mid n \geq 0\}$.
+
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+\tf: If $G_3$ is the CFG $S \rightarrow Sb^2\mid a$, then 
+$L(G_3)= \{ab^n\mid n \geq 0\}$.
+
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\input{thispostamble}

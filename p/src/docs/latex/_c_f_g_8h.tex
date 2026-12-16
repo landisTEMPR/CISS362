@@ -1,0 +1,62 @@
+\doxysubsection{CFG.\+h File Reference}
+\hypertarget{_c_f_g_8h}{}\label{_c_f_g_8h}\index{CFG.h@{CFG.h}}
+
+
+Context-\/free grammars: the \doxylink{class_c_f_g}{CFG} class, the Chomsky Normal Form check, and the CYK membership algorithm.  
+
+
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$stdexcept$>$}\newline
+{\ttfamily \+\#include $<$unordered\+\_\+set$>$}\newline
+{\ttfamily \+\#include "{}STL\+\_\+util.\+h"{}}\newline
+\doxysubsubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_c_f_g}{CFG$<$ X $>$}}
+\begin{DoxyCompactList}\small\item\em A context-\/free grammar G = (V, T, R, start). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_c_f_g_8h_a68006c4d3a57e93b1ab0f5501014dee5}\label{_c_f_g_8h_a68006c4d3a57e93b1ab0f5501014dee5} 
+{\footnotesize template$<$typename X$>$ }\\std::\+ostream \& {\bfseries operator$<$$<$} (std::\+ostream \&cout, const \doxymbox{\hyperlink{class_c_f_g}{CFG}}$<$ X $>$ \&G)
+\begin{DoxyCompactList}\small\item\em Prints G.\+to\+\_\+string(). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename X$>$ }\\bool \doxymbox{\hyperlink{_c_f_g_8h_a3d14a7ed2853f7750e782d7ab524d149}{cyk}} (const \doxymbox{\hyperlink{class_c_f_g}{CFG}}$<$ X $>$ \&G, const std::\+vector$<$ X $>$ \&w)
+\begin{DoxyCompactList}\small\item\em Decides whether a grammar generates a word (CYK algorithm). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Context-\/free grammars: the \doxylink{class_c_f_g}{CFG} class, the Chomsky Normal Form check, and the CYK membership algorithm. 
+
+
+
+\label{_c_f_g_8h_doc-func-members}
+\Hypertarget{_c_f_g_8h_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{_c_f_g_8h_a3d14a7ed2853f7750e782d7ab524d149}\index{CFG.h@{CFG.h}!cyk@{cyk}}
+\index{cyk@{cyk}!CFG.h@{CFG.h}}
+\doxyparagraph{\texorpdfstring{cyk()}{cyk()}}
+{\footnotesize\ttfamily \label{_c_f_g_8h_a3d14a7ed2853f7750e782d7ab524d149} 
+template$<$typename X$>$ \\
+bool cyk (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_c_f_g}{CFG}}$<$ X $>$ \&}]{G}{, }\item[{const std::\+vector$<$ X $>$ \&}]{w}{}\end{DoxyParamCaption})}
+
+
+
+Decides whether a grammar generates a word (CYK algorithm). 
+
+Dynamic programming over substrings: table\+[i]\+[j] is the set of variables that generate w\+[i..j]. Runs in O(n\texorpdfstring{$^\wedge$}{\string^}3 \texorpdfstring{$\vert$}{|}\+R\texorpdfstring{$\vert$}{|}) time for a word of length n.
+
+
+\begin{DoxyParams}{Parameters}
+{\em G} & The grammar. Must be in Chomsky Normal Form. \\
+\hline
+{\em w} & The word, as a list of terminals. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True iff {\ttfamily G} generates {\ttfamily w}. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & if {\ttfamily G} is not in Chomsky Normal Form. \\
+\hline
+\end{DoxyExceptions}

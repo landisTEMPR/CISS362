@@ -1,0 +1,498 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_n_f_a_8h" kind="file" language="C++">
+    <compoundname>NFA.h</compoundname>
+    <includes local="no">vector</includes>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">unordered_set</includes>
+    <includes local="no">unordered_map</includes>
+    <includes refid="_s_t_l__util_8h" local="yes">STL_util.h</includes>
+    <includes refid="_d_f_a_8h" local="yes">DFA.h</includes>
+    <includedby refid="_regex_8h" local="yes">Regex.h</includedby>
+    <incdepgraph>
+      <node id="14">
+        <label>DFA.h</label>
+        <link refid="_d_f_a_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>NFA.h</label>
+        <link refid="_n_f_a_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>STL_util.h</label>
+        <link refid="_s_t_l__util_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>todo.h</label>
+        <link refid="todo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>algorithm</label>
+      </node>
+      <node id="10">
+        <label>deque</label>
+      </node>
+      <node id="7">
+        <label>iostream</label>
+      </node>
+      <node id="9">
+        <label>list</label>
+      </node>
+      <node id="11">
+        <label>set</label>
+      </node>
+      <node id="3">
+        <label>stdexcept</label>
+      </node>
+      <node id="8">
+        <label>string</label>
+      </node>
+      <node id="5">
+        <label>unordered_map</label>
+      </node>
+      <node id="4">
+        <label>unordered_set</label>
+      </node>
+      <node id="2">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>NFA.h</label>
+        <link refid="_n_f_a_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>Regex.h</label>
+        <link refid="_regex_8h"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="class_n_f_a" prot="public">NFA</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_n_f_a_8h_1a30b9061d1c44e64bca03079d21bb28b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;cout, const NFA&lt; S, Q &gt; &amp;N)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>cout</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N</declname>
+        </param>
+        <briefdescription>
+<para>Prints N.to_string(). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="185" column="1" bodyfile="NFA.h" bodystart="185" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="_n_f_a_8h_1a5b531d14545d9875c1d35ce7eb31a898" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type>std::unordered_set&lt; std::pair&lt; int, Q &gt; &gt;</type>
+        <definition>std::unordered_set&lt; std::pair&lt; int, Q &gt; &gt; tag_states_</definition>
+        <argsstring>(int tag, const std::unordered_set&lt; Q &gt; &amp;X)</argsstring>
+        <name>tag_states_</name>
+        <param>
+          <type>int</type>
+          <declname>tag</declname>
+        </param>
+        <param>
+          <type>const std::unordered_set&lt; Q &gt; &amp;</type>
+          <declname>X</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="202" column="20" bodyfile="NFA.h" bodystart="202" bodyend="208"/>
+      </memberdef>
+      <memberdef kind="function" id="_n_f_a_8h_1a8f8891ff133a9ac55cddf440333c9660" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void copy_tagged_</definition>
+        <argsstring>(const NFA&lt; S, Q &gt; &amp;N, int tag, std::unordered_set&lt; std::pair&lt; int, Q &gt; &gt; &amp;states, typename NFA&lt; S, std::pair&lt; int, Q &gt; &gt;::Delta_t &amp;delta)</argsstring>
+        <name>copy_tagged_</name>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N</declname>
+        </param>
+        <param>
+          <type>int</type>
+          <declname>tag</declname>
+        </param>
+        <param>
+          <type>std::unordered_set&lt; std::pair&lt; int, Q &gt; &gt; &amp;</type>
+          <declname>states</declname>
+        </param>
+        <param>
+          <type>typename <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, std::pair&lt; int, Q &gt; &gt;::Delta_t &amp;</type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="212" column="6" bodyfile="NFA.h" bodystart="212" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="_n_f_a_8h_1a89d129746d6f404a61faebad96908a28" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type>void</type>
+        <definition>void check_same_epsilon_</definition>
+        <argsstring>(const NFA&lt; S, Q &gt; &amp;N1, const NFA&lt; S, Q &gt; &amp;N2)</argsstring>
+        <name>check_same_epsilon_</name>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N1</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N2</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="223" column="6" bodyfile="NFA.h" bodystart="223" bodyend="227"/>
+      </memberdef>
+      <memberdef kind="function" id="_n_f_a_8h_1afbd777858fc338bc8df327c39dbaa6dc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, std::pair&lt; int, Q &gt; &gt;</type>
+        <definition>NFA&lt; S, std::pair&lt; int, Q &gt; &gt; nfa_union</definition>
+        <argsstring>(const NFA&lt; S, Q &gt; &amp;N1, const NFA&lt; S, Q &gt; &amp;N2)</argsstring>
+        <name>nfa_union</name>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N1</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N2</declname>
+        </param>
+        <briefdescription>
+<para>Builds an <ref refid="class_n_f_a" kindref="compound">NFA</ref> for L(N1) union L(N2). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Adds a new start state (0, Q{}) with epsilon-moves to both old start states. States of <computeroutput>N1</computeroutput> are tagged (1, q) and states of <computeroutput>N2</computeroutput> are tagged (2, q), so the two NFAs may reuse state names.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>N1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first <ref refid="class_n_f_a" kindref="compound">NFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>N2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second <ref refid="class_n_f_a" kindref="compound">NFA</ref>. Must use the same epsilon as <computeroutput>N1</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An <ref refid="class_n_f_a" kindref="compound">NFA</ref> over the union of the two alphabets. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the NFAs use different epsilons. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="241" column="5" bodyfile="NFA.h" bodystart="241" bodyend="260"/>
+      </memberdef>
+      <memberdef kind="function" id="_n_f_a_8h_1a34d955a432149ec6d1062199cd0068db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, std::pair&lt; int, Q &gt; &gt;</type>
+        <definition>NFA&lt; S, std::pair&lt; int, Q &gt; &gt; nfa_concat</definition>
+        <argsstring>(const NFA&lt; S, Q &gt; &amp;N1, const NFA&lt; S, Q &gt; &amp;N2)</argsstring>
+        <name>nfa_concat</name>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N1</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N2</declname>
+        </param>
+        <briefdescription>
+<para>Builds an <ref refid="class_n_f_a" kindref="compound">NFA</ref> for the concatenation L(N1)L(N2). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Adds epsilon-moves from every final state of <computeroutput>N1</computeroutput> to the start state of <computeroutput>N2</computeroutput>. Only <computeroutput>N2&apos;s</computeroutput> final states stay final.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>N1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first <ref refid="class_n_f_a" kindref="compound">NFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>N2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second <ref refid="class_n_f_a" kindref="compound">NFA</ref>. Must use the same epsilon as <computeroutput>N1</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An <ref refid="class_n_f_a" kindref="compound">NFA</ref> with states tagged (1, q) and (2, q). </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the NFAs use different epsilons. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="273" column="5" bodyfile="NFA.h" bodystart="273" bodyend="290"/>
+      </memberdef>
+      <memberdef kind="function" id="_n_f_a_8h_1a6c6c3a9fd80af359860dc200929d2d5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, std::pair&lt; int, Q &gt; &gt;</type>
+        <definition>NFA&lt; S, std::pair&lt; int, Q &gt; &gt; nfa_star</definition>
+        <argsstring>(const NFA&lt; S, Q &gt; &amp;N)</argsstring>
+        <name>nfa_star</name>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N</declname>
+        </param>
+        <briefdescription>
+<para>Builds an <ref refid="class_n_f_a" kindref="compound">NFA</ref> for the Kleene star L(N)*. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Adds a new start state (0, Q{}) that is also final, so the empty word is accepted, with an epsilon-move to the old start. Every old final state gets an epsilon-move back to the old start, so the <ref refid="class_n_f_a" kindref="compound">NFA</ref> can loop.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="class_n_f_a" kindref="compound">NFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An <ref refid="class_n_f_a" kindref="compound">NFA</ref> with states tagged (0, Q{}) and (1, q). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="303" column="5" bodyfile="NFA.h" bodystart="303" bodyend="321"/>
+      </memberdef>
+      <memberdef kind="function" id="_n_f_a_8h_1a76d9e86b73fdf4e4137ea694c27df65f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt;</type>
+        <definition>NFA&lt; S, Q &gt; to_NFA</definition>
+        <argsstring>(const DFA&lt; S, Q &gt; &amp;M, const S &amp;epsilon)</argsstring>
+        <name>to_NFA</name>
+        <param>
+          <type>const <ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>M</declname>
+        </param>
+        <param>
+          <type>const S &amp;</type>
+          <declname>epsilon</declname>
+        </param>
+        <briefdescription>
+<para>Converts a <ref refid="class_d_f_a" kindref="compound">DFA</ref> to an equivalent <ref refid="class_n_f_a" kindref="compound">NFA</ref>. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>M</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="class_d_f_a" kindref="compound">DFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>epsilon</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value the <ref refid="class_n_f_a" kindref="compound">NFA</ref> uses for epsilon. Must not be in Sigma. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An <ref refid="class_n_f_a" kindref="compound">NFA</ref> with the same states, where delta&apos;(q, a) = { delta(q, a) }. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="334" column="5" bodyfile="NFA.h" bodystart="334" bodyend="339"/>
+      </memberdef>
+      <memberdef kind="function" id="_n_f_a_8h_1ad636894b3e2f16c0848db9deab63bf80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, std::unordered_set&lt; Q &gt; &gt;</type>
+        <definition>DFA&lt; S, std::unordered_set&lt; Q &gt; &gt; to_DFA</definition>
+        <argsstring>(const NFA&lt; S, Q &gt; &amp;N)</argsstring>
+        <name>to_DFA</name>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N</declname>
+        </param>
+        <briefdescription>
+<para>Converts an <ref refid="class_n_f_a" kindref="compound">NFA</ref> to an equivalent <ref refid="class_d_f_a" kindref="compound">DFA</ref> (subset construction). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Each <ref refid="class_d_f_a" kindref="compound">DFA</ref> state is a set of <ref refid="class_n_f_a" kindref="compound">NFA</ref> states: every state the <ref refid="class_n_f_a" kindref="compound">NFA</ref> could be in after reading the same input. Starts from eclose({q0}) and builds only the subsets reachable from it. A subset is final iff it contains a final state of <computeroutput>N</computeroutput>. The empty set appears as a dead state when needed, so delta is total.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="class_n_f_a" kindref="compound">NFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A <ref refid="class_d_f_a" kindref="compound">DFA</ref> whose states are sets of states of <computeroutput>N</computeroutput>. In the worst case it has 2^|Q| states. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="357" column="5" bodyfile="NFA.h" bodystart="357" bodyend="380"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Nondeterministic finite automata with epsilon-moves: the <ref refid="class_n_f_a" kindref="compound">NFA</ref> class, union, concatenation, star, and conversion to and from DFAs. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="NFA.h"/>
+  </compounddef>
+</doxygen>

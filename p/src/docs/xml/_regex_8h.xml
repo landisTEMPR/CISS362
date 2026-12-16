@@ -1,0 +1,267 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_regex_8h" kind="file" language="C++">
+    <compoundname>Regex.h</compoundname>
+    <includes local="no">functional</includes>
+    <includes local="no">map</includes>
+    <includes local="no">memory</includes>
+    <includes local="no">vector</includes>
+    <includes refid="_s_t_l__util_8h" local="yes">STL_util.h</includes>
+    <includes refid="_n_f_a_8h" local="yes">NFA.h</includes>
+    <incdepgraph>
+      <node id="18">
+        <label>DFA.h</label>
+        <link refid="_d_f_a_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>NFA.h</label>
+        <link refid="_n_f_a_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>Regex.h</label>
+        <link refid="_regex_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>STL_util.h</label>
+        <link refid="_s_t_l__util_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>todo.h</label>
+        <link refid="todo_8h"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="14">
+        <label>algorithm</label>
+      </node>
+      <node id="10">
+        <label>deque</label>
+      </node>
+      <node id="2">
+        <label>functional</label>
+      </node>
+      <node id="7">
+        <label>iostream</label>
+      </node>
+      <node id="9">
+        <label>list</label>
+      </node>
+      <node id="3">
+        <label>map</label>
+      </node>
+      <node id="4">
+        <label>memory</label>
+      </node>
+      <node id="11">
+        <label>set</label>
+      </node>
+      <node id="16">
+        <label>stdexcept</label>
+      </node>
+      <node id="8">
+        <label>string</label>
+      </node>
+      <node id="13">
+        <label>unordered_map</label>
+      </node>
+      <node id="12">
+        <label>unordered_set</label>
+      </node>
+      <node id="5">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="class_regex" prot="public">Regex</innerclass>
+    <innerclass refid="struct_regex_1_1_node" prot="private">Regex::Node</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_regex_8h_1a9f0a8592b5f25bda3fde0ecc0597a4e6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;cout, const Regex&lt; S &gt; &amp;r)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>cout</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref>&lt; S &gt; &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+<para>Prints r.to_string(). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="210" column="1" bodyfile="Regex.h" bodystart="210" bodyend="213"/>
+      </memberdef>
+      <memberdef kind="function" id="_regex_8h_1ab30a4fbbdd1b7998eb22e1feca3e180c" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, int &gt;</type>
+        <definition>NFA&lt; S, int &gt; to_NFA</definition>
+        <argsstring>(const Regex&lt; S &gt; &amp;r, const std::unordered_set&lt; S &gt; &amp;Sigma, const S &amp;epsilon)</argsstring>
+        <name>to_NFA</name>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref>&lt; S &gt; &amp;</type>
+          <declname>r</declname>
+        </param>
+        <param>
+          <type>const std::unordered_set&lt; S &gt; &amp;</type>
+          <declname>Sigma</declname>
+        </param>
+        <param>
+          <type>const S &amp;</type>
+          <declname>epsilon</declname>
+        </param>
+        <briefdescription>
+<para>Converts a regex to an equivalent <ref refid="class_n_f_a" kindref="compound">NFA</ref> (Thompson&apos;s construction). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Builds one small <ref refid="class_n_f_a" kindref="compound">NFA</ref> fragment per syntax-tree node, each with a single start and a single final state, and glues them with epsilon-moves. The result has 2 states per node.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>r</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The regex. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Sigma</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The alphabet of the <ref refid="class_n_f_a" kindref="compound">NFA</ref>. Must contain every symbol in <computeroutput>r</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>epsilon</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value the <ref refid="class_n_f_a" kindref="compound">NFA</ref> uses for epsilon. Must not be in <computeroutput>Sigma</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>An <ref refid="class_n_f_a" kindref="compound">NFA</ref> whose states are the ints 0, 1, 2, ... </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="232" column="5" bodyfile="Regex.h" bodystart="232" bodyend="290"/>
+      </memberdef>
+      <memberdef kind="function" id="_regex_8h_1a425ca2596dbef63f033c6b513c18429e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_regex" kindref="compound">Regex</ref>&lt; S &gt;</type>
+        <definition>Regex&lt; S &gt; to_regex</definition>
+        <argsstring>(const NFA&lt; S, Q &gt; &amp;N)</argsstring>
+        <name>to_regex</name>
+        <param>
+          <type>const <ref refid="class_n_f_a" kindref="compound">NFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>N</declname>
+        </param>
+        <briefdescription>
+<para>Converts an <ref refid="class_n_f_a" kindref="compound">NFA</ref> to an equivalent regex (state elimination). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Treats the <ref refid="class_n_f_a" kindref="compound">NFA</ref> as a generalized <ref refid="class_n_f_a" kindref="compound">NFA</ref> whose edges are labeled by regexes, adds a new start and a new final state, and removes the original states one at a time. Removing state k replaces every path i -&gt; k -&gt; j by an edge i -&gt; j labeled R(i,k) R(k,k)* R(k,j). The label left on the edge from the new start to the new final state is the answer.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>N</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="class_n_f_a" kindref="compound">NFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A regex r with L(r) = L(<computeroutput>N</computeroutput>). It is correct but usually not the shortest such regex. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="306" column="7" bodyfile="Regex.h" bodystart="306" bodyend="362"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Regular expressions: the <ref refid="class_regex" kindref="compound">Regex</ref> syntax tree, matching by Brzozowski derivatives, Thompson&apos;s construction (<ref refid="class_regex" kindref="compound">Regex</ref> -&gt; <ref refid="class_n_f_a" kindref="compound">NFA</ref>) and state elimination (<ref refid="class_n_f_a" kindref="compound">NFA</ref> -&gt; <ref refid="class_regex" kindref="compound">Regex</ref>). </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Regex.h"/>
+  </compounddef>
+</doxygen>

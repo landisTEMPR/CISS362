@@ -1,0 +1,195 @@
+\doxysubsection{PDA\texorpdfstring{$<$}{<} S, Q, G \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_p_d_a}{}\label{class_p_d_a}\index{PDA$<$ S, Q, G $>$@{PDA$<$ S, Q, G $>$}}
+
+
+A nondeterministic pushdown automaton P = (Sigma, Gamma, Q, q0, Z0, F, delta).  
+
+
+
+
+{\ttfamily \+\#include $<$PDA.\+h$>$}
+
+\doxysubsubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_p_d_a_aded3129003f4a19ce870cdd7ccd3cf52}\label{class_p_d_a_aded3129003f4a19ce870cdd7ccd3cf52} 
+enum class \doxymbox{\hyperlink{class_p_d_a_aded3129003f4a19ce870cdd7ccd3cf52}{Mode}} 
+\begin{DoxyCompactList}\small\item\em How the \doxylink{class_p_d_a}{PDA} accepts: by ending in a final state, or by emptying its stack. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_ae32d6867fc26dcfb7b9ec5990d99c9b7}\label{class_p_d_a_ae32d6867fc26dcfb7b9ec5990d99c9b7} 
+typedef std::\+unordered\+\_\+set$<$ S $>$ {\bfseries Sigma\+\_\+t}
+\begin{DoxyCompactList}\small\item\em The input alphabet. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_aade081cc166d93bd57241ca281a13b49}\label{class_p_d_a_aade081cc166d93bd57241ca281a13b49} 
+typedef std::\+unordered\+\_\+set$<$ G $>$ {\bfseries Gamma\+\_\+t}
+\begin{DoxyCompactList}\small\item\em The stack alphabet. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a7cb524c2ce49dd0c4477558ad8b8b8fe}\label{class_p_d_a_a7cb524c2ce49dd0c4477558ad8b8b8fe} 
+typedef std::\+unordered\+\_\+set$<$ Q $>$ {\bfseries States\+\_\+t}
+\begin{DoxyCompactList}\small\item\em A set of states. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_afa6f4948961e79439b59ed8518d36813}\label{class_p_d_a_afa6f4948961e79439b59ed8518d36813} 
+typedef std::\+pair$<$ Q, std::\+pair$<$ S, G $>$ $>$ {\bfseries Key\+\_\+t}
+\begin{DoxyCompactList}\small\item\em (q, (a, X)) \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a1350a6c3d97d09f68b573cb35b2422ef}\label{class_p_d_a_a1350a6c3d97d09f68b573cb35b2422ef} 
+typedef std::\+pair$<$ Q, std::\+vector$<$ G $>$ $>$ {\bfseries Move\+\_\+t}
+\begin{DoxyCompactList}\small\item\em (p, gamma) \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a8dba56b02836b5d3795eeca39838ef4d}\label{class_p_d_a_a8dba56b02836b5d3795eeca39838ef4d} 
+typedef std::\+unordered\+\_\+map$<$ \doxymbox{\hyperlink{class_p_d_a_afa6f4948961e79439b59ed8518d36813}{Key\+\_\+t}}, std::\+unordered\+\_\+set$<$ \doxymbox{\hyperlink{class_p_d_a_a1350a6c3d97d09f68b573cb35b2422ef}{Move\+\_\+t}} $>$ $>$ {\bfseries Delta\+\_\+t}
+\begin{DoxyCompactList}\small\item\em delta: key -\/\texorpdfstring{$>$}{>} set of moves. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_ac3f1c34495e3c288addd13c2cb9cc999}\label{class_p_d_a_ac3f1c34495e3c288addd13c2cb9cc999} 
+typedef std::\+vector$<$ S $>$ {\bfseries Word\+\_\+t}
+\begin{DoxyCompactList}\small\item\em An input word. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_abf50b5477a0d5f17bccc9575098d50d7}\label{class_p_d_a_abf50b5477a0d5f17bccc9575098d50d7} 
+typedef std::\+vector$<$ G $>$ {\bfseries Stack\+\_\+t}
+\begin{DoxyCompactList}\small\item\em A stack. \+[0] = top. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_afbda47613194cb06f6696ce7edde5327}\label{class_p_d_a_afbda47613194cb06f6696ce7edde5327} 
+typedef std::\+pair$<$ Q, std::\+pair$<$ \doxymbox{\hyperlink{class_p_d_a_ac3f1c34495e3c288addd13c2cb9cc999}{Word\+\_\+t}}, \doxymbox{\hyperlink{class_p_d_a_abf50b5477a0d5f17bccc9575098d50d7}{Stack\+\_\+t}} $>$ $>$ {\bfseries ID\+\_\+t}
+\begin{DoxyCompactList}\small\item\em (state, (remaining input, stack)). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_p_d_a_a94953a3ccb36df68dd46c62deed67b48}{PDA}} (const \doxymbox{\hyperlink{class_p_d_a_ae32d6867fc26dcfb7b9ec5990d99c9b7}{Sigma\+\_\+t}} \&Sigma, const \doxymbox{\hyperlink{class_p_d_a_aade081cc166d93bd57241ca281a13b49}{Gamma\+\_\+t}} \&Gamma, const \doxymbox{\hyperlink{class_p_d_a_a7cb524c2ce49dd0c4477558ad8b8b8fe}{States\+\_\+t}} \&Q\_, const Q \&q0, const G \&Z0, const \doxymbox{\hyperlink{class_p_d_a_a7cb524c2ce49dd0c4477558ad8b8b8fe}{States\+\_\+t}} \&F, const \doxymbox{\hyperlink{class_p_d_a_a8dba56b02836b5d3795eeca39838ef4d}{Delta\+\_\+t}} \&delta, const S \&epsilon, \doxymbox{\hyperlink{class_p_d_a_aded3129003f4a19ce870cdd7ccd3cf52}{Mode}} mode=Mode::\+\+FINAL\+\_\+\+STATE)
+\begin{DoxyCompactList}\small\item\em Builds a \doxylink{class_p_d_a}{PDA} and checks that it is valid. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_p_d_a_ac7446cb8513f35d0a12e7e1a249ddb90}{operator()}} (const \doxymbox{\hyperlink{class_p_d_a_ac3f1c34495e3c288addd13c2cb9cc999}{Word\+\_\+t}} \&w) const
+\begin{DoxyCompactList}\small\item\em Runs the \doxylink{class_p_d_a}{PDA} on a word. \end{DoxyCompactList}\item 
+std::\+vector$<$ \doxymbox{\hyperlink{class_p_d_a_afbda47613194cb06f6696ce7edde5327}{ID\+\_\+t}} $>$ \doxymbox{\hyperlink{class_p_d_a_ac7ebc9c22cbbfc1c7dac6a6957c13ef7}{next\+\_\+\+IDs}} (const \doxymbox{\hyperlink{class_p_d_a_afbda47613194cb06f6696ce7edde5327}{ID\+\_\+t}} \&id) const
+\begin{DoxyCompactList}\small\item\em Lists every ID one move away. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a0da4b16021af3da2bf3331da1f214c7d}\label{class_p_d_a_a0da4b16021af3da2bf3331da1f214c7d} 
+const \doxymbox{\hyperlink{class_p_d_a_ae32d6867fc26dcfb7b9ec5990d99c9b7}{Sigma\+\_\+t}} \& {\bfseries Sigma} () const
+\begin{DoxyCompactList}\small\item\em The input alphabet. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_ad7371bd7d933f0a7f41c10e27ed63e45}\label{class_p_d_a_ad7371bd7d933f0a7f41c10e27ed63e45} 
+const \doxymbox{\hyperlink{class_p_d_a_aade081cc166d93bd57241ca281a13b49}{Gamma\+\_\+t}} \& {\bfseries Gamma} () const
+\begin{DoxyCompactList}\small\item\em The stack alphabet. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a732f6b24ef09bf86d1ad10a796aa1251}\label{class_p_d_a_a732f6b24ef09bf86d1ad10a796aa1251} 
+const \doxymbox{\hyperlink{class_p_d_a_a7cb524c2ce49dd0c4477558ad8b8b8fe}{States\+\_\+t}} \& {\bfseries Q\+\_\+set} () const
+\begin{DoxyCompactList}\small\item\em The set of states. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a4e17a622d741fcdc23838775451c26e0}\label{class_p_d_a_a4e17a622d741fcdc23838775451c26e0} 
+const Q \& {\bfseries q0} () const
+\begin{DoxyCompactList}\small\item\em The start state. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a2c890afea598b1857eeadfb79028c0b8}\label{class_p_d_a_a2c890afea598b1857eeadfb79028c0b8} 
+const G \& {\bfseries Z0} () const
+\begin{DoxyCompactList}\small\item\em The initial stack symbol. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a4039aac337afadff9b18a7dc5db10f00}\label{class_p_d_a_a4039aac337afadff9b18a7dc5db10f00} 
+const \doxymbox{\hyperlink{class_p_d_a_a7cb524c2ce49dd0c4477558ad8b8b8fe}{States\+\_\+t}} \& {\bfseries F} () const
+\begin{DoxyCompactList}\small\item\em The final states. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_aa90c08038a4d8c890a753504add45d16}\label{class_p_d_a_aa90c08038a4d8c890a753504add45d16} 
+const \doxymbox{\hyperlink{class_p_d_a_a8dba56b02836b5d3795eeca39838ef4d}{Delta\+\_\+t}} \& {\bfseries delta} () const
+\begin{DoxyCompactList}\small\item\em The transition function. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_adb46e949055866d34a932953c150d2be}\label{class_p_d_a_adb46e949055866d34a932953c150d2be} 
+const S \& {\bfseries epsilon} () const
+\begin{DoxyCompactList}\small\item\em The value used for epsilon. \end{DoxyCompactList}\item 
+\Hypertarget{class_p_d_a_a078ca40301443088ce5c75656c6b74e9}\label{class_p_d_a_a078ca40301443088ce5c75656c6b74e9} 
+\doxymbox{\hyperlink{class_p_d_a_aded3129003f4a19ce870cdd7ccd3cf52}{Mode}} {\bfseries mode} () const
+\begin{DoxyCompactList}\small\item\em The acceptance mode. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+\subsubsection*{template$<$typename S, typename Q, typename G$>$\newline
+class PDA$<$ S, Q, G $>$}
+A nondeterministic pushdown automaton P = (Sigma, Gamma, Q, q0, Z0, F, delta). 
+
+A move reads (state q, input a or epsilon, stack top X), pops X, and non-\/deterministically picks one (p, gamma): go to p and push gamma. gamma\+[0] becomes the new top of the stack; gamma = \+[] means pop only. 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{class_p_d_a_aa90c08038a4d8c890a753504add45d16}{delta}}[\{q,\ \{a,\ X\}\}]\ =\ \{\ \{p,\ gamma\},\ ...\ \}}
+
+\end{DoxyCode}
+ The acceptance mode is either FINAL\+\_\+\+STATE or EMPTY\+\_\+\+STACK.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em S} & Type of the input symbols (and of epsilon). \\
+\hline
+{\em Q} & Type of the states. \\
+\hline
+{\em G} & Type of the stack symbols. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{class_p_d_a_doc-constructors}
+\Hypertarget{class_p_d_a_doc-constructors}
+\doxysubsubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_p_d_a_a94953a3ccb36df68dd46c62deed67b48}\index{PDA$<$ S, Q, G $>$@{PDA$<$ S, Q, G $>$}!PDA@{PDA}}
+\index{PDA@{PDA}!PDA$<$ S, Q, G $>$@{PDA$<$ S, Q, G $>$}}
+\doxyparagraph{\texorpdfstring{PDA()}{PDA()}}
+{\footnotesize\ttfamily \label{class_p_d_a_a94953a3ccb36df68dd46c62deed67b48} 
+template$<$typename S, typename Q, typename G$>$ \\
+\doxymbox{\hyperlink{class_p_d_a}{PDA}}$<$ S, Q, G $>$::\+\+PDA (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_p_d_a_ae32d6867fc26dcfb7b9ec5990d99c9b7}{Sigma\+\_\+t}} \&}]{Sigma}{, }\item[{const \doxymbox{\hyperlink{class_p_d_a_aade081cc166d93bd57241ca281a13b49}{Gamma\+\_\+t}} \&}]{Gamma}{, }\item[{const \doxymbox{\hyperlink{class_p_d_a_a7cb524c2ce49dd0c4477558ad8b8b8fe}{States\+\_\+t}} \&}]{Q\_}{, }\item[{const Q \&}]{q0}{, }\item[{const G \&}]{Z0}{, }\item[{const \doxymbox{\hyperlink{class_p_d_a_a7cb524c2ce49dd0c4477558ad8b8b8fe}{States\+\_\+t}} \&}]{F}{, }\item[{const \doxymbox{\hyperlink{class_p_d_a_a8dba56b02836b5d3795eeca39838ef4d}{Delta\+\_\+t}} \&}]{delta}{, }\item[{const S \&}]{epsilon}{, }\item[{\doxymbox{\hyperlink{class_p_d_a_aded3129003f4a19ce870cdd7ccd3cf52}{Mode}}}]{mode}{ = {\ttfamily Mode::FINAL\_STATE}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Builds a \doxylink{class_p_d_a}{PDA} and checks that it is valid. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Sigma} & The input alphabet. \\
+\hline
+{\em Gamma} & The stack alphabet. \\
+\hline
+{\em Q\_} & The set of states. \\
+\hline
+{\em q0} & The start state. \\
+\hline
+{\em Z0} & The symbol on the stack at the start. \\
+\hline
+{\em F} & The final states (unused when {\ttfamily mode} is EMPTY\+\_\+\+STACK). \\
+\hline
+{\em delta} & The transition function. \\
+\hline
+{\em epsilon} & The value of S that stands for "{}read nothing"{}. \\
+\hline
+{\em mode} & FINAL\+\_\+\+STATE (the default) or EMPTY\+\_\+\+STACK. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & if q0 is not in Q, Z0 is not in Gamma, F is not a subset of Q, epsilon is in Sigma, or delta uses a state, input symbol or stack symbol that is not declared. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{class_p_d_a_doc-func-members}
+\Hypertarget{class_p_d_a_doc-func-members}
+\doxysubsubsection{Member Function Documentation}
+\Hypertarget{class_p_d_a_ac7ebc9c22cbbfc1c7dac6a6957c13ef7}\index{PDA$<$ S, Q, G $>$@{PDA$<$ S, Q, G $>$}!next\_IDs@{next\_IDs}}
+\index{next\_IDs@{next\_IDs}!PDA$<$ S, Q, G $>$@{PDA$<$ S, Q, G $>$}}
+\doxyparagraph{\texorpdfstring{next\_IDs()}{next\_IDs()}}
+{\footnotesize\ttfamily \label{class_p_d_a_ac7ebc9c22cbbfc1c7dac6a6957c13ef7} 
+template$<$typename S, typename Q, typename G$>$ \\
+std::\+vector$<$ \doxymbox{\hyperlink{class_p_d_a_afbda47613194cb06f6696ce7edde5327}{ID\+\_\+t}} $>$ \doxymbox{\hyperlink{class_p_d_a}{PDA}}$<$ S, Q, G $>$::\+next\+\_\+\+IDs (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_p_d_a_afbda47613194cb06f6696ce7edde5327}{ID\+\_\+t}} \&}]{id}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Lists every ID one move away. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em id} & An instantaneous description (state, (input, stack)). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+All IDs reachable in exactly one move from {\ttfamily id}, by an epsilon-\/move or by reading the next input symbol. 
+\end{DoxyReturn}
+\Hypertarget{class_p_d_a_ac7446cb8513f35d0a12e7e1a249ddb90}\index{PDA$<$ S, Q, G $>$@{PDA$<$ S, Q, G $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!PDA$<$ S, Q, G $>$@{PDA$<$ S, Q, G $>$}}
+\doxyparagraph{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{class_p_d_a_ac7446cb8513f35d0a12e7e1a249ddb90} 
+template$<$typename S, typename Q, typename G$>$ \\
+bool \doxymbox{\hyperlink{class_p_d_a}{PDA}}$<$ S, Q, G $>$::\+operator() (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_p_d_a_ac3f1c34495e3c288addd13c2cb9cc999}{Word\+\_\+t}} \&}]{w}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Runs the \doxylink{class_p_d_a}{PDA} on a word. 
+
+Breadth-\/first search over instantaneous descriptions starting at (q0, (w, \+[Z0])). A visited set and a cap on the stack height keep epsilon-\/moves from making the search run forever.
+
+
+\begin{DoxyParams}{Parameters}
+{\em w} & The input word. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True iff some sequence of moves reads all of {\ttfamily w} and accepts. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_p_d_a_8h}{PDA.\+h}}\end{DoxyCompactItemize}

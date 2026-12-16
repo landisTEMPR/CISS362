@@ -1,0 +1,84 @@
+\doxysubsection{Regex.\+h File Reference}
+\hypertarget{_regex_8h}{}\label{_regex_8h}\index{Regex.h@{Regex.h}}
+
+
+Regular expressions: the \doxylink{class_regex}{Regex} syntax tree, matching by Brzozowski derivatives, Thompson\textquotesingle{}s construction (\doxylink{class_regex}{Regex} -\/\texorpdfstring{$>$}{>} \doxylink{class_n_f_a}{NFA}) and state elimination (\doxylink{class_n_f_a}{NFA} -\/\texorpdfstring{$>$}{>} \doxylink{class_regex}{Regex}).  
+
+
+{\ttfamily \+\#include $<$functional$>$}\newline
+{\ttfamily \+\#include $<$map$>$}\newline
+{\ttfamily \+\#include $<$memory$>$}\newline
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include "{}STL\+\_\+util.\+h"{}}\newline
+{\ttfamily \+\#include "{}NFA.\+h"{}}\newline
+\doxysubsubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_regex}{Regex$<$ S $>$}}
+\begin{DoxyCompactList}\small\item\em A regular expression over symbols of type S, stored as a syntax tree. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_regex_8h_a9f0a8592b5f25bda3fde0ecc0597a4e6}\label{_regex_8h_a9f0a8592b5f25bda3fde0ecc0597a4e6} 
+{\footnotesize template$<$typename S$>$ }\\std::\+ostream \& {\bfseries operator$<$$<$} (std::\+ostream \&cout, const \doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$ \&r)
+\begin{DoxyCompactList}\small\item\em Prints r.\+to\+\_\+string(). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S$>$ }\\\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, int $>$ \doxymbox{\hyperlink{_regex_8h_ab30a4fbbdd1b7998eb22e1feca3e180c}{to\+\_\+\+NFA}} (const \doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$ \&r, const std::\+unordered\+\_\+set$<$ S $>$ \&Sigma, const S \&epsilon)
+\begin{DoxyCompactList}\small\item\em Converts a regex to an equivalent \doxylink{class_n_f_a}{NFA} (Thompson\textquotesingle{}s construction). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q$>$ }\\\doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$ \doxymbox{\hyperlink{_regex_8h_a425ca2596dbef63f033c6b513c18429e}{to\+\_\+regex}} (const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&N)
+\begin{DoxyCompactList}\small\item\em Converts an \doxylink{class_n_f_a}{NFA} to an equivalent regex (state elimination). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Regular expressions: the \doxylink{class_regex}{Regex} syntax tree, matching by Brzozowski derivatives, Thompson\textquotesingle{}s construction (\doxylink{class_regex}{Regex} -\/\texorpdfstring{$>$}{>} \doxylink{class_n_f_a}{NFA}) and state elimination (\doxylink{class_n_f_a}{NFA} -\/\texorpdfstring{$>$}{>} \doxylink{class_regex}{Regex}). 
+
+
+
+\label{_regex_8h_doc-func-members}
+\Hypertarget{_regex_8h_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{_regex_8h_ab30a4fbbdd1b7998eb22e1feca3e180c}\index{Regex.h@{Regex.h}!to\_NFA@{to\_NFA}}
+\index{to\_NFA@{to\_NFA}!Regex.h@{Regex.h}}
+\doxyparagraph{\texorpdfstring{to\_NFA()}{to\_NFA()}}
+{\footnotesize\ttfamily \label{_regex_8h_ab30a4fbbdd1b7998eb22e1feca3e180c} 
+template$<$typename S$>$ \\
+\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, int $>$ to\+\_\+\+NFA (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$ \&}]{r}{, }\item[{const std::\+unordered\+\_\+set$<$ S $>$ \&}]{Sigma}{, }\item[{const S \&}]{epsilon}{}\end{DoxyParamCaption})}
+
+
+
+Converts a regex to an equivalent \doxylink{class_n_f_a}{NFA} (Thompson\textquotesingle{}s construction). 
+
+Builds one small \doxylink{class_n_f_a}{NFA} fragment per syntax-\/tree node, each with a single start and a single final state, and glues them with epsilon-\/moves. The result has 2 states per node.
+
+
+\begin{DoxyParams}{Parameters}
+{\em r} & The regex. \\
+\hline
+{\em Sigma} & The alphabet of the \doxylink{class_n_f_a}{NFA}. Must contain every symbol in {\ttfamily r}. \\
+\hline
+{\em epsilon} & The value the \doxylink{class_n_f_a}{NFA} uses for epsilon. Must not be in {\ttfamily Sigma}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An \doxylink{class_n_f_a}{NFA} whose states are the ints 0, 1, 2, ... 
+\end{DoxyReturn}
+\Hypertarget{_regex_8h_a425ca2596dbef63f033c6b513c18429e}\index{Regex.h@{Regex.h}!to\_regex@{to\_regex}}
+\index{to\_regex@{to\_regex}!Regex.h@{Regex.h}}
+\doxyparagraph{\texorpdfstring{to\_regex()}{to\_regex()}}
+{\footnotesize\ttfamily \label{_regex_8h_a425ca2596dbef63f033c6b513c18429e} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$ to\+\_\+regex (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&}]{N}{}\end{DoxyParamCaption})}
+
+
+
+Converts an \doxylink{class_n_f_a}{NFA} to an equivalent regex (state elimination). 
+
+Treats the \doxylink{class_n_f_a}{NFA} as a generalized \doxylink{class_n_f_a}{NFA} whose edges are labeled by regexes, adds a new start and a new final state, and removes the original states one at a time. Removing state k replaces every path i -\/\texorpdfstring{$>$}{>} k -\/\texorpdfstring{$>$}{>} j by an edge i -\/\texorpdfstring{$>$}{>} j labeled R(i,k) R(k,k)\texorpdfstring{$\ast$}{*} R(k,j). The label left on the edge from the new start to the new final state is the answer.
+
+
+\begin{DoxyParams}{Parameters}
+{\em N} & The \doxylink{class_n_f_a}{NFA}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A regex r with L(r) = L({\ttfamily N}). It is correct but usually not the shortest such regex. 
+\end{DoxyReturn}

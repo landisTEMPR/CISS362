@@ -5,10 +5,21 @@ HEADERS  = todo.h STL_util.h DFA.h NFA.h Regex.h CFG.h PDA.h
 a.out: main.cpp $(HEADERS)
 	$(CXX) $(CXXFLAGS) main.cpp -o a.out
 
+example.out: example.cpp $(HEADERS)
+	$(CXX) $(CXXFLAGS) example.cpp -o example.out
+
 run: a.out
 	./a.out
 
-clean:
-	rm -rf a.out a.out.dSYM
+example: example.out
+	./example.out
 
-.PHONY: run clean
+# Rebuilds docs/automata_design.pdf and docs/api_reference.pdf.
+# Needs doxygen and pdflatex.
+docs:
+	python docs/build_docs.py
+
+clean:
+	rm -rf a.out a.out.dSYM example.out example.out.dSYM
+
+.PHONY: run example docs clean

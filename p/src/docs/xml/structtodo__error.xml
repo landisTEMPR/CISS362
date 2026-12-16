@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structtodo__error" kind="struct" language="C++" prot="public">
+    <compoundname>todo_error</compoundname>
+    <basecompoundref prot="public" virt="non-virtual">std::logic_error</basecompoundref>
+    <includes local="no">todo.h</includes>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structtodo__error_1a41fd17775f84efe573c1a3d9b243de19" prot="public" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>todo_error::todo_error</definition>
+        <argsstring>(const std::string &amp;what)</argsstring>
+        <name>todo_error</name>
+        <qualifiedname>todo_error::todo_error</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>what</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="todo.h" line="17" column="14" bodyfile="todo.h" bodystart="17" bodyend="19"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>The exception thrown by <ref refid="todo_8h_1a13114101918eeccb618a3701cfc29fa1" kindref="member">TODO()</ref>. Its message starts with &quot;TODO: &quot;. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="todo.h" line="15" column="1" bodyfile="todo.h" bodystart="16" bodyend="20"/>
+    <listofallmembers>
+      <member refid="structtodo__error_1a41fd17775f84efe573c1a3d9b243de19" prot="public" virt="non-virtual"><scope>todo_error</scope><name>todo_error</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

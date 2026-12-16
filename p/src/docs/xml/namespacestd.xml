@@ -1,0 +1,382 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="namespacestd" kind="namespace" language="C++">
+    <compoundname>std</compoundname>
+    <innerclass refid="structstd_1_1hash_3_01std_1_1pair_3_01_s_00_01_t_01_4_01_4" prot="public">std::hash&lt; std::pair&lt; S, T &gt; &gt;</innerclass>
+    <innerclass refid="structstd_1_1hash_3_01std_1_1vector_3_01_t_01_4_01_4" prot="public">std::hash&lt; std::vector&lt; T &gt; &gt;</innerclass>
+    <innerclass refid="structstd_1_1hash_3_01std_1_1list_3_01_t_01_4_01_4" prot="public">std::hash&lt; std::list&lt; T &gt; &gt;</innerclass>
+    <innerclass refid="structstd_1_1hash_3_01std_1_1deque_3_01_t_01_4_01_4" prot="public">std::hash&lt; std::deque&lt; T &gt; &gt;</innerclass>
+    <innerclass refid="structstd_1_1hash_3_01std_1_1set_3_01_t_01_4_01_4" prot="public">std::hash&lt; std::set&lt; T &gt; &gt;</innerclass>
+    <innerclass refid="structstd_1_1hash_3_01std_1_1unordered__set_3_01_t_01_4_01_4" prot="public">std::hash&lt; std::unordered_set&lt; T &gt; &gt;</innerclass>
+    <innerclass refid="structstd_1_1hash_3_01std_1_1unordered__map_3_01_s_00_01_t_01_4_01_4" prot="public">std::hash&lt; std::unordered_map&lt; S, T &gt; &gt;</innerclass>
+    <sectiondef kind="user-defined">
+      <header>std::to_string extensions</header>
+      <description><para>Format: pair (a, b), vector/list/deque [a, b], sets {a, b}, map {k:v}. Elements are printed recursively. Unordered containers print sorted by element string, so equal containers always print the same. The overloads taking <computeroutput>less</computeroutput> sort by that comparison instead. </para>
+</description>
+      <memberdef kind="function" id="_s_t_l__util_8h_1af81bd3e337f920be86ff5a7ff11c864e" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(char c)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>char</type>
+          <declname>c</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="285" column="24" bodyfile="STL_util.h" bodystart="285" bodyend="288" declfile="STL_util.h" declline="53" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1aa3eda6349a3135fc28c64fa7ba56ddc3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::string &amp;x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="290" column="24" bodyfile="STL_util.h" bodystart="290" bodyend="293" declfile="STL_util.h" declline="54" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1ab727f0244f0c9663bacbfb110543fb01" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const char *x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const char *</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="295" column="24" bodyfile="STL_util.h" bodystart="295" bodyend="298" declfile="STL_util.h" declline="55" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a99aec78b6f2f59c5c51fbf8795420f20" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::pair&lt; S, T &gt; &amp;x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::pair&lt; S, T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="301" column="17" bodyfile="STL_util.h" bodystart="301" bodyend="306" declfile="STL_util.h" declline="58" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a949da4bed5790febda6c6186fd478570" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::container_to_string_</definition>
+        <argsstring>(const T &amp;x, const std::string &amp;begin, const std::string &amp;end)</argsstring>
+        <name>container_to_string_</name>
+        <qualifiedname>std::container_to_string_</qualifiedname>
+        <param>
+          <type>const T &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>begin</declname>
+        </param>
+        <param>
+          <type>const std::string &amp;</type>
+          <declname>end</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="309" column="17" bodyfile="STL_util.h" bodystart="309" bodyend="323" declfile="STL_util.h" declline="62" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a694303cbe2b62bf5913b5527d0d5ea81" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::vector&lt; T &gt; &amp;x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::vector&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="326" column="17" bodyfile="STL_util.h" bodystart="326" bodyend="329" declfile="STL_util.h" declline="67" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a9e3588cf72b003d4007e5bf1b7bf4de3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::list&lt; T &gt; &amp;x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::list&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="332" column="17" bodyfile="STL_util.h" bodystart="332" bodyend="335" declfile="STL_util.h" declline="70" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a6cca933dd4fcd2c742908ec70d49488b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::deque&lt; T &gt; &amp;x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::deque&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="338" column="17" bodyfile="STL_util.h" bodystart="338" bodyend="341" declfile="STL_util.h" declline="73" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a67913cb4362285c7a079482aae8a13fc" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::set&lt; T &gt; &amp;x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::set&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="344" column="17" bodyfile="STL_util.h" bodystart="344" bodyend="347" declfile="STL_util.h" declline="76" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a85cd742c325c74c3b399191301ff302f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename LESS</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::set&lt; T &gt; &amp;x, const LESS &amp;less)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::set&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const LESS &amp;</type>
+          <declname>less</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="350" column="17" bodyfile="STL_util.h" bodystart="350" bodyend="355" declfile="STL_util.h" declline="79" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a2f31b72cee11d44de5bd33a035aaefde" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::unordered_set&lt; T &gt; &amp;x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::unordered_set&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="358" column="17" bodyfile="STL_util.h" bodystart="358" bodyend="368" declfile="STL_util.h" declline="82" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a8fe5a7ffb80578fd7caea0108e37aaea" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename LESS</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::unordered_set&lt; T &gt; &amp;x, const LESS &amp;less)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::unordered_set&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const LESS &amp;</type>
+          <declname>less</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="371" column="17" bodyfile="STL_util.h" bodystart="371" bodyend="377" declfile="STL_util.h" declline="85" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1a916abe299d52e84e13fd45023da752b1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::unordered_map&lt; S, T &gt; &amp;x)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::unordered_map&lt; S, T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="380" column="17" bodyfile="STL_util.h" bodystart="380" bodyend="389" declfile="STL_util.h" declline="89" declcolumn="17"/>
+      </memberdef>
+      <memberdef kind="function" id="_s_t_l__util_8h_1ac6171f03e0b16a394be44e4e50168608" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename T</type>
+          </param>
+          <param>
+            <type>typename LESS</type>
+          </param>
+        </templateparamlist>
+        <type>std::string</type>
+        <definition>std::string std::to_string</definition>
+        <argsstring>(const std::unordered_map&lt; S, T &gt; &amp;x, const LESS &amp;less)</argsstring>
+        <name>to_string</name>
+        <qualifiedname>std::to_string</qualifiedname>
+        <param>
+          <type>const std::unordered_map&lt; S, T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <param>
+          <type>const LESS &amp;</type>
+          <declname>less</declname>
+        </param>
+        <briefdescription>
+<para>Formats a value as a string, recursively for containers. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="392" column="17" bodyfile="STL_util.h" bodystart="392" bodyend="403" declfile="STL_util.h" declline="92" declcolumn="17"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="STL_util.h" line="44" column="1"/>
+  </compounddef>
+</doxygen>

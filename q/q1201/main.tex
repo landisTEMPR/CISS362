@@ -1,0 +1,150 @@
+\input{thispreamble}
+
+Let $L$ be the language of words of the
+form $a^mb^{2m}c^{m}$ for $m \geq 0$.
+(Of course our alphabet is $\Sigma = \{a, b, c\}$.)
+In \LaTeX\, you enclose math fragments in \verb!$...$!.
+Examples:
+\begin{enumerate}[nosep]
+\li \verb!$aba$! gives you $aba$. (Notice: The mathematical symbols are in italics.)
+\li \verb!$\ep$! gives you $\ep$.
+\li Exponentiation: \verb!$ab^{2}a$! gives you $ab^{2}a$.
+\li Subscript: \verb!$q_{42}$! gives you $q_{42}$.
+\end{enumerate}
+
+%------------------------------------------------------------------------------
+\nextq \tf: $\ep \in L$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq \tf: $\ep \in L^*$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq The shortest word in $L$ which is not $\ep$ is
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq The shortest word in $L^2$ which is not $\ep$ is
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq The shortest word in $L^*$ which is not $\ep$ is
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+The following is a DFA over $\Sigma = \{a, b\}$:
+
+\begin{center}
+\begin{tikzpicture}[shorten >=1pt,node distance=2cm,auto,initial text=,>=triangle 60]
+\node[state,initial]   (q_0)           {$q_0$};
+\node[state]           (q_1) at (4, 0) {$q_1$};
+\node[state]           (q_2) at (8, 0) {$q_2$};
+\node[state,accepting, double distance=2pt] (q_3) at (0,-4) {$q_3$};
+\node[state,accepting, double distance=2pt] (q_4) at (4,-4) {$q_4$};
+\node[state,accepting, double distance=2pt] (q_5) at (8,-4) {$q_5$};
+
+\path[->] (q_0) edge [bend left]  node {$a$} (q_1)
+          (q_0) edge              node {$b$} (q_3)
+          (q_1) edge [bend left]  node {$a$} (q_0)
+          (q_1) edge              node {$b$} (q_2)
+          (q_2) edge [loop right] node {$a$} ()
+          (q_2) edge              node {$b$} (q_5)
+          (q_5) edge [loop right] node {$a$} ()
+
+          (q_4) edge [bend left]  node {$b$} (q_5)
+          (q_5) edge [bend left]  node {$b$} (q_4)
+          (q_4) edge              node {$a$} (q_3)
+
+          (q_3) edge              node {$a$} (q_1)
+          (q_3) edge              node {$b$} (q_2)
+;
+\end{tikzpicture}
+\end{center}
+
+%------------------------------------------------------------------------------
+\nextq
+Write down the words listed below which are accepted by the DFA:
+\[
+\ep   \hspace{0.5cm}
+a     \hspace{0.5cm}
+b     \hspace{0.5cm}
+a^2   \hspace{0.5cm}
+ab    \hspace{0.5cm}
+ba    \hspace{0.5cm}
+b^2   \hspace{0.5cm}
+a^3   \hspace{0.5cm}
+a^2b  \hspace{0.5cm}
+aba   \hspace{0.5cm}
+ba^2  \hspace{0.5cm}
+ab^2  \hspace{0.5cm}
+bab   \hspace{0.5cm}
+b^2a  \hspace{0.5cm}
+b^3
+\]
+(Write them in the order as above.)
+\begin{answerlong}
+$?,?$
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+For writing proofs, we have a notation that says \lq\lq the DFA is
+currently at state $q_{100}$ and has symbols $abaa$ left to process":
+\[
+(q_{100}, abaa)
+\]
+The $(q_{100}, abaa)$ is sometimes called an \textbf{instantaneous description}.
+And if at $q_{100}$ there is a transition labeled $a$ to
+state $q_{42}$, you can describe one computational step as
+\[
+(q_{100}, abaa) \vdash (q_{42}, baa)
+\]
+You can see that the leftmost $a$ on the left has now been processed
+and the word to be processed (on the right) is $baa$.
+Refer to the DFA above, and
+write down a complete computation (of all instantaneous descriptions)
+for the word $a^2b^2$.
+\\
+\ANSWER
+\begin{answerlong}
+\begin{align*}
+(q_{0}, aabb) &\vdash (q_{?}, abb) \\
+             &\vdash (q_{?}, ?) \\
+             &\vdash ? \\
+             &\vdash ?
+\end{align*}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+Do the same as the previous question but using the $\delta^*$ function:
+\\
+\ANSWER
+\begin{answerlong}
+\begin{align*}
+\delta^*(q_{0}, aabb)
+             &= \delta^*(q_{?}, abb) \\
+             &= \delta^*(q_{?}, ?) \\
+             &= \delta^*(q_{?}, ?) \\
+             &= \delta^*(q_{?}, ?) \\
+             &= q_{?}
+\end{align*}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\input{thispostamble}

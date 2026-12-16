@@ -1,0 +1,211 @@
+\doxysubsection{DFA\texorpdfstring{$<$}{<} S, Q \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_d_f_a}{}\label{class_d_f_a}\index{DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}}
+
+
+A deterministic finite automaton M = (Sigma, Q, q0, F, delta).  
+
+
+
+
+{\ttfamily \+\#include $<$DFA.\+h$>$}
+
+\doxysubsubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_d_f_a_ac2c98a253476863a5aa60b70c5ba9651}\label{class_d_f_a_ac2c98a253476863a5aa60b70c5ba9651} 
+typedef std::\+unordered\+\_\+set$<$ S $>$ {\bfseries Sigma\+\_\+t}
+\begin{DoxyCompactList}\small\item\em An alphabet. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_a6495bde0bc76690229192e4b2c24af72}\label{class_d_f_a_a6495bde0bc76690229192e4b2c24af72} 
+typedef std::\+unordered\+\_\+set$<$ Q $>$ {\bfseries States\+\_\+t}
+\begin{DoxyCompactList}\small\item\em A set of states. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_a3440394f4489278ee10e5a7455926d85}\label{class_d_f_a_a3440394f4489278ee10e5a7455926d85} 
+typedef std::\+unordered\+\_\+map$<$ std::\+pair$<$ Q, S $>$, Q $>$ {\bfseries Delta\+\_\+t}
+\begin{DoxyCompactList}\small\item\em delta: (q, a) -\/\texorpdfstring{$>$}{>} p. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_a7547285dc92294f72da67dcd6d5b07ee}\label{class_d_f_a_a7547285dc92294f72da67dcd6d5b07ee} 
+typedef std::\+vector$<$ S $>$ {\bfseries Word\+\_\+t}
+\begin{DoxyCompactList}\small\item\em An input word. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_aeac840d8c7391c6901db43507564c166}\label{class_d_f_a_aeac840d8c7391c6901db43507564c166} 
+typedef std::\+pair$<$ Q, \doxymbox{\hyperlink{class_d_f_a_a7547285dc92294f72da67dcd6d5b07ee}{Word\+\_\+t}} $>$ {\bfseries ID\+\_\+t}
+\begin{DoxyCompactList}\small\item\em (state, remaining input). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_d_f_a_aba857d46e79f094d8798ae0685611826}{DFA}} (const \doxymbox{\hyperlink{class_d_f_a_ac2c98a253476863a5aa60b70c5ba9651}{Sigma\+\_\+t}} \&Sigma, const \doxymbox{\hyperlink{class_d_f_a_a6495bde0bc76690229192e4b2c24af72}{States\+\_\+t}} \&Q\_, const Q \&q0, const \doxymbox{\hyperlink{class_d_f_a_a6495bde0bc76690229192e4b2c24af72}{States\+\_\+t}} \&F, const \doxymbox{\hyperlink{class_d_f_a_a3440394f4489278ee10e5a7455926d85}{Delta\+\_\+t}} \&delta)
+\begin{DoxyCompactList}\small\item\em Builds a \doxylink{class_d_f_a}{DFA} and checks that it is valid. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_d_f_a_aebacbe8db58720e18d2051de6d734870}{operator()}} (const \doxymbox{\hyperlink{class_d_f_a_a7547285dc92294f72da67dcd6d5b07ee}{Word\+\_\+t}} \&w) const
+\begin{DoxyCompactList}\small\item\em Runs the \doxylink{class_d_f_a}{DFA} on a word. \end{DoxyCompactList}\item 
+std::\+vector$<$ \doxymbox{\hyperlink{class_d_f_a_aeac840d8c7391c6901db43507564c166}{ID\+\_\+t}} $>$ \doxymbox{\hyperlink{class_d_f_a_a0ba09b17cd5331dcbea5a733560f335b}{IDs}} (const \doxymbox{\hyperlink{class_d_f_a_a7547285dc92294f72da67dcd6d5b07ee}{Word\+\_\+t}} \&w) const
+\begin{DoxyCompactList}\small\item\em Traces the computation on a word. \end{DoxyCompactList}\item 
+const Q \& \doxymbox{\hyperlink{class_d_f_a_a7e4ba5cbae38ec9a4b036e74fa22bcfa}{next}} (const Q \&q, const S \&a) const
+\begin{DoxyCompactList}\small\item\em Looks up one transition. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_a61b2cd1c0d969e88d27d84de7e6c5aa0}\label{class_d_f_a_a61b2cd1c0d969e88d27d84de7e6c5aa0} 
+const \doxymbox{\hyperlink{class_d_f_a_ac2c98a253476863a5aa60b70c5ba9651}{Sigma\+\_\+t}} \& {\bfseries Sigma} () const
+\begin{DoxyCompactList}\small\item\em The alphabet. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_a52fc757d4292b17b62f134d538957d96}\label{class_d_f_a_a52fc757d4292b17b62f134d538957d96} 
+const \doxymbox{\hyperlink{class_d_f_a_a6495bde0bc76690229192e4b2c24af72}{States\+\_\+t}} \& {\bfseries Q\+\_\+set} () const
+\begin{DoxyCompactList}\small\item\em The set of states. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_ac252bd79e03f5ff6a8ddad01955ee87e}\label{class_d_f_a_ac252bd79e03f5ff6a8ddad01955ee87e} 
+const Q \& {\bfseries q0} () const
+\begin{DoxyCompactList}\small\item\em The start state. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_aa56e80116386e0a11106c2799fbaab2a}\label{class_d_f_a_aa56e80116386e0a11106c2799fbaab2a} 
+const \doxymbox{\hyperlink{class_d_f_a_a6495bde0bc76690229192e4b2c24af72}{States\+\_\+t}} \& {\bfseries F} () const
+\begin{DoxyCompactList}\small\item\em The final states. \end{DoxyCompactList}\item 
+\Hypertarget{class_d_f_a_a80d9e2a42241c82e8900e8ad54c95745}\label{class_d_f_a_a80d9e2a42241c82e8900e8ad54c95745} 
+const \doxymbox{\hyperlink{class_d_f_a_a3440394f4489278ee10e5a7455926d85}{Delta\+\_\+t}} \& {\bfseries delta} () const
+\begin{DoxyCompactList}\small\item\em The transition function. \end{DoxyCompactList}\item 
+std::\+string \doxymbox{\hyperlink{class_d_f_a_a1318bcad98b8feb598cd4024815632a5}{to\+\_\+string}} () const
+\begin{DoxyCompactList}\small\item\em Formats the \doxylink{class_d_f_a}{DFA} as "{}\+DFA(\+Sigma=..., Q=..., q0=..., F=..., delta=...)"{}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+\subsubsection*{template$<$typename S, typename Q$>$\newline
+class DFA$<$ S, Q $>$}
+A deterministic finite automaton M = (Sigma, Q, q0, F, delta). 
+
+The constructor checks that the five parts form a valid \doxylink{class_d_f_a}{DFA}. In particular delta must be {\itshape total:} it needs exactly one transition for every pair in Q x Sigma.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{class_d_f_a_aba857d46e79f094d8798ae0685611826}{DFA<\ std::string,\ std::string\ >}}\ M(\doxymbox{\hyperlink{class_d_f_a_a61b2cd1c0d969e88d27d84de7e6c5aa0}{Sigma}},\ Q,\ \doxymbox{\hyperlink{class_d_f_a_ac252bd79e03f5ff6a8ddad01955ee87e}{q0}},\ \doxymbox{\hyperlink{class_d_f_a_aa56e80116386e0a11106c2799fbaab2a}{F}},\ \doxymbox{\hyperlink{class_d_f_a_a80d9e2a42241c82e8900e8ad54c95745}{delta}});}
+\DoxyCodeLine{M(w)\ \ \ \ \ \ \ \textcolor{comment}{//\ true\ iff\ M\ accepts\ w}}
+\DoxyCodeLine{M.IDs(w)\ \ \ \textcolor{comment}{//\ the\ computation\ as\ a\ vector\ of\ (state,\ remaining\ input)}}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em S} & Type of the input symbols. Needs ==, std::\+hash and \doxylink{_s_t_l__util_8h_af81bd3e337f920be86ff5a7ff11c864e}{std::\+to\+\_\+string} (\doxylink{_s_t_l__util_8h}{STL\+\_\+util.\+h} supplies these for STL types). \\
+\hline
+{\em Q} & Type of the states. Same requirements as {\ttfamily S}. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{class_d_f_a_doc-constructors}
+\Hypertarget{class_d_f_a_doc-constructors}
+\doxysubsubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_d_f_a_aba857d46e79f094d8798ae0685611826}\index{DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}!DFA@{DFA}}
+\index{DFA@{DFA}!DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{DFA()}{DFA()}}
+{\footnotesize\ttfamily \label{class_d_f_a_aba857d46e79f094d8798ae0685611826} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$::\+\+DFA (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_d_f_a_ac2c98a253476863a5aa60b70c5ba9651}{Sigma\+\_\+t}} \&}]{Sigma}{, }\item[{const \doxymbox{\hyperlink{class_d_f_a_a6495bde0bc76690229192e4b2c24af72}{States\+\_\+t}} \&}]{Q\_}{, }\item[{const Q \&}]{q0}{, }\item[{const \doxymbox{\hyperlink{class_d_f_a_a6495bde0bc76690229192e4b2c24af72}{States\+\_\+t}} \&}]{F}{, }\item[{const \doxymbox{\hyperlink{class_d_f_a_a3440394f4489278ee10e5a7455926d85}{Delta\+\_\+t}} \&}]{delta}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Builds a \doxylink{class_d_f_a}{DFA} and checks that it is valid. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Sigma} & The input alphabet. \\
+\hline
+{\em Q\_} & The set of states. \\
+\hline
+{\em q0} & The start state. \\
+\hline
+{\em F} & The set of final (accepting) states. \\
+\hline
+{\em delta} & The transition function, with one entry for every (state, symbol) pair in Q x Sigma. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & if q0 is not in Q, F is not a subset of Q, the keys of delta are not exactly Q x Sigma, or some value of delta is not in Q. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{class_d_f_a_doc-func-members}
+\Hypertarget{class_d_f_a_doc-func-members}
+\doxysubsubsection{Member Function Documentation}
+\Hypertarget{class_d_f_a_a0ba09b17cd5331dcbea5a733560f335b}\index{DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}!IDs@{IDs}}
+\index{IDs@{IDs}!DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{IDs()}{IDs()}}
+{\footnotesize\ttfamily \label{class_d_f_a_a0ba09b17cd5331dcbea5a733560f335b} 
+template$<$typename S, typename Q$>$ \\
+std::\+vector$<$ \doxymbox{\hyperlink{class_d_f_a_aeac840d8c7391c6901db43507564c166}{ID\+\_\+t}} $>$ \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$::\+\+IDs (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_d_f_a_a7547285dc92294f72da67dcd6d5b07ee}{Word\+\_\+t}} \&}]{w}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Traces the computation on a word. 
+
+For w = abaa the result starts (q0, \+[a, b, a, a]), (q0, \+[b, a, a]), (q1, \+[a, a]), ... and has \texorpdfstring{$\vert$}{|}w\texorpdfstring{$\vert$}{|} + 1 entries.
+
+
+\begin{DoxyParams}{Parameters}
+{\em w} & The input word. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The instantaneous descriptions, one per step. 
+\end{DoxyReturn}
+\Hypertarget{class_d_f_a_a7e4ba5cbae38ec9a4b036e74fa22bcfa}\index{DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}!next@{next}}
+\index{next@{next}!DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{next()}{next()}}
+{\footnotesize\ttfamily \label{class_d_f_a_a7e4ba5cbae38ec9a4b036e74fa22bcfa} 
+template$<$typename S, typename Q$>$ \\
+const Q \& \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$::\+next (\begin{DoxyParamCaption}\item[{const Q \&}]{q}{, }\item[{const S \&}]{a}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Looks up one transition. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & A state. \\
+\hline
+{\em a} & A symbol. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+delta({\ttfamily q}, {\ttfamily a}). 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+out\+\_\+of\+\_\+range} & if ({\ttfamily q}, {\ttfamily a}) is not in Q x Sigma. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_d_f_a_aebacbe8db58720e18d2051de6d734870}\index{DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{class_d_f_a_aebacbe8db58720e18d2051de6d734870} 
+template$<$typename S, typename Q$>$ \\
+bool \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$::\+operator() (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_d_f_a_a7547285dc92294f72da67dcd6d5b07ee}{Word\+\_\+t}} \&}]{w}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Runs the \doxylink{class_d_f_a}{DFA} on a word. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em w} & The input word. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True iff the \doxylink{class_d_f_a}{DFA} accepts {\ttfamily w}. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+out\+\_\+of\+\_\+range} & if {\ttfamily w} contains a symbol not in Sigma. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{class_d_f_a_a1318bcad98b8feb598cd4024815632a5}\index{DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}!to\_string@{to\_string}}
+\index{to\_string@{to\_string}!DFA$<$ S, Q $>$@{DFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{to\_string()}{to\_string()}}
+{\footnotesize\ttfamily \label{class_d_f_a_a1318bcad98b8feb598cd4024815632a5} 
+template$<$typename S, typename Q$>$ \\
+std::\+string \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$::\+to\+\_\+string (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Formats the \doxylink{class_d_f_a}{DFA} as "{}\+DFA(\+Sigma=..., Q=..., q0=..., F=..., delta=...)"{}. 
+
+\begin{DoxyReturn}{Returns}
+The string. Sets print sorted, so equal DFAs print the same. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_d_f_a_8h}{DFA.\+h}}\end{DoxyCompactItemize}

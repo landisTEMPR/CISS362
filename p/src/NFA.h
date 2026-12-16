@@ -8,29 +8,49 @@
 #include "STL_util.h"
 #include "DFA.h"
 
+/// @file NFA.h
+/// @brief Nondeterministic finite automata with epsilon-moves: the NFA
+///        class, union, concatenation, star, and conversion to and from DFAs.
+
 //=============================================================================
-// NFA< S, Q >  (with epsilon transitions)
-//   S = type of the symbols in Sigma
-//   Q = type of the states
-//
-// Epsilon is a special value of type S passed to the constructor. It must NOT
-// be in Sigma. An epsilon-move from q to p is stored as delta[{q, epsilon}].
-//
-// Example:
-//   NFA< std::string, std::string > N(Sigma, Q, q0, F, delta, "");
-//   N(w)   -> true iff N accepts w
+/// @brief A nondeterministic finite automaton with epsilon-moves,
+///        N = (Sigma, Q, q0, F, delta).
+///
+/// Epsilon is a special value of type S passed to the constructor. It must
+/// NOT be in Sigma. An epsilon-move from q to p is stored as
+/// delta[{q, epsilon}]. Unlike a DFA, delta may leave out pairs; a missing
+/// pair means "no move".
+///
+/// @code
+/// NFA< std::string, std::string > N(Sigma, Q, q0, F, delta, "");
+/// N(w)   // true iff N accepts w
+/// @endcode
+///
+/// @tparam S Type of the input symbols (and of epsilon).
+/// @tparam Q Type of the states.
 //=============================================================================
 template < typename S, typename Q >
 class NFA
 {
 public:
-    typedef std::unordered_set< S >                     Sigma_t;
-    typedef std::unordered_set< Q >                     States_t;
+    typedef std::unordered_set< S >                     Sigma_t;   ///< An alphabet.
+    typedef std::unordered_set< Q >                     States_t;  ///< A set of states.
     typedef std::unordered_map< std::pair< Q, S >,
-                                std::unordered_set< Q > > Delta_t;
-    typedef std::vector< S >                            Word_t;
-    typedef std::pair< States_t, Word_t >               ID_t;
+                                std::unordered_set< Q > > Delta_t; ///< delta: (q, a) -> set of states.
+    typedef std::vector< S >                            Word_t;    ///< An input word.
+    typedef std::pair< States_t, Word_t >               ID_t;      ///< (current states, remaining input).
 
+    /// @brief Builds an NFA and checks that it is valid.
+    /// @param Sigma The input alphabet.
+    /// @param Q_ The set of states.
+    /// @param q0 The start state.
+    /// @param F The set of final states.
+    /// @param delta The transition function. Pairs may be missing.
+    /// @param epsilon The value of S that stands for the empty word.
+    /// @throws std::invalid_argument if q0 is not in Q, F is not a subset
+    ///         of Q, epsilon is in Sigma, a key of delta is not in
+    ///         Q x (Sigma + {epsilon}), or a value of delta is not a subset
+    ///         of Q.
     NFA(const Sigma_t & Sigma, const States_t & Q_, const Q & q0,
         const States_t & F, const Delta_t & delta, const S & epsilon)
         : Sigma_(Sigma), Q_(Q_), q0_(q0), F_(F), delta_(delta),
@@ -39,7 +59,10 @@ public:
         validate();
     }
 
-    // Returns true iff the NFA accepts w.
+    /// @brief Runs the NFA on a word by tracking every state it could be in.
+    /// @param w The input word.
+    /// @return True iff some path through the NFA reads @p w and ends in a
+    ///         final state.
     bool operator()(const Word_t & w) const
     {
         States_t X = eclose({q0_});
@@ -47,7 +70,10 @@ public:
         return !(X & F_).empty();
     }
 
-    // Sequence of (current set of states, remaining input).
+    /// @brief Traces the computation on a word.
+    /// @param w The input word.
+    /// @return The sequence of (current set of states, remaining input),
+    ///         with |w| + 1 entries.
     std::vector< ID_t > IDs(const Word_t & w) const
     {
         std::vector< ID_t > ids;
@@ -61,14 +87,20 @@ public:
         return ids;
     }
 
-    // delta(q, a), or the empty set if there is no transition.
+    /// @brief Looks up one transition.
+    /// @param q A state.
+    /// @param a A symbol, or epsilon.
+    /// @return delta(@p q, @p a), or the empty set if there is no transition.
     States_t next(const Q & q, const S & a) const
     {
         auto p = delta_.find({q, a});
         return p == delta_.end() ? States_t() : p->second;
     }
 
-    // All states reachable from X using only epsilon-moves (including X).
+    /// @brief Computes the epsilon-closure of a set of states.
+    /// @param X A set of states.
+    /// @return All states reachable from @p X using only epsilon-moves,
+    ///         including @p X itself.
     States_t eclose(const States_t & X) const
     {
         States_t closure(X);
@@ -83,7 +115,10 @@ public:
         return closure;
     }
 
-    // eclose( union of next(q, a) for q in X )
+    /// @brief Reads one symbol from a set of states.
+    /// @param X The current set of states (already epsilon-closed).
+    /// @param a The symbol read.
+    /// @return eclose( union of next(q, @p a) for q in @p X ).
     States_t step(const States_t & X, const S & a) const
     {
         States_t Y;
@@ -91,13 +126,14 @@ public:
         return eclose(Y);
     }
 
-    const Sigma_t  & Sigma()   const { return Sigma_; }
-    const States_t & Q_set()   const { return Q_; }
-    const Q        & q0()      const { return q0_; }
-    const States_t & F()       const { return F_; }
-    const Delta_t  & delta()   const { return delta_; }
-    const S        & epsilon() const { return epsilon_; }
+    const Sigma_t  & Sigma()   const { return Sigma_; }    ///< The alphabet.
+    const States_t & Q_set()   const { return Q_; }        ///< The set of states.
+    const Q        & q0()      const { return q0_; }       ///< The start state.
+    const States_t & F()       const { return F_; }        ///< The final states.
+    const Delta_t  & delta()   const { return delta_; }    ///< The transition function.
+    const S        & epsilon() const { return epsilon_; }  ///< The value used for epsilon.
 
+    /// @brief Formats the NFA as "NFA(Sigma=..., Q=..., q0=..., F=..., delta=...)".
     std::string to_string() const
     {
         return "NFA(Sigma=" + std::to_string(Sigma_) +
@@ -144,6 +180,7 @@ private:
     S        epsilon_;
 };
 
+/// @brief Prints N.to_string().
 template < typename S, typename Q >
 std::ostream & operator<<(std::ostream & cout, const NFA< S, Q > & N)
 {
@@ -190,6 +227,16 @@ void check_same_epsilon_(const NFA< S, Q > & N1, const NFA< S, Q > & N2)
 }
 
 // New start state (0, Q{}) with epsilon-moves to both old start states.
+/// @brief Builds an NFA for L(N1) union L(N2).
+///
+/// Adds a new start state (0, Q{}) with epsilon-moves to both old start
+/// states. States of @p N1 are tagged (1, q) and states of @p N2 are tagged
+/// (2, q), so the two NFAs may reuse state names.
+///
+/// @param N1 The first NFA.
+/// @param N2 The second NFA. Must use the same epsilon as @p N1.
+/// @return An NFA over the union of the two alphabets.
+/// @throws std::invalid_argument if the NFAs use different epsilons.
 template < typename S, typename Q >
 NFA< S, std::pair< int, Q > > nfa_union(const NFA< S, Q > & N1,
                                         const NFA< S, Q > & N2)
@@ -213,6 +260,15 @@ NFA< S, std::pair< int, Q > > nfa_union(const NFA< S, Q > & N1,
 }
 
 // Epsilon-moves from every final state of N1 to the start state of N2.
+/// @brief Builds an NFA for the concatenation L(N1)L(N2).
+///
+/// Adds epsilon-moves from every final state of @p N1 to the start state
+/// of @p N2. Only @p N2's final states stay final.
+///
+/// @param N1 The first NFA.
+/// @param N2 The second NFA. Must use the same epsilon as @p N1.
+/// @return An NFA with states tagged (1, q) and (2, q).
+/// @throws std::invalid_argument if the NFAs use different epsilons.
 template < typename S, typename Q >
 NFA< S, std::pair< int, Q > > nfa_concat(const NFA< S, Q > & N1,
                                          const NFA< S, Q > & N2)
@@ -235,6 +291,14 @@ NFA< S, std::pair< int, Q > > nfa_concat(const NFA< S, Q > & N1,
 
 // New final start state (0, Q{}) with an epsilon-move to the old start
 // state, and epsilon-moves from every old final state back to the old start.
+/// @brief Builds an NFA for the Kleene star L(N)*.
+///
+/// Adds a new start state (0, Q{}) that is also final, so the empty word is
+/// accepted, with an epsilon-move to the old start. Every old final state
+/// gets an epsilon-move back to the old start, so the NFA can loop.
+///
+/// @param N The NFA.
+/// @return An NFA with states tagged (0, Q{}) and (1, q).
 template < typename S, typename Q >
 NFA< S, std::pair< int, Q > > nfa_star(const NFA< S, Q > & N)
 {
@@ -262,6 +326,10 @@ NFA< S, std::pair< int, Q > > nfa_star(const NFA< S, Q > & N)
 
 // DFA -> NFA: delta'(q, a) = { delta(q, a) }.
 // epsilon is the value the NFA uses for epsilon (must not be in Sigma).
+/// @brief Converts a DFA to an equivalent NFA.
+/// @param M The DFA.
+/// @param epsilon The value the NFA uses for epsilon. Must not be in Sigma.
+/// @return An NFA with the same states, where delta'(q, a) = { delta(q, a) }.
 template < typename S, typename Q >
 NFA< S, Q > to_NFA(const DFA< S, Q > & M, const S & epsilon)
 {
@@ -274,6 +342,17 @@ NFA< S, Q > to_NFA(const DFA< S, Q > & M, const S & epsilon)
 // Start from eclose({q0}) and BFS over the reachable subsets only.
 // A subset is final iff it contains a final state of N.
 // (The empty set shows up as a dead state when needed, so delta is total.)
+/// @brief Converts an NFA to an equivalent DFA (subset construction).
+///
+/// Each DFA state is a set of NFA states: every state the NFA could be in
+/// after reading the same input. Starts from eclose({q0}) and builds only
+/// the subsets reachable from it. A subset is final iff it contains a final
+/// state of @p N. The empty set appears as a dead state when needed, so
+/// delta is total.
+///
+/// @param N The NFA.
+/// @return A DFA whose states are sets of states of @p N. In the worst case
+///         it has 2^|Q| states.
 template < typename S, typename Q >
 DFA< S, std::unordered_set< Q > > to_DFA(const NFA< S, Q > & N)
 {

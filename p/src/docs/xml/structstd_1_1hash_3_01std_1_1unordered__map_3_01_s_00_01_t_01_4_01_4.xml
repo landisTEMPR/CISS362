@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1hash_3_01std_1_1unordered__map_3_01_s_00_01_t_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>std::hash&lt; std::unordered_map&lt; S, T &gt; &gt;</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename S</type>
+      </param>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structstd_1_1hash_3_01std_1_1unordered__map_3_01_s_00_01_t_01_4_01_4_1abe7d6031dfb28358cf1465e721f637ca" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t std::hash&lt; std::unordered_map&lt; S, T &gt; &gt;::operator()</definition>
+        <argsstring>(const std::unordered_map&lt; S, T &gt; &amp;x) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>std::hash&lt; std::unordered_map&lt; S, T &gt; &gt;::operator()</qualifiedname>
+        <param>
+          <type>const std::unordered_map&lt; S, T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="471" column="16" bodyfile="STL_util.h" bodystart="471" bodyend="475"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="STL_util.h" line="469" column="5" bodyfile="STL_util.h" bodystart="470" bodyend="476"/>
+    <listofallmembers>
+      <member refid="structstd_1_1hash_3_01std_1_1unordered__map_3_01_s_00_01_t_01_4_01_4_1abe7d6031dfb28358cf1465e721f637ca" prot="public" virt="non-virtual"><scope>std::hash&lt; std::unordered_map&lt; S, T &gt; &gt;</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,748 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_p_d_a" kind="class" language="C++" prot="public">
+    <compoundname>PDA</compoundname>
+    <includes local="no">PDA.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename S</type>
+      </param>
+      <param>
+        <type>typename Q</type>
+      </param>
+      <param>
+        <type>typename G</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="class_p_d_a_1aded3129003f4a19ce870cdd7ccd3cf52" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Mode</name>
+        <qualifiedname>PDA::Mode</qualifiedname>
+        <enumvalue id="class_p_d_a_1aded3129003f4a19ce870cdd7ccd3cf52ad94e49ed9dd134c1d73868e6993ca8f4" prot="public">
+          <name>FINAL_STATE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_p_d_a_1aded3129003f4a19ce870cdd7ccd3cf52a5648d855e04da33b832fc2df1e486ec1" prot="public">
+          <name>EMPTY_STACK</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>How the <ref refid="class_p_d_a" kindref="compound">PDA</ref> accepts: by ending in a final state, or by emptying its stack. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="37" column="5" bodyfile="PDA.h" bodystart="37" bodyend="37"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1ae32d6867fc26dcfb7b9ec5990d99c9b7" prot="public" static="no">
+        <type>std::unordered_set&lt; S &gt;</type>
+        <definition>typedef std::unordered_set&lt; S &gt; PDA&lt; S, Q, G &gt;::Sigma_t</definition>
+        <argsstring></argsstring>
+        <name>Sigma_t</name>
+        <qualifiedname>PDA::Sigma_t</qualifiedname>
+        <briefdescription>
+<para>The input alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="39" column="53" bodyfile="PDA.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1aade081cc166d93bd57241ca281a13b49" prot="public" static="no">
+        <type>std::unordered_set&lt; G &gt;</type>
+        <definition>typedef std::unordered_set&lt; G &gt; PDA&lt; S, Q, G &gt;::Gamma_t</definition>
+        <argsstring></argsstring>
+        <name>Gamma_t</name>
+        <qualifiedname>PDA::Gamma_t</qualifiedname>
+        <briefdescription>
+<para>The stack alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="40" column="53" bodyfile="PDA.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1a7cb524c2ce49dd0c4477558ad8b8b8fe" prot="public" static="no">
+        <type>std::unordered_set&lt; Q &gt;</type>
+        <definition>typedef std::unordered_set&lt; Q &gt; PDA&lt; S, Q, G &gt;::States_t</definition>
+        <argsstring></argsstring>
+        <name>States_t</name>
+        <qualifiedname>PDA::States_t</qualifiedname>
+        <briefdescription>
+<para>A set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="41" column="53" bodyfile="PDA.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1afa6f4948961e79439b59ed8518d36813" prot="public" static="no">
+        <type>std::pair&lt; Q, std::pair&lt; S, G &gt; &gt;</type>
+        <definition>typedef std::pair&lt; Q, std::pair&lt; S, G &gt; &gt; PDA&lt; S, Q, G &gt;::Key_t</definition>
+        <argsstring></argsstring>
+        <name>Key_t</name>
+        <qualifiedname>PDA::Key_t</qualifiedname>
+        <briefdescription>
+<para>(q, (a, X)) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="42" column="34" bodyfile="PDA.h" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1a1350a6c3d97d09f68b573cb35b2422ef" prot="public" static="no">
+        <type>std::pair&lt; Q, std::vector&lt; G &gt; &gt;</type>
+        <definition>typedef std::pair&lt; Q, std::vector&lt; G &gt; &gt; PDA&lt; S, Q, G &gt;::Move_t</definition>
+        <argsstring></argsstring>
+        <name>Move_t</name>
+        <qualifiedname>PDA::Move_t</qualifiedname>
+        <briefdescription>
+<para>(p, gamma) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="43" column="35" bodyfile="PDA.h" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1a8dba56b02836b5d3795eeca39838ef4d" prot="public" static="no">
+        <type>std::unordered_map&lt; <ref refid="class_p_d_a_1afa6f4948961e79439b59ed8518d36813" kindref="member">Key_t</ref>, std::unordered_set&lt; <ref refid="class_p_d_a_1a1350a6c3d97d09f68b573cb35b2422ef" kindref="member">Move_t</ref> &gt; &gt;</type>
+        <definition>typedef std::unordered_map&lt; Key_t, std::unordered_set&lt; Move_t &gt; &gt; PDA&lt; S, Q, G &gt;::Delta_t</definition>
+        <argsstring></argsstring>
+        <name>Delta_t</name>
+        <qualifiedname>PDA::Delta_t</qualifiedname>
+        <briefdescription>
+<para>delta: key -&gt; set of moves. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="45" column="2" bodyfile="PDA.h" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1ac3f1c34495e3c288addd13c2cb9cc999" prot="public" static="no">
+        <type>std::vector&lt; S &gt;</type>
+        <definition>typedef std::vector&lt; S &gt; PDA&lt; S, Q, G &gt;::Word_t</definition>
+        <argsstring></argsstring>
+        <name>Word_t</name>
+        <qualifiedname>PDA::Word_t</qualifiedname>
+        <briefdescription>
+<para>An input word. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="46" column="53" bodyfile="PDA.h" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1abf50b5477a0d5f17bccc9575098d50d7" prot="public" static="no">
+        <type>std::vector&lt; G &gt;</type>
+        <definition>typedef std::vector&lt; G &gt; PDA&lt; S, Q, G &gt;::Stack_t</definition>
+        <argsstring></argsstring>
+        <name>Stack_t</name>
+        <qualifiedname>PDA::Stack_t</qualifiedname>
+        <briefdescription>
+<para>A stack. [0] = top. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="47" column="53" bodyfile="PDA.h" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_p_d_a_1afbda47613194cb06f6696ce7edde5327" prot="public" static="no">
+        <type>std::pair&lt; Q, std::pair&lt; <ref refid="class_p_d_a_1ac3f1c34495e3c288addd13c2cb9cc999" kindref="member">Word_t</ref>, <ref refid="class_p_d_a_1abf50b5477a0d5f17bccc9575098d50d7" kindref="member">Stack_t</ref> &gt; &gt;</type>
+        <definition>typedef std::pair&lt; Q, std::pair&lt; Word_t, Stack_t &gt; &gt; PDA&lt; S, Q, G &gt;::ID_t</definition>
+        <argsstring></argsstring>
+        <name>ID_t</name>
+        <qualifiedname>PDA::ID_t</qualifiedname>
+        <briefdescription>
+<para>(state, (remaining input, stack)). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="49" column="23" bodyfile="PDA.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_p_d_a_1ac0a7a2d389edcec97d903c21d1762c4c" prot="private" static="no" mutable="no">
+        <type><ref refid="class_p_d_a_1ae32d6867fc26dcfb7b9ec5990d99c9b7" kindref="member">Sigma_t</ref></type>
+        <definition>Sigma_t PDA&lt; S, Q, G &gt;::Sigma_</definition>
+        <argsstring></argsstring>
+        <name>Sigma_</name>
+        <qualifiedname>PDA::Sigma_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="199" column="14" bodyfile="PDA.h" bodystart="199" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_p_d_a_1a68af86a716fc5d5d53dab7fb981245d7" prot="private" static="no" mutable="no">
+        <type><ref refid="class_p_d_a_1aade081cc166d93bd57241ca281a13b49" kindref="member">Gamma_t</ref></type>
+        <definition>Gamma_t PDA&lt; S, Q, G &gt;::Gamma_</definition>
+        <argsstring></argsstring>
+        <name>Gamma_</name>
+        <qualifiedname>PDA::Gamma_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="200" column="14" bodyfile="PDA.h" bodystart="200" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_p_d_a_1a2944b1a64b2757d858979dc085435dab" prot="private" static="no" mutable="no">
+        <type><ref refid="class_p_d_a_1a7cb524c2ce49dd0c4477558ad8b8b8fe" kindref="member">States_t</ref></type>
+        <definition>States_t PDA&lt; S, Q, G &gt;::Q_</definition>
+        <argsstring></argsstring>
+        <name>Q_</name>
+        <qualifiedname>PDA::Q_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="201" column="14" bodyfile="PDA.h" bodystart="201" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_p_d_a_1a658c8a6f60dbb91d212d3e7ae20c913f" prot="private" static="no" mutable="no">
+        <type>Q</type>
+        <definition>Q PDA&lt; S, Q, G &gt;::q0_</definition>
+        <argsstring></argsstring>
+        <name>q0_</name>
+        <qualifiedname>PDA::q0_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="202" column="14" bodyfile="PDA.h" bodystart="202" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_p_d_a_1a587c5286072644b74c249cda13d66840" prot="private" static="no" mutable="no">
+        <type>G</type>
+        <definition>G PDA&lt; S, Q, G &gt;::Z0_</definition>
+        <argsstring></argsstring>
+        <name>Z0_</name>
+        <qualifiedname>PDA::Z0_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="203" column="14" bodyfile="PDA.h" bodystart="203" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_p_d_a_1affb77f257e10654b68325e4a1126d80e" prot="private" static="no" mutable="no">
+        <type><ref refid="class_p_d_a_1a7cb524c2ce49dd0c4477558ad8b8b8fe" kindref="member">States_t</ref></type>
+        <definition>States_t PDA&lt; S, Q, G &gt;::F_</definition>
+        <argsstring></argsstring>
+        <name>F_</name>
+        <qualifiedname>PDA::F_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="204" column="14" bodyfile="PDA.h" bodystart="204" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_p_d_a_1ad258ba6af65869ec7c185ddfe7ac5998" prot="private" static="no" mutable="no">
+        <type><ref refid="class_p_d_a_1a8dba56b02836b5d3795eeca39838ef4d" kindref="member">Delta_t</ref></type>
+        <definition>Delta_t PDA&lt; S, Q, G &gt;::delta_</definition>
+        <argsstring></argsstring>
+        <name>delta_</name>
+        <qualifiedname>PDA::delta_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="205" column="14" bodyfile="PDA.h" bodystart="205" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_p_d_a_1a4401646c7a3b2cff4de6ec0a21e8077b" prot="private" static="no" mutable="no">
+        <type>S</type>
+        <definition>S PDA&lt; S, Q, G &gt;::epsilon_</definition>
+        <argsstring></argsstring>
+        <name>epsilon_</name>
+        <qualifiedname>PDA::epsilon_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="206" column="14" bodyfile="PDA.h" bodystart="206" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_p_d_a_1a05ea5a6cc98f2af59554ea6e8e0e99b8" prot="private" static="no" mutable="no">
+        <type><ref refid="class_p_d_a_1aded3129003f4a19ce870cdd7ccd3cf52" kindref="member">Mode</ref></type>
+        <definition>Mode PDA&lt; S, Q, G &gt;::mode_</definition>
+        <argsstring></argsstring>
+        <name>mode_</name>
+        <qualifiedname>PDA::mode_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="207" column="14" bodyfile="PDA.h" bodystart="207" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_p_d_a_1a94953a3ccb36df68dd46c62deed67b48" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>PDA&lt; S, Q, G &gt;::PDA</definition>
+        <argsstring>(const Sigma_t &amp;Sigma, const Gamma_t &amp;Gamma, const States_t &amp;Q_, const Q &amp;q0, const G &amp;Z0, const States_t &amp;F, const Delta_t &amp;delta, const S &amp;epsilon, Mode mode=Mode::FINAL_STATE)</argsstring>
+        <name>PDA</name>
+        <qualifiedname>PDA::PDA</qualifiedname>
+        <param>
+          <type>const <ref refid="class_p_d_a_1ae32d6867fc26dcfb7b9ec5990d99c9b7" kindref="member">Sigma_t</ref> &amp;</type>
+          <declname>Sigma</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_p_d_a_1aade081cc166d93bd57241ca281a13b49" kindref="member">Gamma_t</ref> &amp;</type>
+          <declname>Gamma</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_p_d_a_1a7cb524c2ce49dd0c4477558ad8b8b8fe" kindref="member">States_t</ref> &amp;</type>
+          <declname>Q_</declname>
+        </param>
+        <param>
+          <type>const Q &amp;</type>
+          <declname>q0</declname>
+        </param>
+        <param>
+          <type>const G &amp;</type>
+          <declname>Z0</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_p_d_a_1a7cb524c2ce49dd0c4477558ad8b8b8fe" kindref="member">States_t</ref> &amp;</type>
+          <declname>F</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_p_d_a_1a8dba56b02836b5d3795eeca39838ef4d" kindref="member">Delta_t</ref> &amp;</type>
+          <declname>delta</declname>
+        </param>
+        <param>
+          <type>const S &amp;</type>
+          <declname>epsilon</declname>
+        </param>
+        <param>
+          <type><ref refid="class_p_d_a_1aded3129003f4a19ce870cdd7ccd3cf52" kindref="member">Mode</ref></type>
+          <declname>mode</declname>
+          <defval>Mode::FINAL_STATE</defval>
+        </param>
+        <briefdescription>
+<para>Builds a <ref refid="class_p_d_a" kindref="compound">PDA</ref> and checks that it is valid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Sigma</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input alphabet. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Gamma</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The stack alphabet. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Q_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set of states. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>q0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The start state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Z0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The symbol on the stack at the start. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The final states (unused when <computeroutput>mode</computeroutput> is EMPTY_STACK). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The transition function. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>epsilon</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value of S that stands for &quot;read nothing&quot;. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>mode</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>FINAL_STATE (the default) or EMPTY_STACK. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if q0 is not in Q, Z0 is not in Gamma, F is not a subset of Q, epsilon is in Sigma, or delta uses a state, input symbol or stack symbol that is not declared. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="64" column="5" bodyfile="PDA.h" bodystart="64" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1ac7446cb8513f35d0a12e7e1a249ddb90" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool PDA&lt; S, Q, G &gt;::operator()</definition>
+        <argsstring>(const Word_t &amp;w) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>PDA::operator()</qualifiedname>
+        <param>
+          <type>const <ref refid="class_p_d_a_1ac3f1c34495e3c288addd13c2cb9cc999" kindref="member">Word_t</ref> &amp;</type>
+          <declname>w</declname>
+        </param>
+        <briefdescription>
+<para>Runs the <ref refid="class_p_d_a" kindref="compound">PDA</ref> on a word. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Breadth-first search over instantaneous descriptions starting at (q0, (w, [Z0])). A visited set and a cap on the stack height keep epsilon-moves from making the search run forever.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input word. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True iff some sequence of moves reads all of <computeroutput>w</computeroutput> and accepts. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="84" column="10" bodyfile="PDA.h" bodystart="84" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1ac7ebc9c22cbbfc1c7dac6a6957c13ef7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_p_d_a_1afbda47613194cb06f6696ce7edde5327" kindref="member">ID_t</ref> &gt;</type>
+        <definition>std::vector&lt; ID_t &gt; PDA&lt; S, Q, G &gt;::next_IDs</definition>
+        <argsstring>(const ID_t &amp;id) const</argsstring>
+        <name>next_IDs</name>
+        <qualifiedname>PDA::next_IDs</qualifiedname>
+        <param>
+          <type>const <ref refid="class_p_d_a_1afbda47613194cb06f6696ce7edde5327" kindref="member">ID_t</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+<para>Lists every ID one move away. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>An instantaneous description (state, (input, stack)). </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>All IDs reachable in exactly one move from <computeroutput>id</computeroutput>, by an epsilon-move or by reading the next input symbol. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="118" column="17" bodyfile="PDA.h" bodystart="118" bodyend="143"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1a0da4b16021af3da2bf3331da1f214c7d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_p_d_a_1ae32d6867fc26dcfb7b9ec5990d99c9b7" kindref="member">Sigma_t</ref> &amp;</type>
+        <definition>const Sigma_t &amp; PDA&lt; S, Q, G &gt;::Sigma</definition>
+        <argsstring>() const</argsstring>
+        <name>Sigma</name>
+        <qualifiedname>PDA::Sigma</qualifiedname>
+        <briefdescription>
+<para>The input alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="145" column="21" bodyfile="PDA.h" bodystart="145" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1ad7371bd7d933f0a7f41c10e27ed63e45" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_p_d_a_1aade081cc166d93bd57241ca281a13b49" kindref="member">Gamma_t</ref> &amp;</type>
+        <definition>const Gamma_t &amp; PDA&lt; S, Q, G &gt;::Gamma</definition>
+        <argsstring>() const</argsstring>
+        <name>Gamma</name>
+        <qualifiedname>PDA::Gamma</qualifiedname>
+        <briefdescription>
+<para>The stack alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="146" column="21" bodyfile="PDA.h" bodystart="146" bodyend="145"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1a732f6b24ef09bf86d1ad10a796aa1251" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_p_d_a_1a7cb524c2ce49dd0c4477558ad8b8b8fe" kindref="member">States_t</ref> &amp;</type>
+        <definition>const States_t &amp; PDA&lt; S, Q, G &gt;::Q_set</definition>
+        <argsstring>() const</argsstring>
+        <name>Q_set</name>
+        <qualifiedname>PDA::Q_set</qualifiedname>
+        <briefdescription>
+<para>The set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="147" column="21" bodyfile="PDA.h" bodystart="147" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1a4e17a622d741fcdc23838775451c26e0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Q &amp;</type>
+        <definition>const Q &amp; PDA&lt; S, Q, G &gt;::q0</definition>
+        <argsstring>() const</argsstring>
+        <name>q0</name>
+        <qualifiedname>PDA::q0</qualifiedname>
+        <briefdescription>
+<para>The start state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="148" column="21" bodyfile="PDA.h" bodystart="148" bodyend="147"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1a2c890afea598b1857eeadfb79028c0b8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const G &amp;</type>
+        <definition>const G &amp; PDA&lt; S, Q, G &gt;::Z0</definition>
+        <argsstring>() const</argsstring>
+        <name>Z0</name>
+        <qualifiedname>PDA::Z0</qualifiedname>
+        <briefdescription>
+<para>The initial stack symbol. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="149" column="21" bodyfile="PDA.h" bodystart="149" bodyend="148"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1a4039aac337afadff9b18a7dc5db10f00" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_p_d_a_1a7cb524c2ce49dd0c4477558ad8b8b8fe" kindref="member">States_t</ref> &amp;</type>
+        <definition>const States_t &amp; PDA&lt; S, Q, G &gt;::F</definition>
+        <argsstring>() const</argsstring>
+        <name>F</name>
+        <qualifiedname>PDA::F</qualifiedname>
+        <briefdescription>
+<para>The final states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="150" column="21" bodyfile="PDA.h" bodystart="150" bodyend="149"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1aa90c08038a4d8c890a753504add45d16" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_p_d_a_1a8dba56b02836b5d3795eeca39838ef4d" kindref="member">Delta_t</ref> &amp;</type>
+        <definition>const Delta_t &amp; PDA&lt; S, Q, G &gt;::delta</definition>
+        <argsstring>() const</argsstring>
+        <name>delta</name>
+        <qualifiedname>PDA::delta</qualifiedname>
+        <briefdescription>
+<para>The transition function. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="151" column="21" bodyfile="PDA.h" bodystart="151" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1adb46e949055866d34a932953c150d2be" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const S &amp;</type>
+        <definition>const S &amp; PDA&lt; S, Q, G &gt;::epsilon</definition>
+        <argsstring>() const</argsstring>
+        <name>epsilon</name>
+        <qualifiedname>PDA::epsilon</qualifiedname>
+        <briefdescription>
+<para>The value used for epsilon. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="152" column="21" bodyfile="PDA.h" bodystart="152" bodyend="151"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1a078ca40301443088ce5c75656c6b74e9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_p_d_a_1aded3129003f4a19ce870cdd7ccd3cf52" kindref="member">Mode</ref></type>
+        <definition>Mode PDA&lt; S, Q, G &gt;::mode</definition>
+        <argsstring>() const</argsstring>
+        <name>mode</name>
+        <qualifiedname>PDA::mode</qualifiedname>
+        <briefdescription>
+<para>The acceptance mode. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="153" column="22" bodyfile="PDA.h" bodystart="153" bodyend="152"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_p_d_a_1ace275dca5d2a500ede596798fffab05a" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void PDA&lt; S, Q, G &gt;::validate</definition>
+        <argsstring>() const</argsstring>
+        <name>validate</name>
+        <qualifiedname>PDA::validate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="158" column="10" bodyfile="PDA.h" bodystart="158" bodyend="188"/>
+      </memberdef>
+      <memberdef kind="function" id="class_p_d_a_1a24f06f804e53d2be17419e5f5dbeb85d" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool PDA&lt; S, Q, G &gt;::accepting</definition>
+        <argsstring>(const ID_t &amp;id) const</argsstring>
+        <name>accepting</name>
+        <qualifiedname>PDA::accepting</qualifiedname>
+        <param>
+          <type>const <ref refid="class_p_d_a_1afbda47613194cb06f6696ce7edde5327" kindref="member">ID_t</ref> &amp;</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="PDA.h" line="192" column="10" bodyfile="PDA.h" bodystart="192" bodyend="197"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A nondeterministic pushdown automaton P = (Sigma, Gamma, Q, q0, Z0, F, delta). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>A move reads (state q, input a or epsilon, stack top X), pops X, and non-deterministically picks one (p, gamma): go to p and push gamma. gamma[0] becomes the new top of the stack; gamma = [] means pop only. <programlisting><codeline><highlight class="normal"><ref refid="class_p_d_a_1aa90c08038a4d8c890a753504add45d16" kindref="member">delta</ref>[{q,<sp/>{a,<sp/>X}}]<sp/>=<sp/>{<sp/>{p,<sp/>gamma},<sp/>...<sp/>}</highlight></codeline>
+</programlisting> The acceptance mode is either FINAL_STATE or EMPTY_STACK.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the input symbols (and of epsilon). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Q</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the states. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>G</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the stack symbols. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="PDA.h" line="33" column="1" bodyfile="PDA.h" bodystart="34" bodyend="208"/>
+    <listofallmembers>
+      <member refid="class_p_d_a_1a24f06f804e53d2be17419e5f5dbeb85d" prot="private" virt="non-virtual"><scope>PDA</scope><name>accepting</name></member>
+      <member refid="class_p_d_a_1aa90c08038a4d8c890a753504add45d16" prot="public" virt="non-virtual"><scope>PDA</scope><name>delta</name></member>
+      <member refid="class_p_d_a_1ad258ba6af65869ec7c185ddfe7ac5998" prot="private" virt="non-virtual"><scope>PDA</scope><name>delta_</name></member>
+      <member refid="class_p_d_a_1a8dba56b02836b5d3795eeca39838ef4d" prot="public" virt="non-virtual"><scope>PDA</scope><name>Delta_t</name></member>
+      <member refid="class_p_d_a_1adb46e949055866d34a932953c150d2be" prot="public" virt="non-virtual"><scope>PDA</scope><name>epsilon</name></member>
+      <member refid="class_p_d_a_1a4401646c7a3b2cff4de6ec0a21e8077b" prot="private" virt="non-virtual"><scope>PDA</scope><name>epsilon_</name></member>
+      <member refid="class_p_d_a_1a4039aac337afadff9b18a7dc5db10f00" prot="public" virt="non-virtual"><scope>PDA</scope><name>F</name></member>
+      <member refid="class_p_d_a_1affb77f257e10654b68325e4a1126d80e" prot="private" virt="non-virtual"><scope>PDA</scope><name>F_</name></member>
+      <member refid="class_p_d_a_1ad7371bd7d933f0a7f41c10e27ed63e45" prot="public" virt="non-virtual"><scope>PDA</scope><name>Gamma</name></member>
+      <member refid="class_p_d_a_1a68af86a716fc5d5d53dab7fb981245d7" prot="private" virt="non-virtual"><scope>PDA</scope><name>Gamma_</name></member>
+      <member refid="class_p_d_a_1aade081cc166d93bd57241ca281a13b49" prot="public" virt="non-virtual"><scope>PDA</scope><name>Gamma_t</name></member>
+      <member refid="class_p_d_a_1afbda47613194cb06f6696ce7edde5327" prot="public" virt="non-virtual"><scope>PDA</scope><name>ID_t</name></member>
+      <member refid="class_p_d_a_1afa6f4948961e79439b59ed8518d36813" prot="public" virt="non-virtual"><scope>PDA</scope><name>Key_t</name></member>
+      <member refid="class_p_d_a_1aded3129003f4a19ce870cdd7ccd3cf52" prot="public" virt="non-virtual"><scope>PDA</scope><name>Mode</name></member>
+      <member refid="class_p_d_a_1a078ca40301443088ce5c75656c6b74e9" prot="public" virt="non-virtual"><scope>PDA</scope><name>mode</name></member>
+      <member refid="class_p_d_a_1a05ea5a6cc98f2af59554ea6e8e0e99b8" prot="private" virt="non-virtual"><scope>PDA</scope><name>mode_</name></member>
+      <member refid="class_p_d_a_1a1350a6c3d97d09f68b573cb35b2422ef" prot="public" virt="non-virtual"><scope>PDA</scope><name>Move_t</name></member>
+      <member refid="class_p_d_a_1ac7ebc9c22cbbfc1c7dac6a6957c13ef7" prot="public" virt="non-virtual"><scope>PDA</scope><name>next_IDs</name></member>
+      <member refid="class_p_d_a_1ac7446cb8513f35d0a12e7e1a249ddb90" prot="public" virt="non-virtual"><scope>PDA</scope><name>operator()</name></member>
+      <member refid="class_p_d_a_1a94953a3ccb36df68dd46c62deed67b48" prot="public" virt="non-virtual"><scope>PDA</scope><name>PDA</name></member>
+      <member refid="class_p_d_a_1a4e17a622d741fcdc23838775451c26e0" prot="public" virt="non-virtual"><scope>PDA</scope><name>q0</name></member>
+      <member refid="class_p_d_a_1a658c8a6f60dbb91d212d3e7ae20c913f" prot="private" virt="non-virtual"><scope>PDA</scope><name>q0_</name></member>
+      <member refid="class_p_d_a_1a2944b1a64b2757d858979dc085435dab" prot="private" virt="non-virtual"><scope>PDA</scope><name>Q_</name></member>
+      <member refid="class_p_d_a_1a732f6b24ef09bf86d1ad10a796aa1251" prot="public" virt="non-virtual"><scope>PDA</scope><name>Q_set</name></member>
+      <member refid="class_p_d_a_1a0da4b16021af3da2bf3331da1f214c7d" prot="public" virt="non-virtual"><scope>PDA</scope><name>Sigma</name></member>
+      <member refid="class_p_d_a_1ac0a7a2d389edcec97d903c21d1762c4c" prot="private" virt="non-virtual"><scope>PDA</scope><name>Sigma_</name></member>
+      <member refid="class_p_d_a_1ae32d6867fc26dcfb7b9ec5990d99c9b7" prot="public" virt="non-virtual"><scope>PDA</scope><name>Sigma_t</name></member>
+      <member refid="class_p_d_a_1abf50b5477a0d5f17bccc9575098d50d7" prot="public" virt="non-virtual"><scope>PDA</scope><name>Stack_t</name></member>
+      <member refid="class_p_d_a_1a7cb524c2ce49dd0c4477558ad8b8b8fe" prot="public" virt="non-virtual"><scope>PDA</scope><name>States_t</name></member>
+      <member refid="class_p_d_a_1ace275dca5d2a500ede596798fffab05a" prot="private" virt="non-virtual"><scope>PDA</scope><name>validate</name></member>
+      <member refid="class_p_d_a_1ac3f1c34495e3c288addd13c2cb9cc999" prot="public" virt="non-virtual"><scope>PDA</scope><name>Word_t</name></member>
+      <member refid="class_p_d_a_1a2c890afea598b1857eeadfb79028c0b8" prot="public" virt="non-virtual"><scope>PDA</scope><name>Z0</name></member>
+      <member refid="class_p_d_a_1a587c5286072644b74c249cda13d66840" prot="private" virt="non-virtual"><scope>PDA</scope><name>Z0_</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

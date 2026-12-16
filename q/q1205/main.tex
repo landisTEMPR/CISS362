@@ -1,0 +1,347 @@
+\input{thispreamble}
+
+The goal is to compute with a given NFA and identify whether a string is accepted or not.
+For both NFAs, $\Sigma=\{a, b\}$.
+
+For each string either enter YES if the string is accepted by the NFA in question or enter
+NO if it is not.
+
+\textsc{Note.}
+The second question was contributed by Michael Harms during
+the CISS362A class in Fall 2010.
+Right after I taught the class how to draw state diagrams in \LaTeX,
+he wanted to try it out and created this problem (with solution).
+%Michael Harms passed away May 14, 2012.
+
+\newpage
+%------------------------------------------------------------------------------
+\begin{center}
+\begin{tikzpicture}[shorten >=1pt, node distance=2cm, auto, initial text=, initial where=above, >=triangle 60, double distance=2pt]
+\node[state,initial]   (q_0) at (0,0)   {$q_0$};
+\node[state]           (q_1) at (-2,-2) {$q_1$};
+\node[state,accepting] (q_2) at (2,-2)  {$q_2$};
+\node[state,accepting] (q_3) at (-4,-4) {$q_3$};
+\node[state]           (q_4) at (0,-4)  {$q_4$};
+\node[state,accepting] (q_5) at (4,-4)  {$q_5$};
+
+\path[->]
+  (q_0) edge [above]        node {$a$}     (q_1)
+  (q_0) edge [loop right]   node {$b$}     ()
+  (q_0) edge                node {$\ep$}   (q_2)
+  (q_1) edge                node {$b$}     (q_2)
+  (q_1) edge [loop above]   node {$a$}     ()
+  (q_1) edge [above]        node {$a$}     (q_3)
+  (q_1) edge                node {$a$}     (q_4)
+  (q_2) edge [above]        node {$b$}     (q_4)
+  (q_2) edge                node {$b$}     (q_5)
+  (q_4) edge [above]        node {$b$}     (q_3)
+  (q_5) edge [above]        node {$a$}     (q_4)
+  (q_3) edge [bend right]   node {$a,b$}   (q_5)
+  (q_5) edge [bend left=45] node {$\ep,b$} (q_3)
+;
+\end{tikzpicture}
+\end{center}
+
+%------------------------------------------------------------------------------
+\nextq
+$\ep$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$a$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$b$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$aa$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$ab$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$ba$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$bb$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$aaa$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$aab$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$aba$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$baa$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$abb$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$bab$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$bba$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$bbb$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+\newpage
+%------------------------------------------------------------------------------
+\begin{center}
+\begin{tikzpicture}[shorten >=1pt, node distance=2cm, auto, initial text=, >=triangle 60, double distance=2pt]
+\node[state,initial]	(q_0)          	 {$q_0$};
+\node[state]		(q_1) at (3, 0)	 {$q_1$};
+\node[state,accepting] 	(q_2) at (6, 0)  {$q_2$};
+\node[state] 		(q_3) at (9, -1) {$q_3$};
+\node[state] 		(q_4) at (0, -2) {$q_4$};
+\node[state,accepting] 	(q_5) at (3, -2) {$q_5$};
+\node[state] 		(q_6) at (6, -2) {$q_6$};
+
+\path[->]
+  (q_0) edge                     node {$a$} 	     (q_1)
+  (q_0) edge [bend left=45]	 node {$a,b$} 	     (q_2)
+  (q_0) edge [left]		 node {$b,\epsilon$} (q_4)
+  (q_1) edge [left]		 node {$a$} 	     (q_5)
+  (q_1) edge  		         node {$\epsilon$}   (q_6)
+  (q_2) edge 	 	         node {$a,b$} 	     (q_3)
+  (q_2) edge [above] 		 node {$b$} 	     (q_1)
+  (q_3) edge [loop right] 	 node {$a$} 	     ()
+  (q_4) edge 		         node {$b$}	     (q_1)
+  (q_4) edge [below, bend right] node {$a$}	     (q_5)
+  (q_5) edge [above]		 node {$a$}	     (q_4)
+  (q_6) edge 			 node {$b$}	     (q_5)
+  (q_6) edge [loop below]	 node {$b$}	     ()
+  (q_6) edge 			 node {$a$}	     (q_3)
+;
+\end{tikzpicture}
+\end{center}
+
+%------------------------------------------------------------------------------
+\nextq
+$\ep$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$a$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$b$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$aa$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$ab$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$ba$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$bb$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$aaa$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$aab$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$aba$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$baa$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$abb$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$bab$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$bba$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+$bbb$
+\\
+\ANSWER
+\begin{answerlong}
+
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\input{thispostamble}

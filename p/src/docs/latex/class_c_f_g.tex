@@ -1,0 +1,124 @@
+\doxysubsection{CFG\texorpdfstring{$<$}{<} X \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_c_f_g}{}\label{class_c_f_g}\index{CFG$<$ X $>$@{CFG$<$ X $>$}}
+
+
+A context-\/free grammar G = (V, T, R, start).  
+
+
+
+
+{\ttfamily \+\#include $<$CFG.\+h$>$}
+
+\doxysubsubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_c_f_g_a331ac41a7a39eefab39c477b37e25fc3}\label{class_c_f_g_a331ac41a7a39eefab39c477b37e25fc3} 
+typedef std::\+unordered\+\_\+set$<$ X $>$ {\bfseries Symbols\+\_\+t}
+\begin{DoxyCompactList}\small\item\em A set of symbols. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_f_g_aeb6c87e834c04048e05393155fa4d863}\label{class_c_f_g_aeb6c87e834c04048e05393155fa4d863} 
+typedef std::\+pair$<$ X, std::\+vector$<$ X $>$ $>$ {\bfseries Rule\+\_\+t}
+\begin{DoxyCompactList}\small\item\em A rule (A, right side). \end{DoxyCompactList}\item 
+\Hypertarget{class_c_f_g_a48bee08a9354a130d5fd86b5817dfb40}\label{class_c_f_g_a48bee08a9354a130d5fd86b5817dfb40} 
+typedef std::\+vector$<$ \doxymbox{\hyperlink{class_c_f_g_aeb6c87e834c04048e05393155fa4d863}{Rule\+\_\+t}} $>$ {\bfseries Rules\+\_\+t}
+\begin{DoxyCompactList}\small\item\em A list of rules. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_c_f_g_a277e9e6d4249f8f540c83d3ae2fe8a71}{CFG}} (const \doxymbox{\hyperlink{class_c_f_g_a331ac41a7a39eefab39c477b37e25fc3}{Symbols\+\_\+t}} \&V, const \doxymbox{\hyperlink{class_c_f_g_a331ac41a7a39eefab39c477b37e25fc3}{Symbols\+\_\+t}} \&T, const \doxymbox{\hyperlink{class_c_f_g_a48bee08a9354a130d5fd86b5817dfb40}{Rules\+\_\+t}} \&R, const X \&start)
+\begin{DoxyCompactList}\small\item\em Builds a grammar and checks that it is valid. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_c_f_g_af1fe23930c4a26c18b292c764f1660f4}{is\+\_\+\+CNF}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether the grammar is in Chomsky Normal Form. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_f_g_ad057e9ce3c21e3b3c7f4e11ddd52a64f}\label{class_c_f_g_ad057e9ce3c21e3b3c7f4e11ddd52a64f} 
+const \doxymbox{\hyperlink{class_c_f_g_a331ac41a7a39eefab39c477b37e25fc3}{Symbols\+\_\+t}} \& {\bfseries V} () const
+\begin{DoxyCompactList}\small\item\em The variables. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_f_g_a33beafaeb1805e28abf80cf803745fd2}\label{class_c_f_g_a33beafaeb1805e28abf80cf803745fd2} 
+const \doxymbox{\hyperlink{class_c_f_g_a331ac41a7a39eefab39c477b37e25fc3}{Symbols\+\_\+t}} \& {\bfseries T} () const
+\begin{DoxyCompactList}\small\item\em The terminals. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_f_g_a1032e4de19d5427c598f34693b38f025}\label{class_c_f_g_a1032e4de19d5427c598f34693b38f025} 
+const \doxymbox{\hyperlink{class_c_f_g_a48bee08a9354a130d5fd86b5817dfb40}{Rules\+\_\+t}} \& {\bfseries R} () const
+\begin{DoxyCompactList}\small\item\em The rules. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_f_g_a38838f4925b4a1d92aa919b6b3b74242}\label{class_c_f_g_a38838f4925b4a1d92aa919b6b3b74242} 
+const X \& {\bfseries start} () const
+\begin{DoxyCompactList}\small\item\em The start variable. \end{DoxyCompactList}\item 
+\Hypertarget{class_c_f_g_a5885cf34cfdfe24df5e40af3b8a60f06}\label{class_c_f_g_a5885cf34cfdfe24df5e40af3b8a60f06} 
+std::\+string {\bfseries to\+\_\+string} () const
+\begin{DoxyCompactList}\small\item\em Formats the grammar as "{}\+CFG(\+V=..., T=..., R=..., start=...)"{}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+\subsubsection*{template$<$typename X$>$\newline
+class CFG$<$ X $>$}
+A context-\/free grammar G = (V, T, R, start). 
+
+Variables and terminals use the same type and are told apart by the sets V and T (which must be disjoint). A rule A -\/\texorpdfstring{$>$}{>} X1 X2 ... Xn is a pair (A, \+[X1, X2, ..., Xn]). An epsilon rule A -\/\texorpdfstring{$>$}{>} epsilon is (A, \+[]).
+
+Example (S -\/\texorpdfstring{$>$}{>} a\+Sb \texorpdfstring{$\vert$}{|} epsilon): 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{class_c_f_g_a277e9e6d4249f8f540c83d3ae2fe8a71}{CFG<\ std::string\ >}}\ G(\{\textcolor{stringliteral}{"{}S"{}}\},\ \{\textcolor{stringliteral}{"{}a"{}},\ \textcolor{stringliteral}{"{}b"{}}\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\{\textcolor{stringliteral}{"{}S"{}},\ \{\textcolor{stringliteral}{"{}a"{}},\ \textcolor{stringliteral}{"{}S"{}},\ \textcolor{stringliteral}{"{}b"{}}\}\},\ \{\textcolor{stringliteral}{"{}S"{}},\ \{\}\}\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}S"{}});}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em X} & Type of the grammar symbols. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{class_c_f_g_doc-constructors}
+\Hypertarget{class_c_f_g_doc-constructors}
+\doxysubsubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_c_f_g_a277e9e6d4249f8f540c83d3ae2fe8a71}\index{CFG$<$ X $>$@{CFG$<$ X $>$}!CFG@{CFG}}
+\index{CFG@{CFG}!CFG$<$ X $>$@{CFG$<$ X $>$}}
+\doxyparagraph{\texorpdfstring{CFG()}{CFG()}}
+{\footnotesize\ttfamily \label{class_c_f_g_a277e9e6d4249f8f540c83d3ae2fe8a71} 
+template$<$typename X$>$ \\
+\doxymbox{\hyperlink{class_c_f_g}{CFG}}$<$ X $>$::\+\+CFG (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_c_f_g_a331ac41a7a39eefab39c477b37e25fc3}{Symbols\+\_\+t}} \&}]{V}{, }\item[{const \doxymbox{\hyperlink{class_c_f_g_a331ac41a7a39eefab39c477b37e25fc3}{Symbols\+\_\+t}} \&}]{T}{, }\item[{const \doxymbox{\hyperlink{class_c_f_g_a48bee08a9354a130d5fd86b5817dfb40}{Rules\+\_\+t}} \&}]{R}{, }\item[{const X \&}]{start}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Builds a grammar and checks that it is valid. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em V} & The variables. \\
+\hline
+{\em T} & The terminals. Must be disjoint from {\ttfamily V}. \\
+\hline
+{\em R} & The rules. \\
+\hline
+{\em start} & The start variable. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & if V and T overlap, start is not in V, a rule\textquotesingle{}s left side is not in V, or a right-\/side symbol is not in V or T. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{class_c_f_g_doc-func-members}
+\Hypertarget{class_c_f_g_doc-func-members}
+\doxysubsubsection{Member Function Documentation}
+\Hypertarget{class_c_f_g_af1fe23930c4a26c18b292c764f1660f4}\index{CFG$<$ X $>$@{CFG$<$ X $>$}!is\_CNF@{is\_CNF}}
+\index{is\_CNF@{is\_CNF}!CFG$<$ X $>$@{CFG$<$ X $>$}}
+\doxyparagraph{\texorpdfstring{is\_CNF()}{is\_CNF()}}
+{\footnotesize\ttfamily \label{class_c_f_g_af1fe23930c4a26c18b292c764f1660f4} 
+template$<$typename X$>$ \\
+bool \doxymbox{\hyperlink{class_c_f_g}{CFG}}$<$ X $>$::\+is\+\_\+\+CNF (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks whether the grammar is in Chomsky Normal Form. 
+
+\begin{DoxyReturn}{Returns}
+True iff every rule is A -\/\texorpdfstring{$>$}{>} BC (B, C variables) or A -\/\texorpdfstring{$>$}{>} a (a terminal), except that start -\/\texorpdfstring{$>$}{>} epsilon is also allowed when start never appears on a right side. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_c_f_g_8h}{CFG.\+h}}\end{DoxyCompactItemize}

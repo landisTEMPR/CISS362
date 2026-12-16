@@ -1,0 +1,73 @@
+\input{thispreamble}
+
+Turn the page for instructions.
+
+The goal is to design a DFA $M$ such that $L(M)$
+is the language of words (over $\{a, b\}$) not containing $aba$.
+
+To enter a DFA for the questions, follow this example:
+\begin{console}[fontsize=\scriptsize]
+M = DFA(Q=['q0', 'q1', 'q2', 'q3'], # states
+        F=['q0', 'q2'],             # accept states
+        S=['a', 'b'],               # Sigma (symbols)
+        d={('q0','a'):'q0',         # transition function
+           ('q0','b'):'q2',
+           ('q1','a'):'q1',
+           ('q1','b'):'q2',
+           ('q2','a'):'q0',
+           ('q2','b'):'q3',
+           ('q3','a'):'q0',
+           ('q3','b'):'q2',
+           },
+        start='q0',                 # start/initial state
+        )
+\end{console}
+To check that you have entered the DFA correctly, you can save the
+above in a text file \verb!M.py! like this:
+\begin{console}[fontsize=\scriptsize]
+# file: M.py
+from dfa import *
+M = DFA(Q=['q0', 'q1', 'q2', 'q3'], # states
+        F=['q0', 'q2'],             # accept states
+        S=['a', 'b'],               # Sigma (symbols)
+        d={('q0','a'):'q0',         # transition function
+           ('q0','b'):'q2',
+           ('q1','a'):'q1',
+           ('q1','b'):'q2',
+           ('q2','a'):'q0',
+           ('q2','b'):'q3',
+           ('q3','a'):'q0',
+           ('q3','b'):'q2',
+           },
+        start='q0',                 # start/initial state
+        )
+\end{console}
+I have included a file \verb!dfa.py!.
+Then in your bash shell run
+\begin{console}[fontsize=\scriptsize]
+python M.py
+\end{console}
+Errors such as missing commas or quotes will then be reported.
+
+\nextq Design a DFA $M$ such that $L(M)$
+is the language of words containing $aba$. 
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+\begin{answercode}
+
+\end{answercode}
+
+
+
+
+\nextq Design a DFA $M$ such that $L(M)$
+is the language of words not containing $aba$. 
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+\begin{answercode}
+
+\end{answercode}
+
+%------------------------------------------------------------------------------
+\input{thispostamble}
+

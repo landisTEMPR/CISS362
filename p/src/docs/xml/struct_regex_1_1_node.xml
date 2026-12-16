@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="struct_regex_1_1_node" kind="struct" language="C++" prot="private">
+    <compoundname>Regex::Node</compoundname>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="struct_regex_1_1_node_1abd8caf8167c891ee4657d21caaef5a1e" prot="public" static="no" mutable="no">
+        <type><ref refid="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2" kindref="member">Kind</ref></type>
+        <definition>Kind Regex&lt; S &gt;::Node::kind</definition>
+        <argsstring></argsstring>
+        <name>kind</name>
+        <qualifiedname>Regex::Node::kind</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="177" column="14" bodyfile="Regex.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_regex_1_1_node_1acd57f696cd10801932419e0589558017" prot="public" static="no" mutable="no">
+        <type>S</type>
+        <definition>S Regex&lt; S &gt;::Node::sym</definition>
+        <argsstring></argsstring>
+        <name>sym</name>
+        <qualifiedname>Regex::Node::sym</qualifiedname>
+        <initializer>{}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="178" column="11" bodyfile="Regex.h" bodystart="178" bodyend="178"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_regex_1_1_node_1a642987ed27277a904f5c5d69faa88de8" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; Node &gt;</type>
+        <definition>std::shared_ptr&lt; Node &gt; Regex&lt; S &gt;::Node::left</definition>
+        <argsstring></argsstring>
+        <name>left</name>
+        <qualifiedname>Regex::Node::left</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="179" column="25" bodyfile="Regex.h" bodystart="179" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="struct_regex_1_1_node_1add8a01cc93927528845ed88c2e9b45d8" prot="public" static="no" mutable="no">
+        <type>std::shared_ptr&lt; Node &gt;</type>
+        <definition>std::shared_ptr&lt; Node &gt; Regex&lt; S &gt;::Node::right</definition>
+        <argsstring></argsstring>
+        <name>right</name>
+        <qualifiedname>Regex::Node::right</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="179" column="30" bodyfile="Regex.h" bodystart="179" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="Regex.h" line="175" column="5" bodyfile="Regex.h" bodystart="176" bodyend="180"/>
+    <listofallmembers>
+      <member refid="struct_regex_1_1_node_1abd8caf8167c891ee4657d21caaef5a1e" prot="public" virt="non-virtual"><scope>Regex::Node</scope><name>kind</name></member>
+      <member refid="struct_regex_1_1_node_1a642987ed27277a904f5c5d69faa88de8" prot="public" virt="non-virtual"><scope>Regex::Node</scope><name>left</name></member>
+      <member refid="struct_regex_1_1_node_1add8a01cc93927528845ed88c2e9b45d8" prot="public" virt="non-virtual"><scope>Regex::Node</scope><name>right</name></member>
+      <member refid="struct_regex_1_1_node_1acd57f696cd10801932419e0589558017" prot="public" virt="non-virtual"><scope>Regex::Node</scope><name>sym</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="todo_8h" kind="file" language="C++">
+    <compoundname>todo.h</compoundname>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">string</includes>
+    <includedby refid="_s_t_l__util_8h" local="yes">STL_util.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>todo.h</label>
+        <link refid="todo_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>stdexcept</label>
+      </node>
+      <node id="3">
+        <label>string</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="3">
+        <label>CFG.h</label>
+        <link refid="_c_f_g_8h"/>
+      </node>
+      <node id="4">
+        <label>DFA.h</label>
+        <link refid="_d_f_a_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>NFA.h</label>
+        <link refid="_n_f_a_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>PDA.h</label>
+        <link refid="_p_d_a_8h"/>
+      </node>
+      <node id="6">
+        <label>Regex.h</label>
+        <link refid="_regex_8h"/>
+      </node>
+      <node id="2">
+        <label>STL_util.h</label>
+        <link refid="_s_t_l__util_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>todo.h</label>
+        <link refid="todo_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="structtodo__error" prot="public">todo_error</innerclass>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="todo_8h_1a13114101918eeccb618a3701cfc29fa1" prot="public" static="no">
+        <name>TODO</name>
+        <param><defname>what</defname></param>
+        <initializer>throw <ref refid="structtodo__error" kindref="compound">todo_error</ref>(what)</initializer>
+        <briefdescription>
+<para>Marks an unfinished function: throws <ref refid="structtodo__error" kindref="compound">todo_error</ref>(<computeroutput>what</computeroutput>). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="todo.h" line="23" column="9" bodyfile="todo.h" bodystart="23" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Placeholder for unfinished code. Calling an unfinished function throws, and the test harness in main.cpp reports it as [TODO] instead of crashing. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Delete each <ref refid="todo_8h_1a13114101918eeccb618a3701cfc29fa1" kindref="member">TODO(...)</ref> line once you implement that function. </para>
+    </detaileddescription>
+    <location file="todo.h"/>
+  </compounddef>
+</doxygen>

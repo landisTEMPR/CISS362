@@ -1,0 +1,288 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_d_f_a_8h" kind="file" language="C++">
+    <compoundname>DFA.h</compoundname>
+    <includes local="no">vector</includes>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">unordered_set</includes>
+    <includes local="no">unordered_map</includes>
+    <includes refid="_s_t_l__util_8h" local="yes">STL_util.h</includes>
+    <includedby refid="_n_f_a_8h" local="yes">NFA.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>DFA.h</label>
+        <link refid="_d_f_a_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>STL_util.h</label>
+        <link refid="_s_t_l__util_8h"/>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>todo.h</label>
+        <link refid="todo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>algorithm</label>
+      </node>
+      <node id="10">
+        <label>deque</label>
+      </node>
+      <node id="7">
+        <label>iostream</label>
+      </node>
+      <node id="9">
+        <label>list</label>
+      </node>
+      <node id="11">
+        <label>set</label>
+      </node>
+      <node id="3">
+        <label>stdexcept</label>
+      </node>
+      <node id="8">
+        <label>string</label>
+      </node>
+      <node id="5">
+        <label>unordered_map</label>
+      </node>
+      <node id="4">
+        <label>unordered_set</label>
+      </node>
+      <node id="2">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>DFA.h</label>
+        <link refid="_d_f_a_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>NFA.h</label>
+        <link refid="_n_f_a_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>Regex.h</label>
+        <link refid="_regex_8h"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="class_d_f_a" prot="public">DFA</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_d_f_a_8h_1a16d258f18bf0724b630139c0b447feb2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;cout, const DFA&lt; S, Q &gt; &amp;M)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>cout</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>M</declname>
+        </param>
+        <briefdescription>
+<para>Prints M.to_string(). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="155" column="1" bodyfile="DFA.h" bodystart="155" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="_d_f_a_8h_1acb9baabee67a6cd5d34c701ce313aca3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, Q &gt;</type>
+        <definition>DFA&lt; S, Q &gt; complement</definition>
+        <argsstring>(const DFA&lt; S, Q &gt; &amp;M)</argsstring>
+        <name>complement</name>
+        <param>
+          <type>const <ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>M</declname>
+        </param>
+        <briefdescription>
+<para>Builds a <ref refid="class_d_f_a" kindref="compound">DFA</ref> for the complement of L(M). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Same <ref refid="class_d_f_a" kindref="compound">DFA</ref> with F&apos; = Q - F. This works only because delta is total: every word ends in exactly one state, so swapping accept and reject flips the answer for every word.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>M</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="class_d_f_a" kindref="compound">DFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A <ref refid="class_d_f_a" kindref="compound">DFA</ref> that accepts exactly the words over Sigma that <computeroutput>M</computeroutput> rejects. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="174" column="5" bodyfile="DFA.h" bodystart="174" bodyend="178"/>
+      </memberdef>
+      <memberdef kind="function" id="_d_f_a_8h_1ac915f15668780b5ab2d2c9789ef9f7c3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q1</type>
+          </param>
+          <param>
+            <type>typename Q2</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, std::pair&lt; Q1, Q2 &gt; &gt;</type>
+        <definition>DFA&lt; S, std::pair&lt; Q1, Q2 &gt; &gt; intersection</definition>
+        <argsstring>(const DFA&lt; S, Q1 &gt; &amp;M1, const DFA&lt; S, Q2 &gt; &amp;M2)</argsstring>
+        <name>intersection</name>
+        <param>
+          <type>const <ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, Q1 &gt; &amp;</type>
+          <declname>M1</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, Q2 &gt; &amp;</type>
+          <declname>M2</declname>
+        </param>
+        <briefdescription>
+<para>Builds a <ref refid="class_d_f_a" kindref="compound">DFA</ref> for L(M1) intersected with L(M2) (product construction). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>The new <ref refid="class_d_f_a" kindref="compound">DFA</ref> runs <computeroutput>M1</computeroutput> and <computeroutput>M2</computeroutput> side by side. Its states are pairs (p, q), and (p, q) is final iff p is final in <computeroutput>M1</computeroutput> and q is final in <computeroutput>M2</computeroutput>. Only the pairs reachable from (q0_1, q0_2) are built.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>M1</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The first <ref refid="class_d_f_a" kindref="compound">DFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>M2</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The second <ref refid="class_d_f_a" kindref="compound">DFA</ref>. Must have the same alphabet as <computeroutput>M1</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A <ref refid="class_d_f_a" kindref="compound">DFA</ref> whose states are pairs of states of <computeroutput>M1</computeroutput> and <computeroutput>M2</computeroutput>. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if the alphabets differ. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="193" column="5" bodyfile="DFA.h" bodystart="193" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="_d_f_a_8h_1ab14dc1952f59b620eef1d05bc54a6c0d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename S</type>
+          </param>
+          <param>
+            <type>typename Q</type>
+          </param>
+        </templateparamlist>
+        <type><ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, std::unordered_set&lt; Q &gt; &gt;</type>
+        <definition>DFA&lt; S, std::unordered_set&lt; Q &gt; &gt; minimize</definition>
+        <argsstring>(const DFA&lt; S, Q &gt; &amp;M)</argsstring>
+        <name>minimize</name>
+        <param>
+          <type>const <ref refid="class_d_f_a" kindref="compound">DFA</ref>&lt; S, Q &gt; &amp;</type>
+          <declname>M</declname>
+        </param>
+        <briefdescription>
+<para>Builds the minimal <ref refid="class_d_f_a" kindref="compound">DFA</ref> for L(M) (Moore&apos;s partition refinement). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>First drops the states unreachable from q0. Then starts from the two classes F and Q - F and splits classes until no two states in a class can be told apart by any word. Each state of the result is one class.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>M</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The <ref refid="class_d_f_a" kindref="compound">DFA</ref>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The minimal <ref refid="class_d_f_a" kindref="compound">DFA</ref> accepting L(<computeroutput>M</computeroutput>). Each state is a set of states of <computeroutput>M</computeroutput> that behave the same on every word. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="239" column="5" bodyfile="DFA.h" bodystart="239" bodyend="297"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Deterministic finite automata: the <ref refid="class_d_f_a" kindref="compound">DFA</ref> class, complement, intersection (product construction) and minimization. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="DFA.h"/>
+  </compounddef>
+</doxygen>

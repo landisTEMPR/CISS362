@@ -1,0 +1,179 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="_c_f_g_8h" kind="file" language="C++">
+    <compoundname>CFG.h</compoundname>
+    <includes local="no">vector</includes>
+    <includes local="no">stdexcept</includes>
+    <includes local="no">unordered_set</includes>
+    <includes refid="_s_t_l__util_8h" local="yes">STL_util.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>CFG.h</label>
+        <link refid="_c_f_g_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>STL_util.h</label>
+        <link refid="_s_t_l__util_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>todo.h</label>
+        <link refid="todo_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>algorithm</label>
+      </node>
+      <node id="9">
+        <label>deque</label>
+      </node>
+      <node id="6">
+        <label>iostream</label>
+      </node>
+      <node id="8">
+        <label>list</label>
+      </node>
+      <node id="10">
+        <label>set</label>
+      </node>
+      <node id="3">
+        <label>stdexcept</label>
+      </node>
+      <node id="7">
+        <label>string</label>
+      </node>
+      <node id="11">
+        <label>unordered_map</label>
+      </node>
+      <node id="4">
+        <label>unordered_set</label>
+      </node>
+      <node id="2">
+        <label>vector</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="class_c_f_g" prot="public">CFG</innerclass>
+    <sectiondef kind="func">
+      <memberdef kind="function" id="_c_f_g_8h_1a68006c4d3a57e93b1ab0f5501014dee5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename X</type>
+          </param>
+        </templateparamlist>
+        <type>std::ostream &amp;</type>
+        <definition>std::ostream &amp; operator&lt;&lt;</definition>
+        <argsstring>(std::ostream &amp;cout, const CFG&lt; X &gt; &amp;G)</argsstring>
+        <name>operator&lt;&lt;</name>
+        <param>
+          <type>std::ostream &amp;</type>
+          <declname>cout</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_c_f_g" kindref="compound">CFG</ref>&lt; X &gt; &amp;</type>
+          <declname>G</declname>
+        </param>
+        <briefdescription>
+<para>Prints G.to_string(). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CFG.h" line="124" column="1" bodyfile="CFG.h" bodystart="124" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="_c_f_g_8h_1a3d14a7ed2853f7750e782d7ab524d149" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <templateparamlist>
+          <param>
+            <type>typename X</type>
+          </param>
+        </templateparamlist>
+        <type>bool</type>
+        <definition>bool cyk</definition>
+        <argsstring>(const CFG&lt; X &gt; &amp;G, const std::vector&lt; X &gt; &amp;w)</argsstring>
+        <name>cyk</name>
+        <param>
+          <type>const <ref refid="class_c_f_g" kindref="compound">CFG</ref>&lt; X &gt; &amp;</type>
+          <declname>G</declname>
+        </param>
+        <param>
+          <type>const std::vector&lt; X &gt; &amp;</type>
+          <declname>w</declname>
+        </param>
+        <briefdescription>
+<para>Decides whether a grammar generates a word (CYK algorithm). </para>
+        </briefdescription>
+        <detaileddescription>
+<para>Dynamic programming over substrings: table[i][j] is the set of variables that generate w[i..j]. Runs in O(n^3 |R|) time for a word of length n.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>G</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The grammar. Must be in Chomsky Normal Form. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The word, as a list of terminals. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True iff <computeroutput>G</computeroutput> generates <computeroutput>w</computeroutput>. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if <computeroutput>G</computeroutput> is not in Chomsky Normal Form. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="CFG.h" line="145" column="6" bodyfile="CFG.h" bodystart="145" bodyend="183"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>Context-free grammars: the <ref refid="class_c_f_g" kindref="compound">CFG</ref> class, the Chomsky Normal Form check, and the CYK membership algorithm. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="CFG.h"/>
+  </compounddef>
+</doxygen>

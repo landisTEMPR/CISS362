@@ -1,0 +1,537 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_d_f_a" kind="class" language="C++" prot="public">
+    <compoundname>DFA</compoundname>
+    <includes local="no">DFA.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename S</type>
+      </param>
+      <param>
+        <type>typename Q</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_d_f_a_1ac2c98a253476863a5aa60b70c5ba9651" prot="public" static="no">
+        <type>std::unordered_set&lt; S &gt;</type>
+        <definition>typedef std::unordered_set&lt; S &gt; DFA&lt; S, Q &gt;::Sigma_t</definition>
+        <argsstring></argsstring>
+        <name>Sigma_t</name>
+        <qualifiedname>DFA::Sigma_t</qualifiedname>
+        <briefdescription>
+<para>An alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="34" column="52" bodyfile="DFA.h" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_d_f_a_1a6495bde0bc76690229192e4b2c24af72" prot="public" static="no">
+        <type>std::unordered_set&lt; Q &gt;</type>
+        <definition>typedef std::unordered_set&lt; Q &gt; DFA&lt; S, Q &gt;::States_t</definition>
+        <argsstring></argsstring>
+        <name>States_t</name>
+        <qualifiedname>DFA::States_t</qualifiedname>
+        <briefdescription>
+<para>A set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="35" column="52" bodyfile="DFA.h" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_d_f_a_1a3440394f4489278ee10e5a7455926d85" prot="public" static="no">
+        <type>std::unordered_map&lt; std::pair&lt; Q, S &gt;, Q &gt;</type>
+        <definition>typedef std::unordered_map&lt; std::pair&lt; Q, S &gt;, Q &gt; DFA&lt; S, Q &gt;::Delta_t</definition>
+        <argsstring></argsstring>
+        <name>Delta_t</name>
+        <qualifiedname>DFA::Delta_t</qualifiedname>
+        <briefdescription>
+<para>delta: (q, a) -&gt; p. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="36" column="33" bodyfile="DFA.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_d_f_a_1a7547285dc92294f72da67dcd6d5b07ee" prot="public" static="no">
+        <type>std::vector&lt; S &gt;</type>
+        <definition>typedef std::vector&lt; S &gt; DFA&lt; S, Q &gt;::Word_t</definition>
+        <argsstring></argsstring>
+        <name>Word_t</name>
+        <qualifiedname>DFA::Word_t</qualifiedname>
+        <briefdescription>
+<para>An input word. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="37" column="52" bodyfile="DFA.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_d_f_a_1aeac840d8c7391c6901db43507564c166" prot="public" static="no">
+        <type>std::pair&lt; Q, <ref refid="class_d_f_a_1a7547285dc92294f72da67dcd6d5b07ee" kindref="member">Word_t</ref> &gt;</type>
+        <definition>typedef std::pair&lt; Q, Word_t &gt; DFA&lt; S, Q &gt;::ID_t</definition>
+        <argsstring></argsstring>
+        <name>ID_t</name>
+        <qualifiedname>DFA::ID_t</qualifiedname>
+        <briefdescription>
+<para>(state, remaining input). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="38" column="44" bodyfile="DFA.h" bodystart="38" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_d_f_a_1a8bf91fc098034ad1a80e6b92bd212bdb" prot="private" static="no" mutable="no">
+        <type><ref refid="class_d_f_a_1ac2c98a253476863a5aa60b70c5ba9651" kindref="member">Sigma_t</ref></type>
+        <definition>Sigma_t DFA&lt; S, Q &gt;::Sigma_</definition>
+        <argsstring></argsstring>
+        <name>Sigma_</name>
+        <qualifiedname>DFA::Sigma_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="146" column="14" bodyfile="DFA.h" bodystart="146" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_d_f_a_1aef06732d38ce629950a11728977b48ed" prot="private" static="no" mutable="no">
+        <type><ref refid="class_d_f_a_1a6495bde0bc76690229192e4b2c24af72" kindref="member">States_t</ref></type>
+        <definition>States_t DFA&lt; S, Q &gt;::Q_</definition>
+        <argsstring></argsstring>
+        <name>Q_</name>
+        <qualifiedname>DFA::Q_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="147" column="14" bodyfile="DFA.h" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_d_f_a_1afb9f92552d4babcddfc2bb98429dc020" prot="private" static="no" mutable="no">
+        <type>Q</type>
+        <definition>Q DFA&lt; S, Q &gt;::q0_</definition>
+        <argsstring></argsstring>
+        <name>q0_</name>
+        <qualifiedname>DFA::q0_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="148" column="14" bodyfile="DFA.h" bodystart="148" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_d_f_a_1ad494d1ac30e4575d9990563e68ec7e91" prot="private" static="no" mutable="no">
+        <type><ref refid="class_d_f_a_1a6495bde0bc76690229192e4b2c24af72" kindref="member">States_t</ref></type>
+        <definition>States_t DFA&lt; S, Q &gt;::F_</definition>
+        <argsstring></argsstring>
+        <name>F_</name>
+        <qualifiedname>DFA::F_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="149" column="14" bodyfile="DFA.h" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_d_f_a_1a406638f5191cf64c7a77a7bda643bb46" prot="private" static="no" mutable="no">
+        <type><ref refid="class_d_f_a_1a3440394f4489278ee10e5a7455926d85" kindref="member">Delta_t</ref></type>
+        <definition>Delta_t DFA&lt; S, Q &gt;::delta_</definition>
+        <argsstring></argsstring>
+        <name>delta_</name>
+        <qualifiedname>DFA::delta_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="150" column="14" bodyfile="DFA.h" bodystart="150" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_d_f_a_1aba857d46e79f094d8798ae0685611826" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>DFA&lt; S, Q &gt;::DFA</definition>
+        <argsstring>(const Sigma_t &amp;Sigma, const States_t &amp;Q_, const Q &amp;q0, const States_t &amp;F, const Delta_t &amp;delta)</argsstring>
+        <name>DFA</name>
+        <qualifiedname>DFA::DFA</qualifiedname>
+        <param>
+          <type>const <ref refid="class_d_f_a_1ac2c98a253476863a5aa60b70c5ba9651" kindref="member">Sigma_t</ref> &amp;</type>
+          <declname>Sigma</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_d_f_a_1a6495bde0bc76690229192e4b2c24af72" kindref="member">States_t</ref> &amp;</type>
+          <declname>Q_</declname>
+        </param>
+        <param>
+          <type>const Q &amp;</type>
+          <declname>q0</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_d_f_a_1a6495bde0bc76690229192e4b2c24af72" kindref="member">States_t</ref> &amp;</type>
+          <declname>F</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_d_f_a_1a3440394f4489278ee10e5a7455926d85" kindref="member">Delta_t</ref> &amp;</type>
+          <declname>delta</declname>
+        </param>
+        <briefdescription>
+<para>Builds a <ref refid="class_d_f_a" kindref="compound">DFA</ref> and checks that it is valid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Sigma</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input alphabet. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Q_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set of states. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>q0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The start state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set of final (accepting) states. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The transition function, with one entry for every (state, symbol) pair in Q x Sigma. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if q0 is not in Q, F is not a subset of Q, the keys of delta are not exactly Q x Sigma, or some value of delta is not in Q. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="50" column="5" bodyfile="DFA.h" bodystart="50" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1aebacbe8db58720e18d2051de6d734870" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool DFA&lt; S, Q &gt;::operator()</definition>
+        <argsstring>(const Word_t &amp;w) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>DFA::operator()</qualifiedname>
+        <param>
+          <type>const <ref refid="class_d_f_a_1a7547285dc92294f72da67dcd6d5b07ee" kindref="member">Word_t</ref> &amp;</type>
+          <declname>w</declname>
+        </param>
+        <briefdescription>
+<para>Runs the <ref refid="class_d_f_a" kindref="compound">DFA</ref> on a word. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input word. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True iff the <ref refid="class_d_f_a" kindref="compound">DFA</ref> accepts <computeroutput>w</computeroutput>. </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::out_of_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if <computeroutput>w</computeroutput> contains a symbol not in Sigma. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="61" column="10" bodyfile="DFA.h" bodystart="61" bodyend="66"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1a0ba09b17cd5331dcbea5a733560f335b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_d_f_a_1aeac840d8c7391c6901db43507564c166" kindref="member">ID_t</ref> &gt;</type>
+        <definition>std::vector&lt; ID_t &gt; DFA&lt; S, Q &gt;::IDs</definition>
+        <argsstring>(const Word_t &amp;w) const</argsstring>
+        <name>IDs</name>
+        <qualifiedname>DFA::IDs</qualifiedname>
+        <param>
+          <type>const <ref refid="class_d_f_a_1a7547285dc92294f72da67dcd6d5b07ee" kindref="member">Word_t</ref> &amp;</type>
+          <declname>w</declname>
+        </param>
+        <briefdescription>
+<para>Traces the computation on a word. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>For w = abaa the result starts (q0, [a, b, a, a]), (q0, [b, a, a]), (q1, [a, a]), ... and has |w| + 1 entries.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input word. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The instantaneous descriptions, one per step. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="75" column="17" bodyfile="DFA.h" bodystart="75" bodyend="86"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1a7e4ba5cbae38ec9a4b036e74fa22bcfa" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Q &amp;</type>
+        <definition>const Q &amp; DFA&lt; S, Q &gt;::next</definition>
+        <argsstring>(const Q &amp;q, const S &amp;a) const</argsstring>
+        <name>next</name>
+        <qualifiedname>DFA::next</qualifiedname>
+        <param>
+          <type>const Q &amp;</type>
+          <declname>q</declname>
+        </param>
+        <param>
+          <type>const S &amp;</type>
+          <declname>a</declname>
+        </param>
+        <briefdescription>
+<para>Looks up one transition. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>q</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>a</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A symbol. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>delta(<computeroutput>q</computeroutput>, <computeroutput>a</computeroutput>). </para>
+</simplesect>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::out_of_range</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if (<computeroutput>q</computeroutput>, <computeroutput>a</computeroutput>) is not in Q x Sigma. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="93" column="14" bodyfile="DFA.h" bodystart="93" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1a61b2cd1c0d969e88d27d84de7e6c5aa0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_d_f_a_1ac2c98a253476863a5aa60b70c5ba9651" kindref="member">Sigma_t</ref> &amp;</type>
+        <definition>const Sigma_t &amp; DFA&lt; S, Q &gt;::Sigma</definition>
+        <argsstring>() const</argsstring>
+        <name>Sigma</name>
+        <qualifiedname>DFA::Sigma</qualifiedname>
+        <briefdescription>
+<para>The alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="98" column="21" bodyfile="DFA.h" bodystart="98" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1a52fc757d4292b17b62f134d538957d96" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_d_f_a_1a6495bde0bc76690229192e4b2c24af72" kindref="member">States_t</ref> &amp;</type>
+        <definition>const States_t &amp; DFA&lt; S, Q &gt;::Q_set</definition>
+        <argsstring>() const</argsstring>
+        <name>Q_set</name>
+        <qualifiedname>DFA::Q_set</qualifiedname>
+        <briefdescription>
+<para>The set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="99" column="21" bodyfile="DFA.h" bodystart="99" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1ac252bd79e03f5ff6a8ddad01955ee87e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Q &amp;</type>
+        <definition>const Q &amp; DFA&lt; S, Q &gt;::q0</definition>
+        <argsstring>() const</argsstring>
+        <name>q0</name>
+        <qualifiedname>DFA::q0</qualifiedname>
+        <briefdescription>
+<para>The start state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="100" column="21" bodyfile="DFA.h" bodystart="100" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1aa56e80116386e0a11106c2799fbaab2a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_d_f_a_1a6495bde0bc76690229192e4b2c24af72" kindref="member">States_t</ref> &amp;</type>
+        <definition>const States_t &amp; DFA&lt; S, Q &gt;::F</definition>
+        <argsstring>() const</argsstring>
+        <name>F</name>
+        <qualifiedname>DFA::F</qualifiedname>
+        <briefdescription>
+<para>The final states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="101" column="21" bodyfile="DFA.h" bodystart="101" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1a80d9e2a42241c82e8900e8ad54c95745" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_d_f_a_1a3440394f4489278ee10e5a7455926d85" kindref="member">Delta_t</ref> &amp;</type>
+        <definition>const Delta_t &amp; DFA&lt; S, Q &gt;::delta</definition>
+        <argsstring>() const</argsstring>
+        <name>delta</name>
+        <qualifiedname>DFA::delta</qualifiedname>
+        <briefdescription>
+<para>The transition function. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="102" column="21" bodyfile="DFA.h" bodystart="102" bodyend="101"/>
+      </memberdef>
+      <memberdef kind="function" id="class_d_f_a_1a1318bcad98b8feb598cd4024815632a5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string DFA&lt; S, Q &gt;::to_string</definition>
+        <argsstring>() const</argsstring>
+        <name>to_string</name>
+        <qualifiedname>DFA::to_string</qualifiedname>
+        <briefdescription>
+<para>Formats the <ref refid="class_d_f_a" kindref="compound">DFA</ref> as &quot;DFA(Sigma=..., Q=..., q0=..., F=..., delta=...)&quot;. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>The string. Sets print sorted, so equal DFAs print the same. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="106" column="17" bodyfile="DFA.h" bodystart="106" bodyend="113"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_d_f_a_1a25317d9eea940283e4e766c605e0dee1" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void DFA&lt; S, Q &gt;::validate</definition>
+        <argsstring>() const</argsstring>
+        <name>validate</name>
+        <qualifiedname>DFA::validate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="DFA.h" line="121" column="10" bodyfile="DFA.h" bodystart="121" bodyend="144"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A deterministic finite automaton M = (Sigma, Q, q0, F, delta). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>The constructor checks that the five parts form a valid <ref refid="class_d_f_a" kindref="compound">DFA</ref>. In particular delta must be <emphasis>total:</emphasis> it needs exactly one transition for every pair in Q x Sigma.</para>
+<para><programlisting><codeline><highlight class="normal"><ref refid="class_d_f_a_1aba857d46e79f094d8798ae0685611826" kindref="member">DFA&lt; std::string, std::string &gt;</ref><sp/>M(<ref refid="class_d_f_a_1a61b2cd1c0d969e88d27d84de7e6c5aa0" kindref="member">Sigma</ref>,<sp/>Q,<sp/><ref refid="class_d_f_a_1ac252bd79e03f5ff6a8ddad01955ee87e" kindref="member">q0</ref>,<sp/><ref refid="class_d_f_a_1aa56e80116386e0a11106c2799fbaab2a" kindref="member">F</ref>,<sp/><ref refid="class_d_f_a_1a80d9e2a42241c82e8900e8ad54c95745" kindref="member">delta</ref>);</highlight></codeline>
+<codeline><highlight class="normal">M(w)<sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>true<sp/>iff<sp/>M<sp/>accepts<sp/>w</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">M.IDs(w)<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>the<sp/>computation<sp/>as<sp/>a<sp/>vector<sp/>of<sp/>(state,<sp/>remaining<sp/>input)</highlight></codeline>
+</programlisting></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the input symbols. Needs ==, std::hash and <ref refid="_s_t_l__util_8h_1af81bd3e337f920be86ff5a7ff11c864e" kindref="member">std::to_string</ref> (<ref refid="_s_t_l__util_8h" kindref="compound">STL_util.h</ref> supplies these for STL types). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Q</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the states. Same requirements as <computeroutput>S</computeroutput>. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="DFA.h" line="31" column="1" bodyfile="DFA.h" bodystart="32" bodyend="151"/>
+    <listofallmembers>
+      <member refid="class_d_f_a_1a80d9e2a42241c82e8900e8ad54c95745" prot="public" virt="non-virtual"><scope>DFA</scope><name>delta</name></member>
+      <member refid="class_d_f_a_1a406638f5191cf64c7a77a7bda643bb46" prot="private" virt="non-virtual"><scope>DFA</scope><name>delta_</name></member>
+      <member refid="class_d_f_a_1a3440394f4489278ee10e5a7455926d85" prot="public" virt="non-virtual"><scope>DFA</scope><name>Delta_t</name></member>
+      <member refid="class_d_f_a_1aba857d46e79f094d8798ae0685611826" prot="public" virt="non-virtual"><scope>DFA</scope><name>DFA</name></member>
+      <member refid="class_d_f_a_1aa56e80116386e0a11106c2799fbaab2a" prot="public" virt="non-virtual"><scope>DFA</scope><name>F</name></member>
+      <member refid="class_d_f_a_1ad494d1ac30e4575d9990563e68ec7e91" prot="private" virt="non-virtual"><scope>DFA</scope><name>F_</name></member>
+      <member refid="class_d_f_a_1aeac840d8c7391c6901db43507564c166" prot="public" virt="non-virtual"><scope>DFA</scope><name>ID_t</name></member>
+      <member refid="class_d_f_a_1a0ba09b17cd5331dcbea5a733560f335b" prot="public" virt="non-virtual"><scope>DFA</scope><name>IDs</name></member>
+      <member refid="class_d_f_a_1a7e4ba5cbae38ec9a4b036e74fa22bcfa" prot="public" virt="non-virtual"><scope>DFA</scope><name>next</name></member>
+      <member refid="class_d_f_a_1aebacbe8db58720e18d2051de6d734870" prot="public" virt="non-virtual"><scope>DFA</scope><name>operator()</name></member>
+      <member refid="class_d_f_a_1ac252bd79e03f5ff6a8ddad01955ee87e" prot="public" virt="non-virtual"><scope>DFA</scope><name>q0</name></member>
+      <member refid="class_d_f_a_1afb9f92552d4babcddfc2bb98429dc020" prot="private" virt="non-virtual"><scope>DFA</scope><name>q0_</name></member>
+      <member refid="class_d_f_a_1aef06732d38ce629950a11728977b48ed" prot="private" virt="non-virtual"><scope>DFA</scope><name>Q_</name></member>
+      <member refid="class_d_f_a_1a52fc757d4292b17b62f134d538957d96" prot="public" virt="non-virtual"><scope>DFA</scope><name>Q_set</name></member>
+      <member refid="class_d_f_a_1a61b2cd1c0d969e88d27d84de7e6c5aa0" prot="public" virt="non-virtual"><scope>DFA</scope><name>Sigma</name></member>
+      <member refid="class_d_f_a_1a8bf91fc098034ad1a80e6b92bd212bdb" prot="private" virt="non-virtual"><scope>DFA</scope><name>Sigma_</name></member>
+      <member refid="class_d_f_a_1ac2c98a253476863a5aa60b70c5ba9651" prot="public" virt="non-virtual"><scope>DFA</scope><name>Sigma_t</name></member>
+      <member refid="class_d_f_a_1a6495bde0bc76690229192e4b2c24af72" prot="public" virt="non-virtual"><scope>DFA</scope><name>States_t</name></member>
+      <member refid="class_d_f_a_1a1318bcad98b8feb598cd4024815632a5" prot="public" virt="non-virtual"><scope>DFA</scope><name>to_string</name></member>
+      <member refid="class_d_f_a_1a25317d9eea940283e4e766c605e0dee1" prot="private" virt="non-virtual"><scope>DFA</scope><name>validate</name></member>
+      <member refid="class_d_f_a_1a7547285dc92294f72da67dcd6d5b07ee" prot="public" virt="non-virtual"><scope>DFA</scope><name>Word_t</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

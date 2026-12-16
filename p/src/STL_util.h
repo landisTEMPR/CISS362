@@ -26,11 +26,30 @@
 // recursive calls (e.g. to_string of a vector of pairs) can find each other.
 //=============================================================================
 
+/// @file STL_util.h
+/// @brief Printing, hashing and set operations for STL containers. Every
+///        other header builds on these.
+///
+/// - std::to_string extended to char, std::string, const char *, pair,
+///   vector, list, deque, set, unordered_set and unordered_map, recursively.
+///   Format: pair (a, b), vector/list/deque [a, b], sets {a, b}, map {k:v}.
+/// - std::hash extended to the same STL classes (hashes std::to_string(x)),
+///   so sets of states and pairs of states can be keys of an unordered_map.
+/// - operator<< for the same STL classes (prints std::to_string(x)).
+/// - Set operations: is_member, has, is_subset, |, &, -, crossprod, powset.
+
 //-----------------------------------------------------------------------------
 // Prototypes of std::to_string extensions
 //-----------------------------------------------------------------------------
 namespace std
 {
+    /// @name std::to_string extensions
+    /// Format: pair (a, b), vector/list/deque [a, b], sets {a, b}, map {k:v}.
+    /// Elements are printed recursively. Unordered containers print sorted
+    /// by element string, so equal containers always print the same. The
+    /// overloads taking @c less sort by that comparison instead.
+    ///@{
+    /// @brief Formats a value as a string, recursively for containers.
     std::string to_string(char c);
     std::string to_string(const std::string & x);
     std::string to_string(const char * x);
@@ -72,6 +91,7 @@ namespace std
     template < typename S, typename T, typename LESS >
     std::string to_string(const std::unordered_map< S, T > & x,
                           const LESS & less);
+    ///@}
 }
 
 //-----------------------------------------------------------------------------
@@ -79,6 +99,9 @@ namespace std
 //-----------------------------------------------------------------------------
 namespace std
 {
+    /// @brief Hashes a pair by hashing std::to_string of it. The other STL
+    ///        hashes in this file work the same way, so equal containers
+    ///        (even unordered ones built in a different order) hash equally.
     template < typename S, typename T >
     struct hash< std::pair< S, T > >;
 
@@ -104,6 +127,10 @@ namespace std
 //-----------------------------------------------------------------------------
 // Prototypes of operator<<
 //-----------------------------------------------------------------------------
+/// @name operator<< for STL containers
+/// Each one prints std::to_string(x).
+///@{
+/// @brief Prints std::to_string(x).
 template < typename T0, typename T1 >
 std::ostream & operator<<(std::ostream & cout, const std::pair< T0, T1 > & x);
 
@@ -126,22 +153,33 @@ std::ostream & operator<<(std::ostream & cout,
 template < typename S, typename T >
 std::ostream & operator<<(std::ostream & cout,
                           const std::unordered_map< S, T > & x);
+///@}
 
 //-----------------------------------------------------------------------------
 // Prototypes of membership / subset
 //-----------------------------------------------------------------------------
+/// @brief Tests set membership. Works with any container that has find().
+/// @return True iff @p e is in @p X.
 template < typename S, typename T >
 bool is_member(const S & e, const T & X);      // e in X
 
+/// @brief Same as is_member(), with the arguments the other way around.
+/// @return True iff @p e is in @p X.
 template < typename T, typename S >
 bool has(const T & X, const S & e);            // e in X
 
+/// @brief Tests whether one set is a subset of another.
+/// @return True iff every element of @p X is in @p Y.
 template < typename T >
 bool is_subset(const T & X, const T & Y);      // X subset of Y
 
 //-----------------------------------------------------------------------------
 // Prototypes of set union
 //-----------------------------------------------------------------------------
+/// @name Set union
+/// X | Y returns the union. X |= Y adds the elements of Y to X.
+///@{
+/// @brief Set union: X | Y returns it, X |= Y adds Y to X.
 template < typename T >
 std::set< T > & operator|=(std::set< T > & X, const std::set< T > & Y);
 
@@ -155,10 +193,16 @@ std::unordered_set< T > & operator|=(std::unordered_set< T > & X,
 template < typename T >
 std::unordered_set< T > operator|(const std::unordered_set< T > & X,
                                   const std::unordered_set< T > & Y);
+///@}
 
 //-----------------------------------------------------------------------------
 // Prototypes of set intersection
 //-----------------------------------------------------------------------------
+/// @name Set intersection
+/// X & Y returns the intersection. X &= Y removes from X the elements not
+/// in Y.
+///@{
+/// @brief Set intersection: X & Y returns it, X &= Y keeps only what is in Y.
 template < typename T >
 std::set< T > & operator&=(std::set< T > & X, const std::set< T > & Y);
 
@@ -172,10 +216,16 @@ std::unordered_set< T > & operator&=(std::unordered_set< T > & X,
 template < typename T >
 std::unordered_set< T > operator&(const std::unordered_set< T > & X,
                                   const std::unordered_set< T > & Y);
+///@}
 
 //-----------------------------------------------------------------------------
 // Prototypes of set difference
 //-----------------------------------------------------------------------------
+/// @name Set difference
+/// X - Y returns the elements of X not in Y. X -= Y removes them from X.
+/// X -= X is safe and leaves X empty.
+///@{
+/// @brief Set difference: X - Y returns it, X -= Y removes Y from X.
 template < typename T >
 std::set< T > & operator-=(std::set< T > & X, const std::set< T > & Y);
 
@@ -189,10 +239,15 @@ std::unordered_set< T > & operator-=(std::unordered_set< T > & X,
 template < typename T >
 std::unordered_set< T > operator-(const std::unordered_set< T > & X,
                                   const std::unordered_set< T > & Y);
+///@}
 
 //-----------------------------------------------------------------------------
 // Prototypes of cross product
 //-----------------------------------------------------------------------------
+/// @name Cross product
+/// crossprod(X, Y) returns the set of all pairs (x, y) with x in X and y in Y.
+///@{
+/// @brief Cross product: all pairs (x, y) with x in X and y in Y.
 template < typename T0, typename T1 >
 std::set< std::pair< T0, T1 > > crossprod(const std::set< T0 > & X,
                                           const std::set< T1 > & Y);
@@ -201,16 +256,22 @@ template < typename T0, typename T1 >
 std::unordered_set< std::pair< T0, T1 > > crossprod(
     const std::unordered_set< T0 > & X,
     const std::unordered_set< T1 > & Y);
+///@}
 
 //-----------------------------------------------------------------------------
 // Prototypes of powerset
 //-----------------------------------------------------------------------------
+/// @name Powerset
+/// powset(X) returns the set of all 2^|X| subsets of X.
+///@{
+/// @brief Powerset: all 2^|X| subsets of X.
 template < typename T >
 std::set< std::set< T > > powset(const std::set< T > & X);
 
 template < typename T >
 std::unordered_set< std::unordered_set< T > > powset(
     const std::unordered_set< T > & X);
+///@}
 
 //=============================================================================
 // Implementations

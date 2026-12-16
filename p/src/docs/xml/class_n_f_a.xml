@@ -1,0 +1,633 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_n_f_a" kind="class" language="C++" prot="public">
+    <compoundname>NFA</compoundname>
+    <includes local="no">NFA.h</includes>
+    <templateparamlist>
+      <param>
+        <type>typename S</type>
+      </param>
+      <param>
+        <type>typename Q</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="typedef" id="class_n_f_a_1af8449863fcab3dd159fd6857be5cf62b" prot="public" static="no">
+        <type>std::unordered_set&lt; S &gt;</type>
+        <definition>typedef std::unordered_set&lt; S &gt; NFA&lt; S, Q &gt;::Sigma_t</definition>
+        <argsstring></argsstring>
+        <name>Sigma_t</name>
+        <qualifiedname>NFA::Sigma_t</qualifiedname>
+        <briefdescription>
+<para>An alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="36" column="52" bodyfile="NFA.h" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" prot="public" static="no">
+        <type>std::unordered_set&lt; Q &gt;</type>
+        <definition>typedef std::unordered_set&lt; Q &gt; NFA&lt; S, Q &gt;::States_t</definition>
+        <argsstring></argsstring>
+        <name>States_t</name>
+        <qualifiedname>NFA::States_t</qualifiedname>
+        <briefdescription>
+<para>A set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="37" column="52" bodyfile="NFA.h" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_n_f_a_1abea6604e3ba1fecaf5ce9ff1a95eedfc" prot="public" static="no">
+        <type>std::unordered_map&lt; std::pair&lt; Q, S &gt;, std::unordered_set&lt; Q &gt; &gt;</type>
+        <definition>typedef std::unordered_map&lt; std::pair&lt; Q, S &gt;, std::unordered_set&lt; Q &gt; &gt; NFA&lt; S, Q &gt;::Delta_t</definition>
+        <argsstring></argsstring>
+        <name>Delta_t</name>
+        <qualifiedname>NFA::Delta_t</qualifiedname>
+        <briefdescription>
+<para>delta: (q, a) -&gt; set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="39" column="2" bodyfile="NFA.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_n_f_a_1aaa3e58bf3531670a05d0e23445824be3" prot="public" static="no">
+        <type>std::vector&lt; S &gt;</type>
+        <definition>typedef std::vector&lt; S &gt; NFA&lt; S, Q &gt;::Word_t</definition>
+        <argsstring></argsstring>
+        <name>Word_t</name>
+        <qualifiedname>NFA::Word_t</qualifiedname>
+        <briefdescription>
+<para>An input word. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="40" column="52" bodyfile="NFA.h" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_n_f_a_1aadda6c175ae60333285707c0ff9b673c" prot="public" static="no">
+        <type>std::pair&lt; <ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref>, <ref refid="class_n_f_a_1aaa3e58bf3531670a05d0e23445824be3" kindref="member">Word_t</ref> &gt;</type>
+        <definition>typedef std::pair&lt; States_t, Word_t &gt; NFA&lt; S, Q &gt;::ID_t</definition>
+        <argsstring></argsstring>
+        <name>ID_t</name>
+        <qualifiedname>NFA::ID_t</qualifiedname>
+        <briefdescription>
+<para>(current states, remaining input). </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="41" column="37" bodyfile="NFA.h" bodystart="41" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_n_f_a_1ab79d3b5b94e08290fe6fca7e38389a68" prot="private" static="no" mutable="no">
+        <type><ref refid="class_n_f_a_1af8449863fcab3dd159fd6857be5cf62b" kindref="member">Sigma_t</ref></type>
+        <definition>Sigma_t NFA&lt; S, Q &gt;::Sigma_</definition>
+        <argsstring></argsstring>
+        <name>Sigma_</name>
+        <qualifiedname>NFA::Sigma_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="175" column="14" bodyfile="NFA.h" bodystart="175" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_n_f_a_1ada4ccc2df033b42d296b1edef1295d73" prot="private" static="no" mutable="no">
+        <type><ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref></type>
+        <definition>States_t NFA&lt; S, Q &gt;::Q_</definition>
+        <argsstring></argsstring>
+        <name>Q_</name>
+        <qualifiedname>NFA::Q_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="176" column="14" bodyfile="NFA.h" bodystart="176" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_n_f_a_1a759b8164e532dd772c436a81459a0c5a" prot="private" static="no" mutable="no">
+        <type>Q</type>
+        <definition>Q NFA&lt; S, Q &gt;::q0_</definition>
+        <argsstring></argsstring>
+        <name>q0_</name>
+        <qualifiedname>NFA::q0_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="177" column="14" bodyfile="NFA.h" bodystart="177" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_n_f_a_1a875e2176f4666dce7131d3b19f3ce1f4" prot="private" static="no" mutable="no">
+        <type><ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref></type>
+        <definition>States_t NFA&lt; S, Q &gt;::F_</definition>
+        <argsstring></argsstring>
+        <name>F_</name>
+        <qualifiedname>NFA::F_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="178" column="14" bodyfile="NFA.h" bodystart="178" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_n_f_a_1af24d6d6603ea55f237eac3003b70ddcc" prot="private" static="no" mutable="no">
+        <type><ref refid="class_n_f_a_1abea6604e3ba1fecaf5ce9ff1a95eedfc" kindref="member">Delta_t</ref></type>
+        <definition>Delta_t NFA&lt; S, Q &gt;::delta_</definition>
+        <argsstring></argsstring>
+        <name>delta_</name>
+        <qualifiedname>NFA::delta_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="179" column="14" bodyfile="NFA.h" bodystart="179" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_n_f_a_1a06028970c7d1b21b9afcefc067f5a1b7" prot="private" static="no" mutable="no">
+        <type>S</type>
+        <definition>S NFA&lt; S, Q &gt;::epsilon_</definition>
+        <argsstring></argsstring>
+        <name>epsilon_</name>
+        <qualifiedname>NFA::epsilon_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="180" column="14" bodyfile="NFA.h" bodystart="180" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_n_f_a_1a4257cb7cdc35461a0d8878481ea10d97" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>NFA&lt; S, Q &gt;::NFA</definition>
+        <argsstring>(const Sigma_t &amp;Sigma, const States_t &amp;Q_, const Q &amp;q0, const States_t &amp;F, const Delta_t &amp;delta, const S &amp;epsilon)</argsstring>
+        <name>NFA</name>
+        <qualifiedname>NFA::NFA</qualifiedname>
+        <param>
+          <type>const <ref refid="class_n_f_a_1af8449863fcab3dd159fd6857be5cf62b" kindref="member">Sigma_t</ref> &amp;</type>
+          <declname>Sigma</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref> &amp;</type>
+          <declname>Q_</declname>
+        </param>
+        <param>
+          <type>const Q &amp;</type>
+          <declname>q0</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref> &amp;</type>
+          <declname>F</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_n_f_a_1abea6604e3ba1fecaf5ce9ff1a95eedfc" kindref="member">Delta_t</ref> &amp;</type>
+          <declname>delta</declname>
+        </param>
+        <param>
+          <type>const S &amp;</type>
+          <declname>epsilon</declname>
+        </param>
+        <briefdescription>
+<para>Builds an <ref refid="class_n_f_a" kindref="compound">NFA</ref> and checks that it is valid. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>Sigma</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input alphabet. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Q_</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set of states. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>q0</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The start state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>F</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The set of final states. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>delta</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The transition function. Pairs may be missing. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>epsilon</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The value of S that stands for the empty word. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<parameterlist kind="exception"><parameteritem>
+<parameternamelist>
+<parametername>std::invalid_argument</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>if q0 is not in Q, F is not a subset of Q, epsilon is in Sigma, a key of delta is not in Q x (Sigma + {epsilon}), or a value of delta is not a subset of Q. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="54" column="5" bodyfile="NFA.h" bodystart="54" bodyend="60"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1aba5f01d610ab2d72720a77d725b1ead1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool NFA&lt; S, Q &gt;::operator()</definition>
+        <argsstring>(const Word_t &amp;w) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>NFA::operator()</qualifiedname>
+        <param>
+          <type>const <ref refid="class_n_f_a_1aaa3e58bf3531670a05d0e23445824be3" kindref="member">Word_t</ref> &amp;</type>
+          <declname>w</declname>
+        </param>
+        <briefdescription>
+<para>Runs the <ref refid="class_n_f_a" kindref="compound">NFA</ref> on a word by tracking every state it could be in. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input word. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True iff some path through the <ref refid="class_n_f_a" kindref="compound">NFA</ref> reads <computeroutput>w</computeroutput> and ends in a final state. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="66" column="10" bodyfile="NFA.h" bodystart="66" bodyend="71"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1a4d6b69b360d38d75da4e0ce96f89bd46" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::vector&lt; <ref refid="class_n_f_a_1aadda6c175ae60333285707c0ff9b673c" kindref="member">ID_t</ref> &gt;</type>
+        <definition>std::vector&lt; ID_t &gt; NFA&lt; S, Q &gt;::IDs</definition>
+        <argsstring>(const Word_t &amp;w) const</argsstring>
+        <name>IDs</name>
+        <qualifiedname>NFA::IDs</qualifiedname>
+        <param>
+          <type>const <ref refid="class_n_f_a_1aaa3e58bf3531670a05d0e23445824be3" kindref="member">Word_t</ref> &amp;</type>
+          <declname>w</declname>
+        </param>
+        <briefdescription>
+<para>Traces the computation on a word. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input word. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>The sequence of (current set of states, remaining input), with |w| + 1 entries. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="77" column="17" bodyfile="NFA.h" bodystart="77" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1ab59b28f75ff7243b1be859945043a2e5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref></type>
+        <definition>States_t NFA&lt; S, Q &gt;::next</definition>
+        <argsstring>(const Q &amp;q, const S &amp;a) const</argsstring>
+        <name>next</name>
+        <qualifiedname>NFA::next</qualifiedname>
+        <param>
+          <type>const Q &amp;</type>
+          <declname>q</declname>
+        </param>
+        <param>
+          <type>const S &amp;</type>
+          <declname>a</declname>
+        </param>
+        <briefdescription>
+<para>Looks up one transition. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>q</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A state. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>a</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A symbol, or epsilon. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>delta(<computeroutput>q</computeroutput>, <computeroutput>a</computeroutput>), or the empty set if there is no transition. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="94" column="14" bodyfile="NFA.h" bodystart="94" bodyend="98"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1a3ab0af9ac8c9fe529b68ce66403f7419" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref></type>
+        <definition>States_t NFA&lt; S, Q &gt;::eclose</definition>
+        <argsstring>(const States_t &amp;X) const</argsstring>
+        <name>eclose</name>
+        <qualifiedname>NFA::eclose</qualifiedname>
+        <param>
+          <type>const <ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref> &amp;</type>
+          <declname>X</declname>
+        </param>
+        <briefdescription>
+<para>Computes the epsilon-closure of a set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>X</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A set of states. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>All states reachable from <computeroutput>X</computeroutput> using only epsilon-moves, including <computeroutput>X</computeroutput> itself. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="104" column="14" bodyfile="NFA.h" bodystart="104" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1a6a058683b92c68b8c645c4361bf1b07a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref></type>
+        <definition>States_t NFA&lt; S, Q &gt;::step</definition>
+        <argsstring>(const States_t &amp;X, const S &amp;a) const</argsstring>
+        <name>step</name>
+        <qualifiedname>NFA::step</qualifiedname>
+        <param>
+          <type>const <ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref> &amp;</type>
+          <declname>X</declname>
+        </param>
+        <param>
+          <type>const S &amp;</type>
+          <declname>a</declname>
+        </param>
+        <briefdescription>
+<para>Reads one symbol from a set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>X</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current set of states (already epsilon-closed). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>a</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The symbol read. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>eclose( union of next(q, <computeroutput>a</computeroutput>) for q in <computeroutput>X</computeroutput> ). </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="122" column="14" bodyfile="NFA.h" bodystart="122" bodyend="127"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1ad51cef45c9cb1615df3e451e0d7a3cfd" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_n_f_a_1af8449863fcab3dd159fd6857be5cf62b" kindref="member">Sigma_t</ref> &amp;</type>
+        <definition>const Sigma_t &amp; NFA&lt; S, Q &gt;::Sigma</definition>
+        <argsstring>() const</argsstring>
+        <name>Sigma</name>
+        <qualifiedname>NFA::Sigma</qualifiedname>
+        <briefdescription>
+<para>The alphabet. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="129" column="21" bodyfile="NFA.h" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1aca95ba9ff69089c60d34e535bffe623a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref> &amp;</type>
+        <definition>const States_t &amp; NFA&lt; S, Q &gt;::Q_set</definition>
+        <argsstring>() const</argsstring>
+        <name>Q_set</name>
+        <qualifiedname>NFA::Q_set</qualifiedname>
+        <briefdescription>
+<para>The set of states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="130" column="21" bodyfile="NFA.h" bodystart="130" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1ad048fdd34bf023e5a40431b1d0336bcf" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Q &amp;</type>
+        <definition>const Q &amp; NFA&lt; S, Q &gt;::q0</definition>
+        <argsstring>() const</argsstring>
+        <name>q0</name>
+        <qualifiedname>NFA::q0</qualifiedname>
+        <briefdescription>
+<para>The start state. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="131" column="21" bodyfile="NFA.h" bodystart="131" bodyend="130"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1ac52626bb98b1eb58698fb8b3df808cb4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" kindref="member">States_t</ref> &amp;</type>
+        <definition>const States_t &amp; NFA&lt; S, Q &gt;::F</definition>
+        <argsstring>() const</argsstring>
+        <name>F</name>
+        <qualifiedname>NFA::F</qualifiedname>
+        <briefdescription>
+<para>The final states. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="132" column="21" bodyfile="NFA.h" bodystart="132" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1a150639ef1e50c39b71f38d4afc7b2a51" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const <ref refid="class_n_f_a_1abea6604e3ba1fecaf5ce9ff1a95eedfc" kindref="member">Delta_t</ref> &amp;</type>
+        <definition>const Delta_t &amp; NFA&lt; S, Q &gt;::delta</definition>
+        <argsstring>() const</argsstring>
+        <name>delta</name>
+        <qualifiedname>NFA::delta</qualifiedname>
+        <briefdescription>
+<para>The transition function. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="133" column="21" bodyfile="NFA.h" bodystart="133" bodyend="132"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1ae03fde5f7378a596dbc6991a72aa07f7" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const S &amp;</type>
+        <definition>const S &amp; NFA&lt; S, Q &gt;::epsilon</definition>
+        <argsstring>() const</argsstring>
+        <name>epsilon</name>
+        <qualifiedname>NFA::epsilon</qualifiedname>
+        <briefdescription>
+<para>The value used for epsilon. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="134" column="21" bodyfile="NFA.h" bodystart="134" bodyend="133"/>
+      </memberdef>
+      <memberdef kind="function" id="class_n_f_a_1a39bcb24a73db517176ff5a947fec9bb9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string NFA&lt; S, Q &gt;::to_string</definition>
+        <argsstring>() const</argsstring>
+        <name>to_string</name>
+        <qualifiedname>NFA::to_string</qualifiedname>
+        <briefdescription>
+<para>Formats the <ref refid="class_n_f_a" kindref="compound">NFA</ref> as &quot;NFA(Sigma=..., Q=..., q0=..., F=..., delta=...)&quot;. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="137" column="17" bodyfile="NFA.h" bodystart="137" bodyend="144"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_n_f_a_1a5c1eb93c5383ce1996531a8052babd0e" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void NFA&lt; S, Q &gt;::validate</definition>
+        <argsstring>() const</argsstring>
+        <name>validate</name>
+        <qualifiedname>NFA::validate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="NFA.h" line="150" column="10" bodyfile="NFA.h" bodystart="150" bodyend="173"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A nondeterministic finite automaton with epsilon-moves, N = (Sigma, Q, q0, F, delta). </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Epsilon is a special value of type S passed to the constructor. It must NOT be in Sigma. An epsilon-move from q to p is stored as delta[{q, epsilon}]. Unlike a <ref refid="class_d_f_a" kindref="compound">DFA</ref>, delta may leave out pairs; a missing pair means &quot;no move&quot;.</para>
+<para><programlisting><codeline><highlight class="normal"><ref refid="class_n_f_a_1a4257cb7cdc35461a0d8878481ea10d97" kindref="member">NFA&lt; std::string, std::string &gt;</ref><sp/>N(<ref refid="class_n_f_a_1ad51cef45c9cb1615df3e451e0d7a3cfd" kindref="member">Sigma</ref>,<sp/>Q,<sp/><ref refid="class_n_f_a_1ad048fdd34bf023e5a40431b1d0336bcf" kindref="member">q0</ref>,<sp/><ref refid="class_n_f_a_1ac52626bb98b1eb58698fb8b3df808cb4" kindref="member">F</ref>,<sp/><ref refid="class_n_f_a_1a150639ef1e50c39b71f38d4afc7b2a51" kindref="member">delta</ref>,<sp/></highlight><highlight class="stringliteral">&quot;&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline><highlight class="normal">N(w)<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>true<sp/>iff<sp/>N<sp/>accepts<sp/>w</highlight></codeline>
+</programlisting></para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the input symbols (and of epsilon). </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>Q</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the states. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="NFA.h" line="33" column="1" bodyfile="NFA.h" bodystart="34" bodyend="181"/>
+    <listofallmembers>
+      <member refid="class_n_f_a_1a150639ef1e50c39b71f38d4afc7b2a51" prot="public" virt="non-virtual"><scope>NFA</scope><name>delta</name></member>
+      <member refid="class_n_f_a_1af24d6d6603ea55f237eac3003b70ddcc" prot="private" virt="non-virtual"><scope>NFA</scope><name>delta_</name></member>
+      <member refid="class_n_f_a_1abea6604e3ba1fecaf5ce9ff1a95eedfc" prot="public" virt="non-virtual"><scope>NFA</scope><name>Delta_t</name></member>
+      <member refid="class_n_f_a_1a3ab0af9ac8c9fe529b68ce66403f7419" prot="public" virt="non-virtual"><scope>NFA</scope><name>eclose</name></member>
+      <member refid="class_n_f_a_1ae03fde5f7378a596dbc6991a72aa07f7" prot="public" virt="non-virtual"><scope>NFA</scope><name>epsilon</name></member>
+      <member refid="class_n_f_a_1a06028970c7d1b21b9afcefc067f5a1b7" prot="private" virt="non-virtual"><scope>NFA</scope><name>epsilon_</name></member>
+      <member refid="class_n_f_a_1ac52626bb98b1eb58698fb8b3df808cb4" prot="public" virt="non-virtual"><scope>NFA</scope><name>F</name></member>
+      <member refid="class_n_f_a_1a875e2176f4666dce7131d3b19f3ce1f4" prot="private" virt="non-virtual"><scope>NFA</scope><name>F_</name></member>
+      <member refid="class_n_f_a_1aadda6c175ae60333285707c0ff9b673c" prot="public" virt="non-virtual"><scope>NFA</scope><name>ID_t</name></member>
+      <member refid="class_n_f_a_1a4d6b69b360d38d75da4e0ce96f89bd46" prot="public" virt="non-virtual"><scope>NFA</scope><name>IDs</name></member>
+      <member refid="class_n_f_a_1ab59b28f75ff7243b1be859945043a2e5" prot="public" virt="non-virtual"><scope>NFA</scope><name>next</name></member>
+      <member refid="class_n_f_a_1a4257cb7cdc35461a0d8878481ea10d97" prot="public" virt="non-virtual"><scope>NFA</scope><name>NFA</name></member>
+      <member refid="class_n_f_a_1aba5f01d610ab2d72720a77d725b1ead1" prot="public" virt="non-virtual"><scope>NFA</scope><name>operator()</name></member>
+      <member refid="class_n_f_a_1ad048fdd34bf023e5a40431b1d0336bcf" prot="public" virt="non-virtual"><scope>NFA</scope><name>q0</name></member>
+      <member refid="class_n_f_a_1a759b8164e532dd772c436a81459a0c5a" prot="private" virt="non-virtual"><scope>NFA</scope><name>q0_</name></member>
+      <member refid="class_n_f_a_1ada4ccc2df033b42d296b1edef1295d73" prot="private" virt="non-virtual"><scope>NFA</scope><name>Q_</name></member>
+      <member refid="class_n_f_a_1aca95ba9ff69089c60d34e535bffe623a" prot="public" virt="non-virtual"><scope>NFA</scope><name>Q_set</name></member>
+      <member refid="class_n_f_a_1ad51cef45c9cb1615df3e451e0d7a3cfd" prot="public" virt="non-virtual"><scope>NFA</scope><name>Sigma</name></member>
+      <member refid="class_n_f_a_1ab79d3b5b94e08290fe6fca7e38389a68" prot="private" virt="non-virtual"><scope>NFA</scope><name>Sigma_</name></member>
+      <member refid="class_n_f_a_1af8449863fcab3dd159fd6857be5cf62b" prot="public" virt="non-virtual"><scope>NFA</scope><name>Sigma_t</name></member>
+      <member refid="class_n_f_a_1a5c9f4ec3363f8c52f4eaaf15c7c9254b" prot="public" virt="non-virtual"><scope>NFA</scope><name>States_t</name></member>
+      <member refid="class_n_f_a_1a6a058683b92c68b8c645c4361bf1b07a" prot="public" virt="non-virtual"><scope>NFA</scope><name>step</name></member>
+      <member refid="class_n_f_a_1a39bcb24a73db517176ff5a947fec9bb9" prot="public" virt="non-virtual"><scope>NFA</scope><name>to_string</name></member>
+      <member refid="class_n_f_a_1a5c1eb93c5383ce1996531a8052babd0e" prot="private" virt="non-virtual"><scope>NFA</scope><name>validate</name></member>
+      <member refid="class_n_f_a_1aaa3e58bf3531670a05d0e23445824be3" prot="public" virt="non-virtual"><scope>NFA</scope><name>Word_t</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

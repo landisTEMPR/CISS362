@@ -1,0 +1,164 @@
+\doxysubsection{Regex\texorpdfstring{$<$}{<} S \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_regex}{}\label{class_regex}\index{Regex$<$ S $>$@{Regex$<$ S $>$}}
+
+
+A regular expression over symbols of type S, stored as a syntax tree.  
+
+
+
+
+{\ttfamily \+\#include $<$Regex.\+h$>$}
+
+\doxysubsubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_regex_adf0f3cc90ace42f80aff13bcc7e6a7a2}\label{class_regex_adf0f3cc90ace42f80aff13bcc7e6a7a2} 
+enum class \doxymbox{\hyperlink{class_regex_adf0f3cc90ace42f80aff13bcc7e6a7a2}{Kind}} 
+\begin{DoxyCompactList}\small\item\em The kind of a syntax-\/tree node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_regex_a7ed8d6fb2210f13868df6a761d6baee9}\label{class_regex_a7ed8d6fb2210f13868df6a761d6baee9} 
+\doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries operator\texorpdfstring{$\vert$}{|}} (const \doxymbox{\hyperlink{class_regex}{Regex}} \&rhs) const
+\begin{DoxyCompactList}\small\item\em Union. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_a1336aad5d18cdf7b3e162a1c0d251598}\label{class_regex_a1336aad5d18cdf7b3e162a1c0d251598} 
+\doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries operator+} (const \doxymbox{\hyperlink{class_regex}{Regex}} \&rhs) const
+\begin{DoxyCompactList}\small\item\em Concatenation. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_a658ae49710876872ef084f491c20a9ab}\label{class_regex_a658ae49710876872ef084f491c20a9ab} 
+\doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries star} () const
+\begin{DoxyCompactList}\small\item\em Kleene star. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_a6bf1b57b365933d67e90ab462a64721f}\label{class_regex_a6bf1b57b365933d67e90ab462a64721f} 
+\doxymbox{\hyperlink{class_regex_adf0f3cc90ace42f80aff13bcc7e6a7a2}{Kind}} {\bfseries kind} () const
+\begin{DoxyCompactList}\small\item\em The kind of the root node. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_ad6f48effcf2ebcaab8d893e097792f9a}\label{class_regex_ad6f48effcf2ebcaab8d893e097792f9a} 
+const S \& {\bfseries sym} () const
+\begin{DoxyCompactList}\small\item\em The symbol. SYMBOL only. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_a4627fa093ee08843cb0e5cc51c865a9d}\label{class_regex_a4627fa093ee08843cb0e5cc51c865a9d} 
+\doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries left} () const
+\begin{DoxyCompactList}\small\item\em Left (or only) child. UNION/\+\+CONCAT/\+\+STAR. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_a96b549495a90958939b0e3f1892b2f65}\label{class_regex_a96b549495a90958939b0e3f1892b2f65} 
+\doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries right} () const
+\begin{DoxyCompactList}\small\item\em Right child. UNION/\+\+CONCAT. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_regex_ad07a1eedbbd778c326b6e76620d32ee8}{nullable}} () const
+\begin{DoxyCompactList}\small\item\em Checks whether the regex matches the empty word. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_regex}{Regex}} \doxymbox{\hyperlink{class_regex_acddadb31be06c580c856337d0efb52a2}{derivative}} (const S \&a) const
+\begin{DoxyCompactList}\small\item\em Computes the Brzozowski derivative by one symbol. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_regex_aa99706feb00f544d144ff36fc9fa9067}{operator()}} (const std::\+vector$<$ S $>$ \&w) const
+\begin{DoxyCompactList}\small\item\em Matches a word using Brzozowski derivatives. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_ab459ea467fa5dbbad42650e47e63c019}\label{class_regex_ab459ea467fa5dbbad42650e47e63c019} 
+std::\+string {\bfseries to\+\_\+string} () const
+\begin{DoxyCompactList}\small\item\em Formats the regex fully parenthesized, e.\+g. "{}((a+b)\texorpdfstring{$\ast$}{*}c)"{}. Uses "{}+"{} for union. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_regex_aaa1dc59a6839ed116fdf1c1406092137}\label{class_regex_aaa1dc59a6839ed116fdf1c1406092137} 
+static \doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries empty\+\_\+set} ()
+\begin{DoxyCompactList}\small\item\em The regex for the empty language. \end{DoxyCompactList}\item 
+static \doxymbox{\hyperlink{class_regex}{Regex}} \doxymbox{\hyperlink{class_regex_ad954799f517cb8ecccd1583309f34917}{epsilon}} ()
+\item 
+\Hypertarget{class_regex_a91d50c1478e5c8448efc0eca3e8474c2}\label{class_regex_a91d50c1478e5c8448efc0eca3e8474c2} 
+static \doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries symbol} (const S \&a)
+\begin{DoxyCompactList}\small\item\em The regex for the one-\/symbol word {\ttfamily a}. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_a99270385ab7d5948f3f8df33beabb345}\label{class_regex_a99270385ab7d5948f3f8df33beabb345} 
+static \doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries union\+\_\+of} (const \doxymbox{\hyperlink{class_regex}{Regex}} \&r, const \doxymbox{\hyperlink{class_regex}{Regex}} \&s)
+\begin{DoxyCompactList}\small\item\em Union that simplifies: drops an empty-\/set side, and r + r = r when both sides are the same node. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_a43a0ee594b75f00bc9d58020b81d7115}\label{class_regex_a43a0ee594b75f00bc9d58020b81d7115} 
+static \doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries concat\+\_\+of} (const \doxymbox{\hyperlink{class_regex}{Regex}} \&r, const \doxymbox{\hyperlink{class_regex}{Regex}} \&s)
+\begin{DoxyCompactList}\small\item\em Concatenation that simplifies: anything times the empty set is the empty set, and epsilon is dropped. \end{DoxyCompactList}\item 
+\Hypertarget{class_regex_a39aa1c66573ffd53c29611a5ed16e019}\label{class_regex_a39aa1c66573ffd53c29611a5ed16e019} 
+static \doxymbox{\hyperlink{class_regex}{Regex}} {\bfseries star\+\_\+of} (const \doxymbox{\hyperlink{class_regex}{Regex}} \&r)
+\begin{DoxyCompactList}\small\item\em Star that simplifies: (empty set)\texorpdfstring{$\ast$}{*} = epsilon\texorpdfstring{$\ast$}{*} = epsilon, and (r\texorpdfstring{$\ast$}{*})\texorpdfstring{$\ast$}{*} = r\texorpdfstring{$\ast$}{*}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+\subsubsection*{template$<$typename S$>$\newline
+class Regex$<$ S $>$}
+A regular expression over symbols of type S, stored as a syntax tree. 
+
+Build one with the static constructors and operators: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{typedef}\ Regex<\ char\ >\ R;}
+\DoxyCodeLine{R\ r\ =\ (R::symbol(\textcolor{charliteral}{'a'})\ |\ R::symbol(\textcolor{charliteral}{'b'})).\doxymbox{\hyperlink{class_regex_a658ae49710876872ef084f491c20a9ab}{star}}()\ +\ R::symbol(\textcolor{charliteral}{'c'});\ \ \textcolor{comment}{//\ (a+b)*c}}
+\DoxyCodeLine{r(w)\ \ \ \textcolor{comment}{//\ true\ iff\ w\ is\ in\ L(r)}}
+
+\end{DoxyCode}
+
+
+\texorpdfstring{$\vert$}{|} is union, + is concatenation and \doxylink{class_regex_a658ae49710876872ef084f491c20a9ab}{star()} is Kleene star. Regexes are immutable, and copying one is cheap: subtrees are shared through std::\+shared\+\_\+ptr.
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em S} & Type of the symbols. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{class_regex_doc-func-members}
+\Hypertarget{class_regex_doc-func-members}
+\doxysubsubsection{Member Function Documentation}
+\Hypertarget{class_regex_acddadb31be06c580c856337d0efb52a2}\index{Regex$<$ S $>$@{Regex$<$ S $>$}!derivative@{derivative}}
+\index{derivative@{derivative}!Regex$<$ S $>$@{Regex$<$ S $>$}}
+\doxyparagraph{\texorpdfstring{derivative()}{derivative()}}
+{\footnotesize\ttfamily \label{class_regex_acddadb31be06c580c856337d0efb52a2} 
+template$<$typename S$>$ \\
+\doxymbox{\hyperlink{class_regex}{Regex}} \doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$::\+derivative (\begin{DoxyParamCaption}\item[{const S \&}]{a}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Computes the Brzozowski derivative by one symbol. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & A symbol. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A regex d with L(d) = \{ w : {\ttfamily a} w in L(this) \}. 
+\end{DoxyReturn}
+\Hypertarget{class_regex_ad954799f517cb8ecccd1583309f34917}\index{Regex$<$ S $>$@{Regex$<$ S $>$}!epsilon@{epsilon}}
+\index{epsilon@{epsilon}!Regex$<$ S $>$@{Regex$<$ S $>$}}
+\doxyparagraph{\texorpdfstring{epsilon()}{epsilon()}}
+{\footnotesize\ttfamily \label{class_regex_ad954799f517cb8ecccd1583309f34917} 
+template$<$typename S$>$ \\
+\doxymbox{\hyperlink{class_regex}{Regex}} \doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$::\+epsilon (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+The regex for \{ empty word \}. \Hypertarget{class_regex_ad07a1eedbbd778c326b6e76620d32ee8}\index{Regex$<$ S $>$@{Regex$<$ S $>$}!nullable@{nullable}}
+\index{nullable@{nullable}!Regex$<$ S $>$@{Regex$<$ S $>$}}
+\doxyparagraph{\texorpdfstring{nullable()}{nullable()}}
+{\footnotesize\ttfamily \label{class_regex_ad07a1eedbbd778c326b6e76620d32ee8} 
+template$<$typename S$>$ \\
+bool \doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$::\+nullable (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Checks whether the regex matches the empty word. 
+
+\begin{DoxyReturn}{Returns}
+True iff the empty word is in the language of this regex. 
+\end{DoxyReturn}
+\Hypertarget{class_regex_aa99706feb00f544d144ff36fc9fa9067}\index{Regex$<$ S $>$@{Regex$<$ S $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!Regex$<$ S $>$@{Regex$<$ S $>$}}
+\doxyparagraph{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{class_regex_aa99706feb00f544d144ff36fc9fa9067} 
+template$<$typename S$>$ \\
+bool \doxymbox{\hyperlink{class_regex}{Regex}}$<$ S $>$::\+operator() (\begin{DoxyParamCaption}\item[{const std::\+vector$<$ S $>$ \&}]{w}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Matches a word using Brzozowski derivatives. 
+
+w = a1...an is in L(r) iff the derivative of r by a1, then a2, ..., then an is nullable. Stops early once the derivative is the empty set.
+
+
+\begin{DoxyParams}{Parameters}
+{\em w} & The input word. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True iff {\ttfamily w} is in the language of this regex. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_regex_8h}{Regex.\+h}}\end{DoxyCompactItemize}

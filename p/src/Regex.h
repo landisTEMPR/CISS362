@@ -8,28 +8,37 @@
 #include "STL_util.h"
 #include "NFA.h"
 
+/// @file Regex.h
+/// @brief Regular expressions: the Regex syntax tree, matching by
+///        Brzozowski derivatives, Thompson's construction (Regex -> NFA) and
+///        state elimination (NFA -> Regex).
+
 //=============================================================================
-// Regex< S >
-//   A regular expression over symbols of type S, stored as a syntax tree.
-//
-// Build one with the static constructors and operators:
-//   typedef Regex< char > R;
-//   R r = (R::symbol('a') | R::symbol('b')).star() + R::symbol('c');
-//                                                    // (a+b)*c
-//   r(w)  -> true iff w is in L(r)
-//
-//   |      union
-//   +      concatenation
-//   star() Kleene star
+/// @brief A regular expression over symbols of type S, stored as a syntax tree.
+///
+/// Build one with the static constructors and operators:
+/// @code
+/// typedef Regex< char > R;
+/// R r = (R::symbol('a') | R::symbol('b')).star() + R::symbol('c');  // (a+b)*c
+/// r(w)   // true iff w is in L(r)
+/// @endcode
+///
+/// | is union, + is concatenation and star() is Kleene star. Regexes are
+/// immutable, and copying one is cheap: subtrees are shared through
+/// std::shared_ptr.
+///
+/// @tparam S Type of the symbols.
 //=============================================================================
 template < typename S >
 class Regex
 {
 public:
+    /// The kind of a syntax-tree node.
     enum class Kind { EMPTY_SET, EPSILON, SYMBOL, UNION, CONCAT, STAR };
 
-    static Regex empty_set()        { return Regex(Kind::EMPTY_SET); }
-    static Regex epsilon()          { return Regex(Kind::EPSILON); }
+    static Regex empty_set()        { return Regex(Kind::EMPTY_SET); }  ///< The regex for the empty language.
+    static Regex epsilon()          { return Regex(Kind::EPSILON); }    ///< The regex for { empty word }.
+    /// @brief The regex for the one-symbol word @p a.
     static Regex symbol(const S & a)
     {
         Regex r(Kind::SYMBOL);
@@ -37,18 +46,20 @@ public:
         return r;
     }
 
-    Regex operator|(const Regex & rhs) const { return Regex(Kind::UNION, *this, rhs); }
-    Regex operator+(const Regex & rhs) const { return Regex(Kind::CONCAT, *this, rhs); }
-    Regex star() const                       { return Regex(Kind::STAR, *this); }
+    Regex operator|(const Regex & rhs) const { return Regex(Kind::UNION, *this, rhs); }   ///< Union.
+    Regex operator+(const Regex & rhs) const { return Regex(Kind::CONCAT, *this, rhs); }  ///< Concatenation.
+    Regex star() const                       { return Regex(Kind::STAR, *this); }         ///< Kleene star.
 
-    Kind kind() const          { return node_->kind; }
-    const S & sym() const      { return node_->sym; }          // SYMBOL only
-    Regex left() const         { return Regex(node_->left); }  // UNION/CONCAT/STAR
-    Regex right() const        { return Regex(node_->right); } // UNION/CONCAT
+    Kind kind() const          { return node_->kind; }          ///< The kind of the root node.
+    const S & sym() const      { return node_->sym; }           ///< The symbol. SYMBOL only.
+    Regex left() const         { return Regex(node_->left); }   ///< Left (or only) child. UNION/CONCAT/STAR.
+    Regex right() const        { return Regex(node_->right); }  ///< Right child. UNION/CONCAT.
 
     // Simplifying versions of |, + and star(). They drop obvious empty-set
     // and epsilon terms so that derivatives and state elimination don't
     // build huge regexes.
+    /// @brief Union that simplifies: drops an empty-set side, and r + r = r
+    ///        when both sides are the same node.
     static Regex union_of(const Regex & r, const Regex & s)
     {
         if (r.kind() == Kind::EMPTY_SET) return s;
@@ -57,6 +68,8 @@ public:
         return r | s;
     }
 
+    /// @brief Concatenation that simplifies: anything times the empty set is
+    ///        the empty set, and epsilon is dropped.
     static Regex concat_of(const Regex & r, const Regex & s)
     {
         if (r.kind() == Kind::EMPTY_SET || s.kind() == Kind::EMPTY_SET)
@@ -66,6 +79,8 @@ public:
         return r + s;
     }
 
+    /// @brief Star that simplifies: (empty set)* = epsilon* = epsilon, and
+    ///        (r*)* = r*.
     static Regex star_of(const Regex & r)
     {
         if (r.kind() == Kind::EMPTY_SET || r.kind() == Kind::EPSILON)
@@ -74,7 +89,8 @@ public:
         return r.star();
     }
 
-    // True iff the empty word is in the language of this regex.
+    /// @brief Checks whether the regex matches the empty word.
+    /// @return True iff the empty word is in the language of this regex.
     bool nullable() const
     {
         switch (kind())
@@ -89,7 +105,9 @@ public:
         return false;
     }
 
-    // Brzozowski derivative: L(r.derivative(a)) = { w : aw in L(r) }.
+    /// @brief Computes the Brzozowski derivative by one symbol.
+    /// @param a A symbol.
+    /// @return A regex d with L(d) = { w : @p a w in L(this) }.
     Regex derivative(const S & a) const
     {
         switch (kind())
@@ -116,9 +134,13 @@ public:
         return empty_set();
     }
 
-    // Returns true iff w is in the language of this regex.
-    // Uses Brzozowski derivatives: w = a1...an is in L(r) iff the derivative
-    // of r by a1, then a2, ..., then an is nullable.
+    /// @brief Matches a word using Brzozowski derivatives.
+    ///
+    /// w = a1...an is in L(r) iff the derivative of r by a1, then a2, ...,
+    /// then an is nullable. Stops early once the derivative is the empty set.
+    ///
+    /// @param w The input word.
+    /// @return True iff @p w is in the language of this regex.
     bool operator()(const std::vector< S > & w) const
     {
         Regex r = *this;
@@ -130,7 +152,8 @@ public:
         return r.nullable();
     }
 
-    // Fully parenthesized, e.g. "((a+b)*c)". Uses "+" for union.
+    /// @brief Formats the regex fully parenthesized, e.g. "((a+b)*c)".
+    ///        Uses "+" for union.
     std::string to_string() const
     {
         switch (kind())
@@ -182,6 +205,7 @@ private:
     std::shared_ptr< Node > node_;
 };
 
+/// @brief Prints r.to_string().
 template < typename S >
 std::ostream & operator<<(std::ostream & cout, const Regex< S > & r)
 {
@@ -194,6 +218,16 @@ std::ostream & operator<<(std::ostream & cout, const Regex< S > & r)
 
 // Regex -> NFA (Thompson's construction). States are ints from a counter.
 // epsilon is the S value the NFA uses for epsilon; Sigma is the alphabet.
+/// @brief Converts a regex to an equivalent NFA (Thompson's construction).
+///
+/// Builds one small NFA fragment per syntax-tree node, each with a single
+/// start and a single final state, and glues them with epsilon-moves. The
+/// result has 2 states per node.
+///
+/// @param r The regex.
+/// @param Sigma The alphabet of the NFA. Must contain every symbol in @p r.
+/// @param epsilon The value the NFA uses for epsilon. Must not be in @p Sigma.
+/// @return An NFA whose states are the ints 0, 1, 2, ...
 template < typename S >
 NFA< S, int > to_NFA(const Regex< S > & r,
                      const std::unordered_set< S > & Sigma,
@@ -257,6 +291,17 @@ NFA< S, int > to_NFA(const Regex< S > & r,
 
 // NFA -> Regex (state elimination using a generalized NFA whose edges are
 // labeled by regexes).
+/// @brief Converts an NFA to an equivalent regex (state elimination).
+///
+/// Treats the NFA as a generalized NFA whose edges are labeled by regexes,
+/// adds a new start and a new final state, and removes the original states
+/// one at a time. Removing state k replaces every path i -> k -> j by an
+/// edge i -> j labeled R(i,k) R(k,k)* R(k,j). The label left on the edge
+/// from the new start to the new final state is the answer.
+///
+/// @param N The NFA.
+/// @return A regex r with L(r) = L(@p N). It is correct but usually not
+///         the shortest such regex.
 template < typename S, typename Q >
 Regex< S > to_regex(const NFA< S, Q > & N)
 {

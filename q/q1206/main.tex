@@ -1,0 +1,177 @@
+%-*-latex-*-
+\input{thispreamble}
+
+The goal is to build a DFA $M$ such that $L(M)$
+is the language of words $w$ such that
+the length of $w$ is a multiple of 3
+or that $w$ does not containing $b^2$.
+The alphabet $\Sigma$ is $\{a, b\}$.
+
+With only the concept of DFA, the process of solving the above
+can be harder.
+With the concept of NFA, we cna be more systematic, breaking
+up the problem into several steps.
+
+%------------------------------------------------------------------------------
+\nextq
+Design an NFA $N$ such that $L(N)$
+is the language of words with length that is a multiple of 3:
+\[
+L =
+\{
+x \mid |x| \equiv 0 \pmod{3}
+\}
+\]
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states and least number of transitions.
+A diagram is enough -- no formal definition is needed.
+
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\newpage
+
+%------------------------------------------------------------------------------
+\nextq
+Design a DFA $M$ such that $L(M)$
+is the language of words that contains $b^2$.
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+A diagram is enough -- no formal definition is needed.
+
+(In this case, you must construct a DFA because we're going to use the
+complement comstruction in the next question and the complement construction
+should only be applied to a DFA, not an NFA.)
+
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\newpage
+
+%------------------------------------------------------------------------------
+\nextq
+Design a DFA $M$ such that $L(M)$
+is the language of words \textit{not} containing $b^2$.
+The alphabet $\Sigma$ is $\{a, b\}$.
+Make sure you have the least number of states.
+A diagram is enough -- no formal definition is needed.
+
+(Use the complement construction on the previous question.)
+
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\begin{comment}
+First, the following is DFA that accepts the language
+of words in $\Sigma^*$ containing $b^2$:
+
+\begin{python}
+from latextool_basic import *
+print automata(layout=r'''
+A  B  C
+''',
+edges='A,$a$,B|B,$a$,C|C,$a,b$,C',
+A="initial|label=$q_0$",
+B="label=$q_1$",
+C="accept|label=$q_2$",
+)
+\end{python}
+
+Using the complement construction, construct the following is a DFA
+that accepts words not containing $b^2$:
+
+\begin{python}
+from latextool_basic import *
+print automata(layout=r'''
+D  E  F
+''',
+edges='D,$b$,E|D,$a$,D|E,$a$,D|E,$b$,F|F,$a,b$,F',
+D="initial|accept|label=$q''_0$",
+E="accept|label=$q''_1$",
+F="label=$q''_3$",
+)
+\end{python}
+\qed
+
+\question{\vspace{3in}}
+
+\end{comment}
+
+\newpage
+%------------------------------------------------------------------------------
+\nextq
+Using the above and the union construction,
+design a NFA $N$ such that $L(N)$
+is the language of words with length a multiple of 3
+or not containing $b^2$.
+The alphabet $\Sigma$ is $\{a, b\}$.
+A diagram is enough -- no formal definition is needed.
+
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\begin{comment}
+
+\question{\vspace{3in}}
+
+\newpage
+
+Using the union construction, the following is an NFA
+accepting the required language:
+
+\begin{center}
+\begin{python}
+from latextool_basic import *
+print automata(layout=r'''
+   A  B  C
+Z
+   D  E  F
+''',
+edges='D,$b$,E|D,$a$,D|E,$a$,D|E,$b$,F|F,$a,b$,F|Z,$\ep$,A|Z,$\ep$,D' +\
+      '|A,$a,b$,B|B,$a,b$,C|C,$a,b$,A',
+A="label=$q'_0$",
+B="label=$q'_1$",
+C="accept|label=$q'_3$",
+Z="initial|label=$q_0'''$",
+D="accept|label=$q''_0$",
+E="accept|label=$q''_1$",
+F="label=$q''_3$",
+)
+\end{python}
+\end{center}
+\qed
+
+\end{comment}
+
+\newpage
+Q5.
+Using the subset (or powerset) construction and the above,
+design a DFA $M$ such that $L(M)$
+is the language of words with length a multiple of 3
+or not containing $b^2$.
+The alphabet $\Sigma$ is $\{a, b\}$.
+A diagram is enough -- no formal definition is needed.
+
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\begin{center}
+\begin{python}
+from latextool_basic import *
+print automata(layout=r'''
+A
+''',
+edges='',
+A="label=$\{q'_0, q_0'', q_0'''\}$",
+)
+\end{python}
+\end{center}
+\qed
+
+%------------------------------------------------------------------------------
+\input{thispostamble}

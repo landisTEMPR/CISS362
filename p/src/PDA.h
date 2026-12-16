@@ -9,38 +9,58 @@
 #include <unordered_map>
 #include "STL_util.h"
 
+/// @file PDA.h
+/// @brief Nondeterministic pushdown automata, accepting by final state or by
+///        empty stack.
+
 //=============================================================================
-// PDA< S, Q, G >
-//   S = type of input symbols
-//   Q = type of states
-//   G = type of stack symbols
-//
-// A move reads (state q, input a or epsilon, stack top X), pops X, and
-// non-deterministically picks one (p, gamma): go to p and push gamma.
-// gamma[0] becomes the new top of the stack; gamma = [] means pop only.
-//
-//   delta[{q, {a, X}}] = { {p, gamma}, ... }
-//
-// Acceptance mode is either FINAL_STATE or EMPTY_STACK.
+/// @brief A nondeterministic pushdown automaton
+///        P = (Sigma, Gamma, Q, q0, Z0, F, delta).
+///
+/// A move reads (state q, input a or epsilon, stack top X), pops X, and
+/// non-deterministically picks one (p, gamma): go to p and push gamma.
+/// gamma[0] becomes the new top of the stack; gamma = [] means pop only.
+/// @code
+/// delta[{q, {a, X}}] = { {p, gamma}, ... }
+/// @endcode
+/// The acceptance mode is either FINAL_STATE or EMPTY_STACK.
+///
+/// @tparam S Type of the input symbols (and of epsilon).
+/// @tparam Q Type of the states.
+/// @tparam G Type of the stack symbols.
 //=============================================================================
 template < typename S, typename Q, typename G >
 class PDA
 {
 public:
+    /// How the PDA accepts: by ending in a final state, or by emptying its stack.
     enum class Mode { FINAL_STATE, EMPTY_STACK };
 
-    typedef std::unordered_set< S >                      Sigma_t;
-    typedef std::unordered_set< G >                      Gamma_t;
-    typedef std::unordered_set< Q >                      States_t;
-    typedef std::pair< Q, std::pair< S, G > >            Key_t;   // (q, (a, X))
-    typedef std::pair< Q, std::vector< G > >             Move_t;  // (p, gamma)
+    typedef std::unordered_set< S >                      Sigma_t;   ///< The input alphabet.
+    typedef std::unordered_set< G >                      Gamma_t;   ///< The stack alphabet.
+    typedef std::unordered_set< Q >                      States_t;  ///< A set of states.
+    typedef std::pair< Q, std::pair< S, G > >            Key_t;   ///< (q, (a, X))
+    typedef std::pair< Q, std::vector< G > >             Move_t;  ///< (p, gamma)
     typedef std::unordered_map< Key_t,
-                                std::unordered_set< Move_t > > Delta_t;
-    typedef std::vector< S >                             Word_t;
-    typedef std::vector< G >                             Stack_t; // [0] = top
+                                std::unordered_set< Move_t > > Delta_t;  ///< delta: key -> set of moves.
+    typedef std::vector< S >                             Word_t;    ///< An input word.
+    typedef std::vector< G >                             Stack_t; ///< A stack. [0] = top
     // ID = (state, (remaining input, stack))
-    typedef std::pair< Q, std::pair< Word_t, Stack_t > > ID_t;
+    typedef std::pair< Q, std::pair< Word_t, Stack_t > > ID_t;  ///< (state, (remaining input, stack)).
 
+    /// @brief Builds a PDA and checks that it is valid.
+    /// @param Sigma The input alphabet.
+    /// @param Gamma The stack alphabet.
+    /// @param Q_ The set of states.
+    /// @param q0 The start state.
+    /// @param Z0 The symbol on the stack at the start.
+    /// @param F The final states (unused when @p mode is EMPTY_STACK).
+    /// @param delta The transition function.
+    /// @param epsilon The value of S that stands for "read nothing".
+    /// @param mode FINAL_STATE (the default) or EMPTY_STACK.
+    /// @throws std::invalid_argument if q0 is not in Q, Z0 is not in Gamma,
+    ///         F is not a subset of Q, epsilon is in Sigma, or delta uses a
+    ///         state, input symbol or stack symbol that is not declared.
     PDA(const Sigma_t & Sigma, const Gamma_t & Gamma, const States_t & Q_,
         const Q & q0, const G & Z0, const States_t & F, const Delta_t & delta,
         const S & epsilon, Mode mode = Mode::FINAL_STATE)
@@ -53,6 +73,14 @@ public:
     // Returns true iff the PDA accepts w.
     // Suggestion: BFS over IDs starting at (q0, (w, [Z0])). Keep a visited set
     // and a bound on stack size so epsilon-moves can't loop forever.
+    /// @brief Runs the PDA on a word.
+    ///
+    /// Breadth-first search over instantaneous descriptions starting at
+    /// (q0, (w, [Z0])). A visited set and a cap on the stack height keep
+    /// epsilon-moves from making the search run forever.
+    ///
+    /// @param w The input word.
+    /// @return True iff some sequence of moves reads all of @p w and accepts.
     bool operator()(const Word_t & w) const
     {
         // A generous cap on the stack height. Without it, an epsilon-move
@@ -83,7 +111,10 @@ public:
         return false;
     }
 
-    // All IDs reachable in exactly one move from id.
+    /// @brief Lists every ID one move away.
+    /// @param id An instantaneous description (state, (input, stack)).
+    /// @return All IDs reachable in exactly one move from @p id, by an
+    ///         epsilon-move or by reading the next input symbol.
     std::vector< ID_t > next_IDs(const ID_t & id) const
     {
         std::vector< ID_t > ids;
@@ -111,15 +142,15 @@ public:
         return ids;
     }
 
-    const Sigma_t  & Sigma()   const { return Sigma_; }
-    const Gamma_t  & Gamma()   const { return Gamma_; }
-    const States_t & Q_set()   const { return Q_; }
-    const Q        & q0()      const { return q0_; }
-    const G        & Z0()      const { return Z0_; }
-    const States_t & F()       const { return F_; }
-    const Delta_t  & delta()   const { return delta_; }
-    const S        & epsilon() const { return epsilon_; }
-    Mode             mode()    const { return mode_; }
+    const Sigma_t  & Sigma()   const { return Sigma_; }    ///< The input alphabet.
+    const Gamma_t  & Gamma()   const { return Gamma_; }    ///< The stack alphabet.
+    const States_t & Q_set()   const { return Q_; }        ///< The set of states.
+    const Q        & q0()      const { return q0_; }       ///< The start state.
+    const G        & Z0()      const { return Z0_; }       ///< The initial stack symbol.
+    const States_t & F()       const { return F_; }        ///< The final states.
+    const Delta_t  & delta()   const { return delta_; }    ///< The transition function.
+    const S        & epsilon() const { return epsilon_; }  ///< The value used for epsilon.
+    Mode             mode()    const { return mode_; }     ///< The acceptance mode.
 
 private:
     // Should throw std::invalid_argument on bad input (q0 not in Q,

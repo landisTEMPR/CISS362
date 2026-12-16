@@ -1,0 +1,182 @@
+%-*-latex-*-
+\input{thispreamble}
+
+Recall that if $L_1, L_2$ are languages, then
+$L_1 L_2 = \{w_1w_2 \mid w_1 \in L_1, w_2 \in L_2\}$.
+(This of course applies to the case $L_1L_2 = L_1^2$ where $L_2 = L_1$.)
+In other words, $x$ is in $L_1 L_2$ iff
+there are words $x_1, x_2$ such that
+\[
+x = x_1 x_2 \text{ and } x_1 \in L_1, x_2 \in L_2
+\]
+For instance to check if $aab$ is a word in $L_1L_2$, you need to check
+if any one of the following holds:
+\begin{myenum}
+\item[(1)] CASE: $x_1 = \ep$, $x_2 = aab$.
+We need to check if $\ep\in L_1$ and $aab \in L_2$.
+
+\item[(2)] CASE: $x_1 = a$, $x_2 = ab$.
+We need to check if $a \in L_1$ and $ab \in L_2$.
+
+\item[(3)] CASE: $x_1 = aa$, $x_2 = b$.
+We need to check if $aa \in L_1$ and $b \in L_2$.
+
+\item[(4)] CASE: $x_1 = aab$, $x_2 = \ep$.
+We need to check if $aab \in L_1$ and $\ep \in L_2$.
+
+\end{myenum}
+If any of the above (1)--(4) holds, then $aab \in L_1L_2$.
+If none of them is true, then $aab \notin L_1L_2$.
+
+In the following $\Sigma = \{a, b, c\}$ is an alphabet of symbols.
+
+\nextq \tf: $|a^2b^3c^4| = 9$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $|\ep| = 1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $|a \ep b | = 3$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $a^b \in \{a^n \mid n \geq 0\}$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $b^0 = \ep$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $ab \cdot ba = abba$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $a_5 = aaaaa$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+In the following let $L_1$ be the language of words of the
+form $ba^n$ for $n \geq 0$ and $L_2$ be the
+language of words of the form $a^n b^{n+2}$ for $n \geq 0$.
+
+\nextq \tf: $\ep \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $a \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $b \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $aa \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $ab \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $ba \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $bb \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $aaa \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $aab \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $aba \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $baa \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $abb \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $bab \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $bba \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $bbb \in L_1$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $aabab \in L_1^2$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+\nextq \tf: $baabb \in L_1L_2$
+\\
+\ANSWER
+\begin{answerlong}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\input{thispostamble}

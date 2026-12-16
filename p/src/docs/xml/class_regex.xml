@@ -1,0 +1,545 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="class_regex" kind="class" language="C++" prot="public">
+    <compoundname>Regex</compoundname>
+    <includes local="no">Regex.h</includes>
+    <innerclass refid="struct_regex_1_1_node" prot="private">Regex::Node</innerclass>
+    <templateparamlist>
+      <param>
+        <type>typename S</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>Kind</name>
+        <qualifiedname>Regex::Kind</qualifiedname>
+        <enumvalue id="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2abeaf7711345d6d299ecedc43e53111d7" prot="public">
+          <name>EMPTY_SET</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2a48d3e3d06977ae5b32d170485108630a" prot="public">
+          <name>EPSILON</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2a8fc5a0642a90632e8418ca52c3ec761d" prot="public">
+          <name>SYMBOL</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2aea931da33de8ba05c3635a51c2b25d75" prot="public">
+          <name>UNION</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2a911737ef056ac1eb1c4c7dbe6eb90786" prot="public">
+          <name>CONCAT</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2a8ab2630ada18b94a005a0c5399d9d483" prot="public">
+          <name>STAR</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+<para>The kind of a syntax-tree node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="37" column="5" bodyfile="Regex.h" bodystart="37" bodyend="37"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_regex_1ae7320acb73a24f6d88013211d598a162" prot="private" static="no" mutable="no">
+        <type>std::shared_ptr&lt; Node &gt;</type>
+        <definition>std::shared_ptr&lt; Node &gt; Regex&lt; S &gt;::node_</definition>
+        <argsstring></argsstring>
+        <name>node_</name>
+        <qualifiedname>Regex::node_</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="205" column="21" bodyfile="Regex.h" bodystart="205" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_regex_1aaa1dc59a6839ed116fdf1c1406092137" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>static Regex Regex&lt; S &gt;::empty_set</definition>
+        <argsstring>()</argsstring>
+        <name>empty_set</name>
+        <qualifiedname>Regex::empty_set</qualifiedname>
+        <briefdescription>
+<para>The regex for the empty language. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="39" column="18" bodyfile="Regex.h" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1ad954799f517cb8ecccd1583309f34917" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>static Regex Regex&lt; S &gt;::epsilon</definition>
+        <argsstring>()</argsstring>
+        <name>epsilon</name>
+        <qualifiedname>Regex::epsilon</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>The regex for { empty word }. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="40" column="18" bodyfile="Regex.h" bodystart="40" bodyend="39"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a91d50c1478e5c8448efc0eca3e8474c2" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>static Regex Regex&lt; S &gt;::symbol</definition>
+        <argsstring>(const S &amp;a)</argsstring>
+        <name>symbol</name>
+        <qualifiedname>Regex::symbol</qualifiedname>
+        <param>
+          <type>const S &amp;</type>
+          <declname>a</declname>
+        </param>
+        <briefdescription>
+<para>The regex for the one-symbol word <computeroutput>a</computeroutput>. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="42" column="18" bodyfile="Regex.h" bodystart="42" bodyend="47"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a99270385ab7d5948f3f8df33beabb345" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>static Regex Regex&lt; S &gt;::union_of</definition>
+        <argsstring>(const Regex &amp;r, const Regex &amp;s)</argsstring>
+        <name>union_of</name>
+        <qualifiedname>Regex::union_of</qualifiedname>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>r</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+<para>Union that simplifies: drops an empty-set side, and r + r = r when both sides are the same node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="63" column="18" bodyfile="Regex.h" bodystart="63" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a43a0ee594b75f00bc9d58020b81d7115" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>static Regex Regex&lt; S &gt;::concat_of</definition>
+        <argsstring>(const Regex &amp;r, const Regex &amp;s)</argsstring>
+        <name>concat_of</name>
+        <qualifiedname>Regex::concat_of</qualifiedname>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>r</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+<para>Concatenation that simplifies: anything times the empty set is the empty set, and epsilon is dropped. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="73" column="18" bodyfile="Regex.h" bodystart="73" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a39aa1c66573ffd53c29611a5ed16e019" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>static Regex Regex&lt; S &gt;::star_of</definition>
+        <argsstring>(const Regex &amp;r)</argsstring>
+        <name>star_of</name>
+        <qualifiedname>Regex::star_of</qualifiedname>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+<para>Star that simplifies: (empty set)* = epsilon* = epsilon, and (r*)* = r*. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="84" column="18" bodyfile="Regex.h" bodystart="84" bodyend="90"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_regex_1a7ed8d6fb2210f13868df6a761d6baee9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>Regex Regex&lt; S &gt;::operator|</definition>
+        <argsstring>(const Regex &amp;rhs) const</argsstring>
+        <name>operator|</name>
+        <qualifiedname>Regex::operator|</qualifiedname>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Union. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="49" column="11" bodyfile="Regex.h" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a1336aad5d18cdf7b3e162a1c0d251598" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>Regex Regex&lt; S &gt;::operator+</definition>
+        <argsstring>(const Regex &amp;rhs) const</argsstring>
+        <name>operator+</name>
+        <qualifiedname>Regex::operator+</qualifiedname>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>rhs</declname>
+        </param>
+        <briefdescription>
+<para>Concatenation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="50" column="11" bodyfile="Regex.h" bodystart="50" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a658ae49710876872ef084f491c20a9ab" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>Regex Regex&lt; S &gt;::star</definition>
+        <argsstring>() const</argsstring>
+        <name>star</name>
+        <qualifiedname>Regex::star</qualifiedname>
+        <briefdescription>
+<para>Kleene star. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="51" column="11" bodyfile="Regex.h" bodystart="51" bodyend="50"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a6bf1b57b365933d67e90ab462a64721f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2" kindref="member">Kind</ref></type>
+        <definition>Kind Regex&lt; S &gt;::kind</definition>
+        <argsstring>() const</argsstring>
+        <name>kind</name>
+        <qualifiedname>Regex::kind</qualifiedname>
+        <briefdescription>
+<para>The kind of the root node. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="53" column="10" bodyfile="Regex.h" bodystart="53" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1ad6f48effcf2ebcaab8d893e097792f9a" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const S &amp;</type>
+        <definition>const S &amp; Regex&lt; S &gt;::sym</definition>
+        <argsstring>() const</argsstring>
+        <name>sym</name>
+        <qualifiedname>Regex::sym</qualifiedname>
+        <briefdescription>
+<para>The symbol. SYMBOL only. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="54" column="14" bodyfile="Regex.h" bodystart="54" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a4627fa093ee08843cb0e5cc51c865a9d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>Regex Regex&lt; S &gt;::left</definition>
+        <argsstring>() const</argsstring>
+        <name>left</name>
+        <qualifiedname>Regex::left</qualifiedname>
+        <briefdescription>
+<para>Left (or only) child. UNION/CONCAT/STAR. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="55" column="11" bodyfile="Regex.h" bodystart="55" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a96b549495a90958939b0e3f1892b2f65" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>Regex Regex&lt; S &gt;::right</definition>
+        <argsstring>() const</argsstring>
+        <name>right</name>
+        <qualifiedname>Regex::right</qualifiedname>
+        <briefdescription>
+<para>Right child. UNION/CONCAT. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="56" column="11" bodyfile="Regex.h" bodystart="56" bodyend="55"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1ad07a1eedbbd778c326b6e76620d32ee8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Regex&lt; S &gt;::nullable</definition>
+        <argsstring>() const</argsstring>
+        <name>nullable</name>
+        <qualifiedname>Regex::nullable</qualifiedname>
+        <briefdescription>
+<para>Checks whether the regex matches the empty word. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><simplesect kind="return"><para>True iff the empty word is in the language of this regex. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="94" column="10" bodyfile="Regex.h" bodystart="94" bodyend="106"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1acddadb31be06c580c856337d0efb52a2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_regex" kindref="compound">Regex</ref></type>
+        <definition>Regex Regex&lt; S &gt;::derivative</definition>
+        <argsstring>(const S &amp;a) const</argsstring>
+        <name>derivative</name>
+        <qualifiedname>Regex::derivative</qualifiedname>
+        <param>
+          <type>const S &amp;</type>
+          <declname>a</declname>
+        </param>
+        <briefdescription>
+<para>Computes the Brzozowski derivative by one symbol. </para>
+        </briefdescription>
+        <detaileddescription>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>a</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A symbol. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A regex d with L(d) = { w : <computeroutput>a</computeroutput> w in L(this) }. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="111" column="11" bodyfile="Regex.h" bodystart="111" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1aa99706feb00f544d144ff36fc9fa9067" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Regex&lt; S &gt;::operator()</definition>
+        <argsstring>(const std::vector&lt; S &gt; &amp;w) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>Regex::operator()</qualifiedname>
+        <param>
+          <type>const std::vector&lt; S &gt; &amp;</type>
+          <declname>w</declname>
+        </param>
+        <briefdescription>
+<para>Matches a word using Brzozowski derivatives. </para>
+        </briefdescription>
+        <detaileddescription>
+<para>w = a1...an is in L(r) iff the derivative of r by a1, then a2, ..., then an is nullable. Stops early once the derivative is the empty set.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>w</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The input word. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True iff <computeroutput>w</computeroutput> is in the language of this regex. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="144" column="10" bodyfile="Regex.h" bodystart="144" bodyend="153"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1ab459ea467fa5dbbad42650e47e63c019" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>std::string</type>
+        <definition>std::string Regex&lt; S &gt;::to_string</definition>
+        <argsstring>() const</argsstring>
+        <name>to_string</name>
+        <qualifiedname>Regex::to_string</qualifiedname>
+        <briefdescription>
+<para>Formats the regex fully parenthesized, e.g. &quot;((a+b)*c)&quot;. Uses &quot;+&quot; for union. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="157" column="17" bodyfile="Regex.h" bodystart="157" bodyend="172"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_regex_1a706a772b71f4a7ab9fbea04af148942b" prot="private" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Regex&lt; S &gt;::Regex</definition>
+        <argsstring>(Kind k)</argsstring>
+        <name>Regex</name>
+        <qualifiedname>Regex::Regex</qualifiedname>
+        <param>
+          <type><ref refid="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2" kindref="member">Kind</ref></type>
+          <declname>k</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="182" column="14" bodyfile="Regex.h" bodystart="182" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a5d1d84389b3f240c159a435dd5dcc7bf" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Regex&lt; S &gt;::Regex</definition>
+        <argsstring>(Kind k, const Regex &amp;l)</argsstring>
+        <name>Regex</name>
+        <qualifiedname>Regex::Regex</qualifiedname>
+        <param>
+          <type><ref refid="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2" kindref="member">Kind</ref></type>
+          <declname>k</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>l</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="188" column="5" bodyfile="Regex.h" bodystart="188" bodyend="192"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1a50fcec54ffe9c5b270edd7f4ee314ccf" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Regex&lt; S &gt;::Regex</definition>
+        <argsstring>(Kind k, const Regex &amp;l, const Regex &amp;r)</argsstring>
+        <name>Regex</name>
+        <qualifiedname>Regex::Regex</qualifiedname>
+        <param>
+          <type><ref refid="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2" kindref="member">Kind</ref></type>
+          <declname>k</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>l</declname>
+        </param>
+        <param>
+          <type>const <ref refid="class_regex" kindref="compound">Regex</ref> &amp;</type>
+          <declname>r</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="194" column="5" bodyfile="Regex.h" bodystart="194" bodyend="199"/>
+      </memberdef>
+      <memberdef kind="function" id="class_regex_1ae236a17ed4bf2fd47ed45a8571769944" prot="private" static="no" const="no" explicit="yes" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>Regex&lt; S &gt;::Regex</definition>
+        <argsstring>(std::shared_ptr&lt; Node &gt; n)</argsstring>
+        <name>Regex</name>
+        <qualifiedname>Regex::Regex</qualifiedname>
+        <param>
+          <type>std::shared_ptr&lt; Node &gt;</type>
+          <declname>n</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="Regex.h" line="201" column="14" bodyfile="Regex.h" bodystart="201" bodyend="203"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+<para>A regular expression over symbols of type S, stored as a syntax tree. </para>
+    </briefdescription>
+    <detaileddescription>
+<para>Build one with the static constructors and operators: <programlisting><codeline><highlight class="keyword">typedef</highlight><highlight class="normal"><sp/>Regex&lt;<sp/>char<sp/>&gt;<sp/>R;</highlight></codeline>
+<codeline><highlight class="normal">R<sp/>r<sp/>=<sp/>(R::symbol(</highlight><highlight class="charliteral">&apos;a&apos;</highlight><highlight class="normal">)<sp/>|<sp/>R::symbol(</highlight><highlight class="charliteral">&apos;b&apos;</highlight><highlight class="normal">)).<ref refid="class_regex_1a658ae49710876872ef084f491c20a9ab" kindref="member">star</ref>()<sp/>+<sp/>R::symbol(</highlight><highlight class="charliteral">&apos;c&apos;</highlight><highlight class="normal">);<sp/><sp/></highlight><highlight class="comment">//<sp/>(a+b)*c</highlight><highlight class="normal"></highlight></codeline>
+<codeline><highlight class="normal">r(w)<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>true<sp/>iff<sp/>w<sp/>is<sp/>in<sp/>L(r)</highlight></codeline>
+</programlisting></para>
+<para>| is union, + is concatenation and <ref refid="class_regex_1a658ae49710876872ef084f491c20a9ab" kindref="member">star()</ref> is Kleene star. Regexes are immutable, and copying one is cheap: subtrees are shared through std::shared_ptr.</para>
+<para><parameterlist kind="templateparam"><parameteritem>
+<parameternamelist>
+<parametername>S</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Type of the symbols. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+    </detaileddescription>
+    <location file="Regex.h" line="33" column="1" bodyfile="Regex.h" bodystart="34" bodyend="206"/>
+    <listofallmembers>
+      <member refid="class_regex_1a43a0ee594b75f00bc9d58020b81d7115" prot="public" virt="non-virtual"><scope>Regex</scope><name>concat_of</name></member>
+      <member refid="class_regex_1acddadb31be06c580c856337d0efb52a2" prot="public" virt="non-virtual"><scope>Regex</scope><name>derivative</name></member>
+      <member refid="class_regex_1aaa1dc59a6839ed116fdf1c1406092137" prot="public" virt="non-virtual"><scope>Regex</scope><name>empty_set</name></member>
+      <member refid="class_regex_1ad954799f517cb8ecccd1583309f34917" prot="public" virt="non-virtual"><scope>Regex</scope><name>epsilon</name></member>
+      <member refid="class_regex_1adf0f3cc90ace42f80aff13bcc7e6a7a2" prot="public" virt="non-virtual"><scope>Regex</scope><name>Kind</name></member>
+      <member refid="class_regex_1a6bf1b57b365933d67e90ab462a64721f" prot="public" virt="non-virtual"><scope>Regex</scope><name>kind</name></member>
+      <member refid="class_regex_1a4627fa093ee08843cb0e5cc51c865a9d" prot="public" virt="non-virtual"><scope>Regex</scope><name>left</name></member>
+      <member refid="class_regex_1ae7320acb73a24f6d88013211d598a162" prot="private" virt="non-virtual"><scope>Regex</scope><name>node_</name></member>
+      <member refid="class_regex_1ad07a1eedbbd778c326b6e76620d32ee8" prot="public" virt="non-virtual"><scope>Regex</scope><name>nullable</name></member>
+      <member refid="class_regex_1aa99706feb00f544d144ff36fc9fa9067" prot="public" virt="non-virtual"><scope>Regex</scope><name>operator()</name></member>
+      <member refid="class_regex_1a1336aad5d18cdf7b3e162a1c0d251598" prot="public" virt="non-virtual"><scope>Regex</scope><name>operator+</name></member>
+      <member refid="class_regex_1a7ed8d6fb2210f13868df6a761d6baee9" prot="public" virt="non-virtual"><scope>Regex</scope><name>operator|</name></member>
+      <member refid="class_regex_1a706a772b71f4a7ab9fbea04af148942b" prot="private" virt="non-virtual"><scope>Regex</scope><name>Regex</name></member>
+      <member refid="class_regex_1a5d1d84389b3f240c159a435dd5dcc7bf" prot="private" virt="non-virtual"><scope>Regex</scope><name>Regex</name></member>
+      <member refid="class_regex_1a50fcec54ffe9c5b270edd7f4ee314ccf" prot="private" virt="non-virtual"><scope>Regex</scope><name>Regex</name></member>
+      <member refid="class_regex_1ae236a17ed4bf2fd47ed45a8571769944" prot="private" virt="non-virtual"><scope>Regex</scope><name>Regex</name></member>
+      <member refid="class_regex_1a96b549495a90958939b0e3f1892b2f65" prot="public" virt="non-virtual"><scope>Regex</scope><name>right</name></member>
+      <member refid="class_regex_1a658ae49710876872ef084f491c20a9ab" prot="public" virt="non-virtual"><scope>Regex</scope><name>star</name></member>
+      <member refid="class_regex_1a39aa1c66573ffd53c29611a5ed16e019" prot="public" virt="non-virtual"><scope>Regex</scope><name>star_of</name></member>
+      <member refid="class_regex_1ad6f48effcf2ebcaab8d893e097792f9a" prot="public" virt="non-virtual"><scope>Regex</scope><name>sym</name></member>
+      <member refid="class_regex_1a91d50c1478e5c8448efc0eca3e8474c2" prot="public" virt="non-virtual"><scope>Regex</scope><name>symbol</name></member>
+      <member refid="class_regex_1ab459ea467fa5dbbad42650e47e63c019" prot="public" virt="non-virtual"><scope>Regex</scope><name>to_string</name></member>
+      <member refid="class_regex_1a99270385ab7d5948f3f8df33beabb345" prot="public" virt="non-virtual"><scope>Regex</scope><name>union_of</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

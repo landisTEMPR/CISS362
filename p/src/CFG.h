@@ -6,27 +6,42 @@
 #include <unordered_set>
 #include "STL_util.h"
 
+/// @file CFG.h
+/// @brief Context-free grammars: the CFG class, the Chomsky Normal Form
+///        check, and the CYK membership algorithm.
+
 //=============================================================================
-// CFG< X >
-//   X = type of the grammar symbols. Variables and terminals use the same type
-//   and are told apart by the sets V and T (which must be disjoint).
-//
-//   A rule A -> X1 X2 ... Xn is a pair (A, [X1, X2, ..., Xn]).
-//   An epsilon rule A -> epsilon is (A, []).
-//
-// Example (S -> aSb | epsilon):
-//   CFG< std::string > G({"S"}, {"a", "b"},
-//                        {{"S", {"a", "S", "b"}}, {"S", {}}},
-//                        "S");
+/// @brief A context-free grammar G = (V, T, R, start).
+///
+/// Variables and terminals use the same type and are told apart by the sets
+/// V and T (which must be disjoint). A rule A -> X1 X2 ... Xn is a pair
+/// (A, [X1, X2, ..., Xn]). An epsilon rule A -> epsilon is (A, []).
+///
+/// Example (S -> aSb | epsilon):
+/// @code
+/// CFG< std::string > G({"S"}, {"a", "b"},
+///                      {{"S", {"a", "S", "b"}}, {"S", {}}},
+///                      "S");
+/// @endcode
+///
+/// @tparam X Type of the grammar symbols.
 //=============================================================================
 template < typename X >
 class CFG
 {
 public:
-    typedef std::unordered_set< X >          Symbols_t;
-    typedef std::pair< X, std::vector< X > > Rule_t;
-    typedef std::vector< Rule_t >            Rules_t;
+    typedef std::unordered_set< X >          Symbols_t;  ///< A set of symbols.
+    typedef std::pair< X, std::vector< X > > Rule_t;     ///< A rule (A, right side).
+    typedef std::vector< Rule_t >            Rules_t;    ///< A list of rules.
 
+    /// @brief Builds a grammar and checks that it is valid.
+    /// @param V The variables.
+    /// @param T The terminals. Must be disjoint from @p V.
+    /// @param R The rules.
+    /// @param start The start variable.
+    /// @throws std::invalid_argument if V and T overlap, start is not in V,
+    ///         a rule's left side is not in V, or a right-side symbol is not
+    ///         in V or T.
     CFG(const Symbols_t & V, const Symbols_t & T, const Rules_t & R,
         const X & start)
         : V_(V), T_(T), R_(R), start_(start)
@@ -37,6 +52,10 @@ public:
     // True iff every rule is A -> BC (B, C variables) or A -> a (a terminal).
     // (Optionally also allow start -> epsilon.)
     // start -> epsilon is allowed only if start never appears on a right side.
+    /// @brief Checks whether the grammar is in Chomsky Normal Form.
+    /// @return True iff every rule is A -> BC (B, C variables) or A -> a
+    ///         (a terminal), except that start -> epsilon is also allowed
+    ///         when start never appears on a right side.
     bool is_CNF() const
     {
         bool start_on_right = false;
@@ -58,11 +77,12 @@ public:
         return true;
     }
 
-    const Symbols_t & V()     const { return V_; }
-    const Symbols_t & T()     const { return T_; }
-    const Rules_t   & R()     const { return R_; }
-    const X         & start() const { return start_; }
+    const Symbols_t & V()     const { return V_; }      ///< The variables.
+    const Symbols_t & T()     const { return T_; }      ///< The terminals.
+    const Rules_t   & R()     const { return R_; }      ///< The rules.
+    const X         & start() const { return start_; }  ///< The start variable.
 
+    /// @brief Formats the grammar as "CFG(V=..., T=..., R=..., start=...)".
     std::string to_string() const
     {
         return "CFG(V=" + std::to_string(V_) +
@@ -99,6 +119,7 @@ private:
     X         start_;
 };
 
+/// @brief Prints G.to_string().
 template < typename X >
 std::ostream & operator<<(std::ostream & cout, const CFG< X > & G)
 {
@@ -110,6 +131,16 @@ std::ostream & operator<<(std::ostream & cout, const CFG< X > & G)
 //   G must be in Chomsky Normal Form. Returns true iff G generates w.
 //   table[i][j] = set of variables that generate w[i..j].
 //-----------------------------------------------------------------------------
+
+/// @brief Decides whether a grammar generates a word (CYK algorithm).
+///
+/// Dynamic programming over substrings: table[i][j] is the set of variables
+/// that generate w[i..j]. Runs in O(n^3 |R|) time for a word of length n.
+///
+/// @param G The grammar. Must be in Chomsky Normal Form.
+/// @param w The word, as a list of terminals.
+/// @return True iff @p G generates @p w.
+/// @throws std::invalid_argument if @p G is not in Chomsky Normal Form.
 template < typename X >
 bool cyk(const CFG< X > & G, const std::vector< X > & w)
 {

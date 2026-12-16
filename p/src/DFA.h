@@ -7,26 +7,46 @@
 #include <unordered_map>
 #include "STL_util.h"
 
+/// @file DFA.h
+/// @brief Deterministic finite automata: the DFA class, complement,
+///        intersection (product construction) and minimization.
+
 //=============================================================================
-// DFA< S, Q >
-//   S = type of the symbols in Sigma
-//   Q = type of the states
-//
-// Example:
-//   DFA< std::string, std::string > M(Sigma, Q, q0, F, delta);
-//   M(w)       -> true iff M accepts w
-//   M.IDs(w)   -> the computation as a vector of (state, remaining input)
-//=============================================================================
+/// @brief A deterministic finite automaton M = (Sigma, Q, q0, F, delta).
+///
+/// The constructor checks that the five parts form a valid DFA. In
+/// particular delta must be @e total: it needs exactly one transition for
+/// every pair in Q x Sigma.
+///
+/// @code
+/// DFA< std::string, std::string > M(Sigma, Q, q0, F, delta);
+/// M(w)       // true iff M accepts w
+/// M.IDs(w)   // the computation as a vector of (state, remaining input)
+/// @endcode
+///
+/// @tparam S Type of the input symbols. Needs ==, std::hash and
+///           std::to_string (STL_util.h supplies these for STL types).
+/// @tparam Q Type of the states. Same requirements as @p S.
 template < typename S, typename Q >
 class DFA
 {
 public:
-    typedef std::unordered_set< S >                     Sigma_t;
-    typedef std::unordered_set< Q >                     States_t;
-    typedef std::unordered_map< std::pair< Q, S >, Q >  Delta_t;
-    typedef std::vector< S >                            Word_t;
-    typedef std::pair< Q, Word_t >                      ID_t;
+    typedef std::unordered_set< S >                     Sigma_t;   ///< An alphabet.
+    typedef std::unordered_set< Q >                     States_t;  ///< A set of states.
+    typedef std::unordered_map< std::pair< Q, S >, Q >  Delta_t;   ///< delta: (q, a) -> p.
+    typedef std::vector< S >                            Word_t;    ///< An input word.
+    typedef std::pair< Q, Word_t >                      ID_t;      ///< (state, remaining input).
 
+    /// @brief Builds a DFA and checks that it is valid.
+    /// @param Sigma The input alphabet.
+    /// @param Q_ The set of states.
+    /// @param q0 The start state.
+    /// @param F The set of final (accepting) states.
+    /// @param delta The transition function, with one entry for every
+    ///        (state, symbol) pair in Q x Sigma.
+    /// @throws std::invalid_argument if q0 is not in Q, F is not a subset
+    ///         of Q, the keys of delta are not exactly Q x Sigma, or some
+    ///         value of delta is not in Q.
     DFA(const Sigma_t & Sigma, const States_t & Q_, const Q & q0,
         const States_t & F, const Delta_t & delta)
         : Sigma_(Sigma), Q_(Q_), q0_(q0), F_(F), delta_(delta)
@@ -34,7 +54,10 @@ public:
         validate();
     }
 
-    // Returns true iff the DFA accepts w.
+    /// @brief Runs the DFA on a word.
+    /// @param w The input word.
+    /// @return True iff the DFA accepts @p w.
+    /// @throws std::out_of_range if @p w contains a symbol not in Sigma.
     bool operator()(const Word_t & w) const
     {
         Q q = q0_;
@@ -42,8 +65,13 @@ public:
         return is_member(q, F_);
     }
 
-    // Returns the sequence of instantaneous descriptions, e.g. for w = abaa:
-    //   (q0, [a, b, a, a]), (q0, [b, a, a]), (q1, [a, a]), ...
+    /// @brief Traces the computation on a word.
+    ///
+    /// For w = abaa the result starts (q0, [a, b, a, a]), (q0, [b, a, a]),
+    /// (q1, [a, a]), ... and has |w| + 1 entries.
+    ///
+    /// @param w The input word.
+    /// @return The instantaneous descriptions, one per step.
     std::vector< ID_t > IDs(const Word_t & w) const
     {
         std::vector< ID_t > ids;
@@ -57,18 +85,24 @@ public:
         return ids;
     }
 
-    // delta(q, a)
+    /// @brief Looks up one transition.
+    /// @param q A state.
+    /// @param a A symbol.
+    /// @return delta(@p q, @p a).
+    /// @throws std::out_of_range if (@p q, @p a) is not in Q x Sigma.
     const Q & next(const Q & q, const S & a) const
     {
         return delta_.at({q, a});
     }
 
-    const Sigma_t  & Sigma() const { return Sigma_; }
-    const States_t & Q_set() const { return Q_; }
-    const Q        & q0()    const { return q0_; }
-    const States_t & F()     const { return F_; }
-    const Delta_t  & delta() const { return delta_; }
+    const Sigma_t  & Sigma() const { return Sigma_; }  ///< The alphabet.
+    const States_t & Q_set() const { return Q_; }      ///< The set of states.
+    const Q        & q0()    const { return q0_; }     ///< The start state.
+    const States_t & F()     const { return F_; }      ///< The final states.
+    const Delta_t  & delta() const { return delta_; }  ///< The transition function.
 
+    /// @brief Formats the DFA as "DFA(Sigma=..., Q=..., q0=..., F=..., delta=...)".
+    /// @return The string. Sets print sorted, so equal DFAs print the same.
     std::string to_string() const
     {
         return "DFA(Sigma=" + std::to_string(Sigma_) +
@@ -116,6 +150,7 @@ private:
     Delta_t  delta_;
 };
 
+/// @brief Prints M.to_string().
 template < typename S, typename Q >
 std::ostream & operator<<(std::ostream & cout, const DFA< S, Q > & M)
 {
@@ -127,6 +162,14 @@ std::ostream & operator<<(std::ostream & cout, const DFA< S, Q > & M)
 //-----------------------------------------------------------------------------
 
 // Complement: same DFA with F' = Q - F.
+/// @brief Builds a DFA for the complement of L(M).
+///
+/// Same DFA with F' = Q - F. This works only because delta is total: every
+/// word ends in exactly one state, so swapping accept and reject flips the
+/// answer for every word.
+///
+/// @param M The DFA.
+/// @return A DFA that accepts exactly the words over Sigma that @p M rejects.
 template < typename S, typename Q >
 DFA< S, Q > complement(const DFA< S, Q > & M)
 {
@@ -136,6 +179,16 @@ DFA< S, Q > complement(const DFA< S, Q > & M)
 
 // Intersection: product construction. States are pairs (p, q).
 // Only build the pairs reachable from (q0_1, q0_2).
+/// @brief Builds a DFA for L(M1) intersected with L(M2) (product construction).
+///
+/// The new DFA runs @p M1 and @p M2 side by side. Its states are pairs
+/// (p, q), and (p, q) is final iff p is final in @p M1 and q is final in
+/// @p M2. Only the pairs reachable from (q0_1, q0_2) are built.
+///
+/// @param M1 The first DFA.
+/// @param M2 The second DFA. Must have the same alphabet as @p M1.
+/// @return A DFA whose states are pairs of states of @p M1 and @p M2.
+/// @throws std::invalid_argument if the alphabets differ.
 template < typename S, typename Q1, typename Q2 >
 DFA< S, std::pair< Q1, Q2 > > intersection(const DFA< S, Q1 > & M1,
                                            const DFA< S, Q2 > & M2)
@@ -172,6 +225,16 @@ DFA< S, std::pair< Q1, Q2 > > intersection(const DFA< S, Q1 > & M1,
 //   2. Find equivalent states (table-filling / Moore, or Hopcroft).
 //   3. Each new state is an equivalence class (a set of old states).
 //-----------------------------------------------------------------------------
+
+/// @brief Builds the minimal DFA for L(M) (Moore's partition refinement).
+///
+/// First drops the states unreachable from q0. Then starts from the two
+/// classes F and Q - F and splits classes until no two states in a class
+/// can be told apart by any word. Each state of the result is one class.
+///
+/// @param M The DFA.
+/// @return The minimal DFA accepting L(@p M). Each state is a set of states
+///         of @p M that behave the same on every word.
 template < typename S, typename Q >
 DFA< S, std::unordered_set< Q > > minimize(const DFA< S, Q > & M)
 {

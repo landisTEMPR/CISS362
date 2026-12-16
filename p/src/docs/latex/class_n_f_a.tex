@@ -1,0 +1,234 @@
+\doxysubsection{NFA\texorpdfstring{$<$}{<} S, Q \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_n_f_a}{}\label{class_n_f_a}\index{NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}}
+
+
+A nondeterministic finite automaton with epsilon-\/moves, N = (Sigma, Q, q0, F, delta).  
+
+
+
+
+{\ttfamily \+\#include $<$NFA.\+h$>$}
+
+\doxysubsubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_n_f_a_af8449863fcab3dd159fd6857be5cf62b}\label{class_n_f_a_af8449863fcab3dd159fd6857be5cf62b} 
+typedef std::\+unordered\+\_\+set$<$ S $>$ {\bfseries Sigma\+\_\+t}
+\begin{DoxyCompactList}\small\item\em An alphabet. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}\label{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b} 
+typedef std::\+unordered\+\_\+set$<$ Q $>$ {\bfseries States\+\_\+t}
+\begin{DoxyCompactList}\small\item\em A set of states. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_abea6604e3ba1fecaf5ce9ff1a95eedfc}\label{class_n_f_a_abea6604e3ba1fecaf5ce9ff1a95eedfc} 
+typedef std::\+unordered\+\_\+map$<$ std::\+pair$<$ Q, S $>$, std::\+unordered\+\_\+set$<$ Q $>$ $>$ {\bfseries Delta\+\_\+t}
+\begin{DoxyCompactList}\small\item\em delta: (q, a) -\/\texorpdfstring{$>$}{>} set of states. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_aaa3e58bf3531670a05d0e23445824be3}\label{class_n_f_a_aaa3e58bf3531670a05d0e23445824be3} 
+typedef std::\+vector$<$ S $>$ {\bfseries Word\+\_\+t}
+\begin{DoxyCompactList}\small\item\em An input word. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_aadda6c175ae60333285707c0ff9b673c}\label{class_n_f_a_aadda6c175ae60333285707c0ff9b673c} 
+typedef std::\+pair$<$ \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}}, \doxymbox{\hyperlink{class_n_f_a_aaa3e58bf3531670a05d0e23445824be3}{Word\+\_\+t}} $>$ {\bfseries ID\+\_\+t}
+\begin{DoxyCompactList}\small\item\em (current states, remaining input). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{class_n_f_a_a4257cb7cdc35461a0d8878481ea10d97}{NFA}} (const \doxymbox{\hyperlink{class_n_f_a_af8449863fcab3dd159fd6857be5cf62b}{Sigma\+\_\+t}} \&Sigma, const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \&Q\_, const Q \&q0, const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \&F, const \doxymbox{\hyperlink{class_n_f_a_abea6604e3ba1fecaf5ce9ff1a95eedfc}{Delta\+\_\+t}} \&delta, const S \&epsilon)
+\begin{DoxyCompactList}\small\item\em Builds an \doxylink{class_n_f_a}{NFA} and checks that it is valid. \end{DoxyCompactList}\item 
+bool \doxymbox{\hyperlink{class_n_f_a_aba5f01d610ab2d72720a77d725b1ead1}{operator()}} (const \doxymbox{\hyperlink{class_n_f_a_aaa3e58bf3531670a05d0e23445824be3}{Word\+\_\+t}} \&w) const
+\begin{DoxyCompactList}\small\item\em Runs the \doxylink{class_n_f_a}{NFA} on a word by tracking every state it could be in. \end{DoxyCompactList}\item 
+std::\+vector$<$ \doxymbox{\hyperlink{class_n_f_a_aadda6c175ae60333285707c0ff9b673c}{ID\+\_\+t}} $>$ \doxymbox{\hyperlink{class_n_f_a_a4d6b69b360d38d75da4e0ce96f89bd46}{IDs}} (const \doxymbox{\hyperlink{class_n_f_a_aaa3e58bf3531670a05d0e23445824be3}{Word\+\_\+t}} \&w) const
+\begin{DoxyCompactList}\small\item\em Traces the computation on a word. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \doxymbox{\hyperlink{class_n_f_a_ab59b28f75ff7243b1be859945043a2e5}{next}} (const Q \&q, const S \&a) const
+\begin{DoxyCompactList}\small\item\em Looks up one transition. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \doxymbox{\hyperlink{class_n_f_a_a3ab0af9ac8c9fe529b68ce66403f7419}{eclose}} (const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \&X) const
+\begin{DoxyCompactList}\small\item\em Computes the epsilon-\/closure of a set of states. \end{DoxyCompactList}\item 
+\doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \doxymbox{\hyperlink{class_n_f_a_a6a058683b92c68b8c645c4361bf1b07a}{step}} (const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \&X, const S \&a) const
+\begin{DoxyCompactList}\small\item\em Reads one symbol from a set of states. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_ad51cef45c9cb1615df3e451e0d7a3cfd}\label{class_n_f_a_ad51cef45c9cb1615df3e451e0d7a3cfd} 
+const \doxymbox{\hyperlink{class_n_f_a_af8449863fcab3dd159fd6857be5cf62b}{Sigma\+\_\+t}} \& {\bfseries Sigma} () const
+\begin{DoxyCompactList}\small\item\em The alphabet. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_aca95ba9ff69089c60d34e535bffe623a}\label{class_n_f_a_aca95ba9ff69089c60d34e535bffe623a} 
+const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \& {\bfseries Q\+\_\+set} () const
+\begin{DoxyCompactList}\small\item\em The set of states. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_ad048fdd34bf023e5a40431b1d0336bcf}\label{class_n_f_a_ad048fdd34bf023e5a40431b1d0336bcf} 
+const Q \& {\bfseries q0} () const
+\begin{DoxyCompactList}\small\item\em The start state. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_ac52626bb98b1eb58698fb8b3df808cb4}\label{class_n_f_a_ac52626bb98b1eb58698fb8b3df808cb4} 
+const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \& {\bfseries F} () const
+\begin{DoxyCompactList}\small\item\em The final states. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_a150639ef1e50c39b71f38d4afc7b2a51}\label{class_n_f_a_a150639ef1e50c39b71f38d4afc7b2a51} 
+const \doxymbox{\hyperlink{class_n_f_a_abea6604e3ba1fecaf5ce9ff1a95eedfc}{Delta\+\_\+t}} \& {\bfseries delta} () const
+\begin{DoxyCompactList}\small\item\em The transition function. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_ae03fde5f7378a596dbc6991a72aa07f7}\label{class_n_f_a_ae03fde5f7378a596dbc6991a72aa07f7} 
+const S \& {\bfseries epsilon} () const
+\begin{DoxyCompactList}\small\item\em The value used for epsilon. \end{DoxyCompactList}\item 
+\Hypertarget{class_n_f_a_a39bcb24a73db517176ff5a947fec9bb9}\label{class_n_f_a_a39bcb24a73db517176ff5a947fec9bb9} 
+std::\+string {\bfseries to\+\_\+string} () const
+\begin{DoxyCompactList}\small\item\em Formats the \doxylink{class_n_f_a}{NFA} as "{}\+NFA(\+Sigma=..., Q=..., q0=..., F=..., delta=...)"{}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+\subsubsection*{template$<$typename S, typename Q$>$\newline
+class NFA$<$ S, Q $>$}
+A nondeterministic finite automaton with epsilon-\/moves, N = (Sigma, Q, q0, F, delta). 
+
+Epsilon is a special value of type S passed to the constructor. It must NOT be in Sigma. An epsilon-\/move from q to p is stored as delta\+[\{q, epsilon\}]. Unlike a \doxylink{class_d_f_a}{DFA}, delta may leave out pairs; a missing pair means "{}no move"{}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\doxymbox{\hyperlink{class_n_f_a_a4257cb7cdc35461a0d8878481ea10d97}{NFA<\ std::string,\ std::string\ >}}\ N(\doxymbox{\hyperlink{class_n_f_a_ad51cef45c9cb1615df3e451e0d7a3cfd}{Sigma}},\ Q,\ \doxymbox{\hyperlink{class_n_f_a_ad048fdd34bf023e5a40431b1d0336bcf}{q0}},\ \doxymbox{\hyperlink{class_n_f_a_ac52626bb98b1eb58698fb8b3df808cb4}{F}},\ \doxymbox{\hyperlink{class_n_f_a_a150639ef1e50c39b71f38d4afc7b2a51}{delta}},\ \textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{N(w)\ \ \ \textcolor{comment}{//\ true\ iff\ N\ accepts\ w}}
+
+\end{DoxyCode}
+
+
+
+\begin{DoxyTemplParams}{Template Parameters}
+{\em S} & Type of the input symbols (and of epsilon). \\
+\hline
+{\em Q} & Type of the states. \\
+\hline
+\end{DoxyTemplParams}
+
+
+\label{class_n_f_a_doc-constructors}
+\Hypertarget{class_n_f_a_doc-constructors}
+\doxysubsubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_n_f_a_a4257cb7cdc35461a0d8878481ea10d97}\index{NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}!NFA@{NFA}}
+\index{NFA@{NFA}!NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{NFA()}{NFA()}}
+{\footnotesize\ttfamily \label{class_n_f_a_a4257cb7cdc35461a0d8878481ea10d97} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$::\+\+NFA (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a_af8449863fcab3dd159fd6857be5cf62b}{Sigma\+\_\+t}} \&}]{Sigma}{, }\item[{const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \&}]{Q\_}{, }\item[{const Q \&}]{q0}{, }\item[{const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \&}]{F}{, }\item[{const \doxymbox{\hyperlink{class_n_f_a_abea6604e3ba1fecaf5ce9ff1a95eedfc}{Delta\+\_\+t}} \&}]{delta}{, }\item[{const S \&}]{epsilon}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Builds an \doxylink{class_n_f_a}{NFA} and checks that it is valid. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em Sigma} & The input alphabet. \\
+\hline
+{\em Q\_} & The set of states. \\
+\hline
+{\em q0} & The start state. \\
+\hline
+{\em F} & The set of final states. \\
+\hline
+{\em delta} & The transition function. Pairs may be missing. \\
+\hline
+{\em epsilon} & The value of S that stands for the empty word. \\
+\hline
+\end{DoxyParams}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & if q0 is not in Q, F is not a subset of Q, epsilon is in Sigma, a key of delta is not in Q x (Sigma + \{epsilon\}), or a value of delta is not a subset of Q. \\
+\hline
+\end{DoxyExceptions}
+
+
+\label{class_n_f_a_doc-func-members}
+\Hypertarget{class_n_f_a_doc-func-members}
+\doxysubsubsection{Member Function Documentation}
+\Hypertarget{class_n_f_a_a3ab0af9ac8c9fe529b68ce66403f7419}\index{NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}!eclose@{eclose}}
+\index{eclose@{eclose}!NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{eclose()}{eclose()}}
+{\footnotesize\ttfamily \label{class_n_f_a_a3ab0af9ac8c9fe529b68ce66403f7419} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$::\+eclose (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \&}]{X}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Computes the epsilon-\/closure of a set of states. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em X} & A set of states. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+All states reachable from {\ttfamily X} using only epsilon-\/moves, including {\ttfamily X} itself. 
+\end{DoxyReturn}
+\Hypertarget{class_n_f_a_a4d6b69b360d38d75da4e0ce96f89bd46}\index{NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}!IDs@{IDs}}
+\index{IDs@{IDs}!NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{IDs()}{IDs()}}
+{\footnotesize\ttfamily \label{class_n_f_a_a4d6b69b360d38d75da4e0ce96f89bd46} 
+template$<$typename S, typename Q$>$ \\
+std::\+vector$<$ \doxymbox{\hyperlink{class_n_f_a_aadda6c175ae60333285707c0ff9b673c}{ID\+\_\+t}} $>$ \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$::\+\+IDs (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a_aaa3e58bf3531670a05d0e23445824be3}{Word\+\_\+t}} \&}]{w}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Traces the computation on a word. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em w} & The input word. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The sequence of (current set of states, remaining input), with \texorpdfstring{$\vert$}{|}w\texorpdfstring{$\vert$}{|} + 1 entries. 
+\end{DoxyReturn}
+\Hypertarget{class_n_f_a_ab59b28f75ff7243b1be859945043a2e5}\index{NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}!next@{next}}
+\index{next@{next}!NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{next()}{next()}}
+{\footnotesize\ttfamily \label{class_n_f_a_ab59b28f75ff7243b1be859945043a2e5} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$::\+next (\begin{DoxyParamCaption}\item[{const Q \&}]{q}{, }\item[{const S \&}]{a}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Looks up one transition. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em q} & A state. \\
+\hline
+{\em a} & A symbol, or epsilon. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+delta({\ttfamily q}, {\ttfamily a}), or the empty set if there is no transition. 
+\end{DoxyReturn}
+\Hypertarget{class_n_f_a_aba5f01d610ab2d72720a77d725b1ead1}\index{NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}!operator()@{operator()}}
+\index{operator()@{operator()}!NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{operator()()}{operator()()}}
+{\footnotesize\ttfamily \label{class_n_f_a_aba5f01d610ab2d72720a77d725b1ead1} 
+template$<$typename S, typename Q$>$ \\
+bool \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$::\+operator() (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a_aaa3e58bf3531670a05d0e23445824be3}{Word\+\_\+t}} \&}]{w}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Runs the \doxylink{class_n_f_a}{NFA} on a word by tracking every state it could be in. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em w} & The input word. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True iff some path through the \doxylink{class_n_f_a}{NFA} reads {\ttfamily w} and ends in a final state. 
+\end{DoxyReturn}
+\Hypertarget{class_n_f_a_a6a058683b92c68b8c645c4361bf1b07a}\index{NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}!step@{step}}
+\index{step@{step}!NFA$<$ S, Q $>$@{NFA$<$ S, Q $>$}}
+\doxyparagraph{\texorpdfstring{step()}{step()}}
+{\footnotesize\ttfamily \label{class_n_f_a_a6a058683b92c68b8c645c4361bf1b07a} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$::\+step (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a_a5c9f4ec3363f8c52f4eaaf15c7c9254b}{States\+\_\+t}} \&}]{X}{, }\item[{const S \&}]{a}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Reads one symbol from a set of states. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em X} & The current set of states (already epsilon-\/closed). \\
+\hline
+{\em a} & The symbol read. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+eclose( union of next(q, {\ttfamily a}) for q in {\ttfamily X} ). 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file:\begin{DoxyCompactItemize}
+\item 
+\doxymbox{\hyperlink{_n_f_a_8h}{NFA.\+h}}\end{DoxyCompactItemize}

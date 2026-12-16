@@ -1,0 +1,105 @@
+%-*-latex-*-
+\input{thispreamble}
+
+Here's graph $G$:
+\begin{center}
+\begin{tikzpicture}
+
+\draw (0,1) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (1) {{\footnotesize $1$}};
+\draw (1,1) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (2) {{\footnotesize $2$}};
+\draw (2,1) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (3) {{\footnotesize $3$}};
+\draw (0,0) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (4) {{\footnotesize $4$}};
+\draw (1,0) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (5) {{\footnotesize $5$}};
+\draw (2,0) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (6) {{\footnotesize $6$}};
+
+\draw (1) -- (4);
+\draw (1) -- (5);
+\draw (2) -- (5);
+\draw (3) -- (4);
+\draw (3) -- (5);
+
+\end{tikzpicture}
+\end{center}
+
+%------------------------------------------------------------------------------
+\nextq
+Write down the number of nodes and the number of edges for the above $G$.
+(Separate the numbers with comma.)
+\\
+\ANSWER
+\begin{answerlong}
+?,?
+\end{answerlong}
+
+\nextq Refer to the above $G$.
+Write down the degrees of $1$, $4$, and $5$.
+(Separate the numbers with comma.)
+\\
+\ANSWER
+\begin{answerlong}
+?,?,?
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+Draw (if possible) a graph with 5 nodes such that
+the degrees of $1$, $2$, $3$, $4$, $5$ are 4, 2, 3, 3, 2 respectively.
+(The \LaTeX\ for drawing the graph should be clear. Also, see the comment in the \LaTeX\ code.
+If not, just chat with me.)
+\\
+\ANSWER
+\begin{answerlong}
+\begin{center}
+\begin{tikzpicture}
+
+\draw (  0.0,   1.0) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (1) {{\footnotesize $1$}};
+\draw (-0.95,  0.31) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (2) {{\footnotesize $2$}};
+\draw (-0.59, -0.81) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (3) {{\footnotesize $3$}};
+\draw ( 0.59, -0.81) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (4) {{\footnotesize $4$}};
+\draw ( 0.95,  0.31) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (5) {{\footnotesize $5$}};
+
+\draw (1) -- (2);     % this draws a line from node (1) to node (2)
+
+\end{tikzpicture}
+\end{center}
+\end{answerlong}
+
+\nextq Draw a graph with 6 nodes such that
+the degrees of all the nodes are 5.
+\\
+\ANSWER
+\begin{answerlong}
+\begin{center}
+\begin{tikzpicture}
+
+\draw (-0.5,  0.87) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (1) {{\footnotesize $1$}};
+\draw ( 0.5,  0.87) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (2) {{\footnotesize $2$}};
+\draw ( 1.0,   0.0) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (3) {{\footnotesize $3$}};
+\draw ( 0.5, -0.87) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (4) {{\footnotesize $4$}};
+\draw (-0.5, -0.87) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (5) {{\footnotesize $5$}};
+\draw (-1.0,   0.0) node[color=black, circle, draw, fill=blue!5, inner sep=2pt] (6) {{\footnotesize $6$}};
+
+\draw (1) -- (2);   % this draws a line from node (1) to node (2)
+
+\end{tikzpicture}
+\end{center}
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\nextq
+A graph has 10 nodes and 28 edges.
+If 9 of the nodes have degree 6 (each), what is the degree of the last node?
+Complete explanation must be provided below.
+Write in complete sentences make sure your logic is correct.
+(Hint: Euler's handshaking lemma.)
+\\
+\ANSWER
+\begin{answerlong}
+[put the degree here]
+\\
+
+[put your explanation here]
+\end{answerlong}
+
+%------------------------------------------------------------------------------
+\input{thispostamble}

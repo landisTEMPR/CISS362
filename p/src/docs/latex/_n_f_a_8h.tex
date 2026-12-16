@@ -1,0 +1,163 @@
+\doxysubsection{NFA.\+h File Reference}
+\hypertarget{_n_f_a_8h}{}\label{_n_f_a_8h}\index{NFA.h@{NFA.h}}
+
+
+Nondeterministic finite automata with epsilon-\/moves: the \doxylink{class_n_f_a}{NFA} class, union, concatenation, star, and conversion to and from DFAs.  
+
+
+{\ttfamily \+\#include $<$vector$>$}\newline
+{\ttfamily \+\#include $<$stdexcept$>$}\newline
+{\ttfamily \+\#include $<$unordered\+\_\+set$>$}\newline
+{\ttfamily \+\#include $<$unordered\+\_\+map$>$}\newline
+{\ttfamily \+\#include "{}STL\+\_\+util.\+h"{}}\newline
+{\ttfamily \+\#include "{}DFA.\+h"{}}\newline
+\doxysubsubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \doxymbox{\hyperlink{class_n_f_a}{NFA$<$ S, Q $>$}}
+\begin{DoxyCompactList}\small\item\em A nondeterministic finite automaton with epsilon-\/moves, N = (Sigma, Q, q0, F, delta). \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{_n_f_a_8h_a30b9061d1c44e64bca03079d21bb28b1}\label{_n_f_a_8h_a30b9061d1c44e64bca03079d21bb28b1} 
+{\footnotesize template$<$typename S, typename Q$>$ }\\std::\+ostream \& {\bfseries operator$<$$<$} (std::\+ostream \&cout, const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&N)
+\begin{DoxyCompactList}\small\item\em Prints N.\+to\+\_\+string(). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q$>$ }\\\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, std::\+pair$<$ int, Q $>$ $>$ \doxymbox{\hyperlink{_n_f_a_8h_afbd777858fc338bc8df327c39dbaa6dc}{nfa\+\_\+union}} (const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&N1, const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&N2)
+\begin{DoxyCompactList}\small\item\em Builds an \doxylink{class_n_f_a}{NFA} for L(\+N1) union L(\+N2). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q$>$ }\\\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, std::\+pair$<$ int, Q $>$ $>$ \doxymbox{\hyperlink{_n_f_a_8h_a34d955a432149ec6d1062199cd0068db}{nfa\+\_\+concat}} (const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&N1, const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&N2)
+\begin{DoxyCompactList}\small\item\em Builds an \doxylink{class_n_f_a}{NFA} for the concatenation L(\+N1)L(\+N2). \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q$>$ }\\\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, std::\+pair$<$ int, Q $>$ $>$ \doxymbox{\hyperlink{_n_f_a_8h_a6c6c3a9fd80af359860dc200929d2d5b}{nfa\+\_\+star}} (const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&N)
+\begin{DoxyCompactList}\small\item\em Builds an \doxylink{class_n_f_a}{NFA} for the Kleene star L(\+N)\texorpdfstring{$\ast$}{*}. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q$>$ }\\\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \doxymbox{\hyperlink{_n_f_a_8h_a76d9e86b73fdf4e4137ea694c27df65f}{to\+\_\+\+NFA}} (const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ \&M, const S \&epsilon)
+\begin{DoxyCompactList}\small\item\em Converts a \doxylink{class_d_f_a}{DFA} to an equivalent \doxylink{class_n_f_a}{NFA}. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename S, typename Q$>$ }\\\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, std::\+unordered\+\_\+set$<$ Q $>$ $>$ \doxymbox{\hyperlink{_n_f_a_8h_ad636894b3e2f16c0848db9deab63bf80}{to\+\_\+\+DFA}} (const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&N)
+\begin{DoxyCompactList}\small\item\em Converts an \doxylink{class_n_f_a}{NFA} to an equivalent \doxylink{class_d_f_a}{DFA} (subset construction). \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsubsection{Detailed Description}
+Nondeterministic finite automata with epsilon-\/moves: the \doxylink{class_n_f_a}{NFA} class, union, concatenation, star, and conversion to and from DFAs. 
+
+
+
+\label{_n_f_a_8h_doc-func-members}
+\Hypertarget{_n_f_a_8h_doc-func-members}
+\doxysubsubsection{Function Documentation}
+\Hypertarget{_n_f_a_8h_a34d955a432149ec6d1062199cd0068db}\index{NFA.h@{NFA.h}!nfa\_concat@{nfa\_concat}}
+\index{nfa\_concat@{nfa\_concat}!NFA.h@{NFA.h}}
+\doxyparagraph{\texorpdfstring{nfa\_concat()}{nfa\_concat()}}
+{\footnotesize\ttfamily \label{_n_f_a_8h_a34d955a432149ec6d1062199cd0068db} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, std::\+pair$<$ int, Q $>$ $>$ nfa\+\_\+concat (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&}]{N1}{, }\item[{const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&}]{N2}{}\end{DoxyParamCaption})}
+
+
+
+Builds an \doxylink{class_n_f_a}{NFA} for the concatenation L(\+N1)L(\+N2). 
+
+Adds epsilon-\/moves from every final state of {\ttfamily N1} to the start state of {\ttfamily N2}. Only {\ttfamily N2\textquotesingle{}s} final states stay final.
+
+
+\begin{DoxyParams}{Parameters}
+{\em N1} & The first \doxylink{class_n_f_a}{NFA}. \\
+\hline
+{\em N2} & The second \doxylink{class_n_f_a}{NFA}. Must use the same epsilon as {\ttfamily N1}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An \doxylink{class_n_f_a}{NFA} with states tagged (1, q) and (2, q). 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & if the NFAs use different epsilons. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{_n_f_a_8h_a6c6c3a9fd80af359860dc200929d2d5b}\index{NFA.h@{NFA.h}!nfa\_star@{nfa\_star}}
+\index{nfa\_star@{nfa\_star}!NFA.h@{NFA.h}}
+\doxyparagraph{\texorpdfstring{nfa\_star()}{nfa\_star()}}
+{\footnotesize\ttfamily \label{_n_f_a_8h_a6c6c3a9fd80af359860dc200929d2d5b} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, std::\+pair$<$ int, Q $>$ $>$ nfa\+\_\+star (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&}]{N}{}\end{DoxyParamCaption})}
+
+
+
+Builds an \doxylink{class_n_f_a}{NFA} for the Kleene star L(\+N)\texorpdfstring{$\ast$}{*}. 
+
+Adds a new start state (0, Q\{\}) that is also final, so the empty word is accepted, with an epsilon-\/move to the old start. Every old final state gets an epsilon-\/move back to the old start, so the \doxylink{class_n_f_a}{NFA} can loop.
+
+
+\begin{DoxyParams}{Parameters}
+{\em N} & The \doxylink{class_n_f_a}{NFA}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An \doxylink{class_n_f_a}{NFA} with states tagged (0, Q\{\}) and (1, q). 
+\end{DoxyReturn}
+\Hypertarget{_n_f_a_8h_afbd777858fc338bc8df327c39dbaa6dc}\index{NFA.h@{NFA.h}!nfa\_union@{nfa\_union}}
+\index{nfa\_union@{nfa\_union}!NFA.h@{NFA.h}}
+\doxyparagraph{\texorpdfstring{nfa\_union()}{nfa\_union()}}
+{\footnotesize\ttfamily \label{_n_f_a_8h_afbd777858fc338bc8df327c39dbaa6dc} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, std::\+pair$<$ int, Q $>$ $>$ nfa\+\_\+union (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&}]{N1}{, }\item[{const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&}]{N2}{}\end{DoxyParamCaption})}
+
+
+
+Builds an \doxylink{class_n_f_a}{NFA} for L(\+N1) union L(\+N2). 
+
+Adds a new start state (0, Q\{\}) with epsilon-\/moves to both old start states. States of {\ttfamily N1} are tagged (1, q) and states of {\ttfamily N2} are tagged (2, q), so the two NFAs may reuse state names.
+
+
+\begin{DoxyParams}{Parameters}
+{\em N1} & The first \doxylink{class_n_f_a}{NFA}. \\
+\hline
+{\em N2} & The second \doxylink{class_n_f_a}{NFA}. Must use the same epsilon as {\ttfamily N1}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An \doxylink{class_n_f_a}{NFA} over the union of the two alphabets. 
+\end{DoxyReturn}
+
+\begin{DoxyExceptions}{Exceptions}
+{\em std::\+invalid\+\_\+argument} & if the NFAs use different epsilons. \\
+\hline
+\end{DoxyExceptions}
+\Hypertarget{_n_f_a_8h_ad636894b3e2f16c0848db9deab63bf80}\index{NFA.h@{NFA.h}!to\_DFA@{to\_DFA}}
+\index{to\_DFA@{to\_DFA}!NFA.h@{NFA.h}}
+\doxyparagraph{\texorpdfstring{to\_DFA()}{to\_DFA()}}
+{\footnotesize\ttfamily \label{_n_f_a_8h_ad636894b3e2f16c0848db9deab63bf80} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, std::\+unordered\+\_\+set$<$ Q $>$ $>$ to\+\_\+\+DFA (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ \&}]{N}{}\end{DoxyParamCaption})}
+
+
+
+Converts an \doxylink{class_n_f_a}{NFA} to an equivalent \doxylink{class_d_f_a}{DFA} (subset construction). 
+
+Each \doxylink{class_d_f_a}{DFA} state is a set of \doxylink{class_n_f_a}{NFA} states: every state the \doxylink{class_n_f_a}{NFA} could be in after reading the same input. Starts from eclose(\{q0\}) and builds only the subsets reachable from it. A subset is final iff it contains a final state of {\ttfamily N}. The empty set appears as a dead state when needed, so delta is total.
+
+
+\begin{DoxyParams}{Parameters}
+{\em N} & The \doxylink{class_n_f_a}{NFA}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A \doxylink{class_d_f_a}{DFA} whose states are sets of states of {\ttfamily N}. In the worst case it has 2\texorpdfstring{$^\wedge$}{\string^}\texorpdfstring{$\vert$}{|}\+Q\texorpdfstring{$\vert$}{|} states. 
+\end{DoxyReturn}
+\Hypertarget{_n_f_a_8h_a76d9e86b73fdf4e4137ea694c27df65f}\index{NFA.h@{NFA.h}!to\_NFA@{to\_NFA}}
+\index{to\_NFA@{to\_NFA}!NFA.h@{NFA.h}}
+\doxyparagraph{\texorpdfstring{to\_NFA()}{to\_NFA()}}
+{\footnotesize\ttfamily \label{_n_f_a_8h_a76d9e86b73fdf4e4137ea694c27df65f} 
+template$<$typename S, typename Q$>$ \\
+\doxymbox{\hyperlink{class_n_f_a}{NFA}}$<$ S, Q $>$ to\+\_\+\+NFA (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_d_f_a}{DFA}}$<$ S, Q $>$ \&}]{M}{, }\item[{const S \&}]{epsilon}{}\end{DoxyParamCaption})}
+
+
+
+Converts a \doxylink{class_d_f_a}{DFA} to an equivalent \doxylink{class_n_f_a}{NFA}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em M} & The \doxylink{class_d_f_a}{DFA}. \\
+\hline
+{\em epsilon} & The value the \doxylink{class_n_f_a}{NFA} uses for epsilon. Must not be in Sigma. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An \doxylink{class_n_f_a}{NFA} with the same states, where delta\textquotesingle{}(q, a) = \{ delta(q, a) \}. 
+\end{DoxyReturn}

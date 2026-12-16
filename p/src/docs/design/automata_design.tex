@@ -1,0 +1,1432 @@
+\documentclass[11pt,letterpaper]{article}
+
+% ---------------------------------------------------------------- packages
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{libertinus}
+\usepackage[varqu,scaled=0.95]{inconsolata}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[letterpaper,margin=1.1in,headheight=14pt]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{listings}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{automata,arrows.meta,positioning,calc,fit,shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks=false,colorlinks=true]{hyperref}
+
+% ---------------------------------------------------------------- palette
+\definecolor{ink}{HTML}{000000}
+\definecolor{muted}{HTML}{555555}
+\definecolor{rule}{HTML}{BBBBBB}
+\definecolor{link}{HTML}{1A3A6B}
+\definecolor{accent}{HTML}{1F6F8B}
+\definecolor{warm}{HTML}{B45309}
+\definecolor{codebg}{HTML}{F5F5F5}
+
+\color{ink}
+\hypersetup{
+  linkcolor=link, filecolor=link, urlcolor=link, citecolor=link,
+  pdftitle={Automata Library: Design Document},
+  pdfauthor={Brysen Landis},
+  pdfsubject={CISS362 Project}
+}
+
+% ---------------------------------------------------------------- headings
+\setcounter{secnumdepth}{2}
+\titleformat{\section}
+  {\normalfont\Large\bfseries}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{2.6ex plus 1ex}{1.2ex}
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{2ex plus .8ex}{0.8ex}
+
+% ---------------------------------------------------------------- header / footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small\itshape Automata Library: Design Document}
+\fancyhead[R]{\small\itshape CISS362 Project}
+\fancyfoot[C]{\small\thepage}
+
+% ---------------------------------------------------------------- lists, spacing
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=0.25em, topsep=0.3em}
+\renewcommand{\arraystretch}{1.25}
+% Long code names like NFA::eclose() cannot be hyphenated; let lines stretch.
+\setlength{\emergencystretch}{2.5em}
+
+% ---------------------------------------------------------------- code
+\lstdefinestyle{cpp}{
+  language=C++,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries,
+  commentstyle=\color{muted}\itshape,
+  stringstyle=\color{muted},
+  backgroundcolor=\color{codebg},
+  frame=none, framesep=0pt,
+  xleftmargin=10pt, xrightmargin=10pt,
+  aboveskip=0.9em, belowskip=0.6em,
+  showstringspaces=false, columns=fullflexible, keepspaces=true,
+  morekeywords={typedef,auto,nullptr},
+  literate={ε}{{$\varepsilon$}}1 {∅}{{$\emptyset$}}1
+}
+\lstset{style=cpp}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtcblisting{cppcode}{
+  listing only, breakable, colback=codebg, colframe=rule, boxrule=0.4pt, sharp corners,
+  left=8pt, right=8pt, top=4pt, bottom=4pt, before skip=0.8em, after skip=0.8em,
+  listing options={style=cpp, backgroundcolor=, xleftmargin=0pt, xrightmargin=0pt,
+    aboveskip=0pt, belowskip=0pt}}
+\newtcblisting{shellcode}{
+  listing only, colback=codebg, colframe=rule, boxrule=0.4pt, sharp corners,
+  left=8pt, right=8pt, top=4pt, bottom=4pt, before skip=0.8em, after skip=0.8em,
+  listing options={basicstyle=\ttfamily\small, columns=fullflexible,
+    keepspaces=true, aboveskip=0pt, belowskip=0pt}}
+
+% ---------------------------------------------------------------- notes
+\newtcolorbox{keyidea}[1][Note]{
+  enhanced, colback=white, colframe=ink, boxrule=0.5pt, sharp corners,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, coltitle=ink,
+  before upper={\setlength{\parskip}{0.5em}},
+  attach title to upper={.\ }, title={#1}}
+\newtcolorbox{caution}[1][Caution]{
+  enhanced, colback=white, colframe=ink, boxrule=0.5pt, sharp corners,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, coltitle=ink,
+  before upper={\setlength{\parskip}{0.5em}},
+  attach title to upper={.\ }, title={#1}}
+
+% ---------------------------------------------------------------- links into the API reference
+% build_docs.py writes apilinks.tex from the Doxygen output: one
+% \apientry{key}{anchor}{page}{signature}{brief}{display} per documented
+% symbol. Keys are DFA::IDs for members, minimize for free functions, and
+% to_NFA@Regex when two headers share a free-function name.
+\makeatletter
+\newcommand{\apifile}{api_reference.pdf}
+\newcommand{\apientry}[6]{%
+  \csdef{apilbl@#1}{#2}\csdef{apipg@#1}{#3}%
+  \csdef{apisig@#1}{#4}\csdef{apibrief@#1}{#5}\csdef{apidisp@#1}{#6}}
+% Robust, so they also work in captions.
+\newrobustcmd{\apilink}[2]{% #1 = key, #2 = link text
+  \ifcsdef{apilbl@#1}
+    {\edef\@apiurl{\apifile\#\csuse{apilbl@#1}}%
+     \expandafter\href\expandafter{\@apiurl}{#2}}
+    {#2}}
+\newrobustcmd{\apidisp}[1]{%
+  \ifcsdef{apidisp@#1}{\csuse{apidisp@#1}}{\detokenize{#1}}}
+% Inline mention: minimize(), DFA::IDs(), Regex
+\newrobustcmd{\api}[1]{\apilink{#1}{\texttt{\apidisp{#1}}}}
+% Name with page number, for "See the API Reference" lines
+\newrobustcmd{\apichip}[1]{%
+  \apilink{#1}{\texttt{\apidisp{#1}}~(p.\,\csuse{apipg@#1})}}
+\newcommand{\seeapi}[1]{%
+  \par\smallskip\noindent
+  {\small\raggedright\textit{See the API Reference:}\ \def\apisep{}%
+   \forcsvlist{\apichip@sp}{#1}.\par}\medskip}
+\newcommand{\apichip@sp}[1]{\apisep\apichip{#1}\def\apisep{; }}
+\makeatother
+\InputIfFileExists{apilinks.tex}{}{\typeout{apilinks.tex missing: run build_docs.py}}
+
+% ---------------------------------------------------------------- diagram styles
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  every state/.style={draw=ink, line width=0.6pt, fill=white, minimum size=0.85cm,
+    inner sep=1pt, font=\small},
+  accepting/.style={double distance=1.4pt},
+  initial text={},
+  lbl/.style={font=\footnotesize, inner sep=1.5pt},
+  box/.style={rectangle, draw=ink, line width=0.6pt, fill=white,
+    minimum height=1.0cm, text width=2.3cm, align=center, font=\small},
+  frag/.style={rectangle, rounded corners=3pt, draw=muted, dashed,
+    minimum height=0.8cm, minimum width=1.5cm, font=\small},
+  dot/.style={circle, draw=ink, line width=0.6pt, minimum size=0.5cm, inner sep=0pt, font=\scriptsize},
+}
+\newcommand{\eps}{\varepsilon}
+
+% ================================================================= document
+\begin{document}
+
+% ---------------------------------------------------------------- title page
+\begin{titlepage}
+\centering
+\vspace*{1.5cm}
+{\large CISS362\par}
+{\large Automata Theory Project\par}
+\vspace{4cm}
+\rule{\linewidth}{0.8pt}\par
+\vspace{0.8em}
+{\Huge\bfseries Automata Library\par}
+\vspace{0.6em}
+{\Large Design Document\par}
+\vspace{0.6em}
+\rule{\linewidth}{0.8pt}\par
+\vspace{4cm}
+{\Large Brysen Landis\par}
+\vspace{0.8em}
+{\large December 2026\par}
+\vfill
+{\small Companion document: \href{\apifile}{API Reference} (\texttt{api\_reference.pdf})\par}
+\end{titlepage}
+
+% ---------------------------------------------------------------- contents
+\setcounter{page}{2}
+{\hypersetup{linkcolor=ink}\tableofcontents}
+
+\vspace{1.5em}
+\begin{keyidea}[How the two documents fit together]
+This document explains \emph{how to use} the library, \emph{how} each
+algorithm works and \emph{why} it is built this way. The
+\href{\apifile}{API Reference} is the Doxygen output for the headers, with
+one entry per class and function giving its parameters, return value and
+the exceptions it throws.
+
+Every function named here, like \api{minimize}, links to its entry in the
+reference. Most sections end with a \emph{See the API Reference} line that
+lists the functions it covers and their page numbers.
+Appendix~\ref{app:api} summarizes the whole API.
+Keep both PDFs in the same folder so the links work.
+\end{keyidea}
+
+\newpage
+% ================================================================= 1
+\section{Overview}
+
+The library is a header-only C++17 implementation of the machines from an
+automata theory course: deterministic and nondeterministic finite automata,
+regular expressions, context-free grammars and pushdown automata. Each
+machine is a class template that can be built from its formal definition,
+checked, run on words and printed. The constructions between machines
+(subset construction, Thompson's construction, state elimination,
+minimization, and so on) are free functions.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\textnormal{\small\bfseries Header} & \textnormal{\small\bfseries Contents} \\
+\midrule
+STL\_util.h & Printing, hashing and set operations for STL containers. Everything else builds on it. \\
+DFA.h       & \api{DFA}, \api{complement}, \api{intersection}, \api{minimize} \\
+NFA.h       & \api{NFA}, \api{nfa_union}, \api{nfa_concat}, \api{nfa_star}, \api{to_DFA}, \apilink{to_NFA@NFA}{\texttt{to\_NFA()}} (from a DFA) \\
+Regex.h     & \api{Regex}, \apilink{to_NFA@Regex}{\texttt{to\_NFA()}} (from a regex), \api{to_regex} \\
+CFG.h       & \api{CFG}, \api{cyk} \\
+PDA.h       & \api{PDA} \\
+todo.h      & \api{todo_error} and the \api{TODO} macro used while the library was being written \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Figure~\ref{fig:map} shows how the pieces connect. The top part is the
+classic equivalence of regular expressions, NFAs and DFAs: the library can
+convert between all three, so a language given in any form can be tested,
+combined and minimized. The bottom part covers context-free languages,
+which need more power than any finite automaton has.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.0cm and 1.9cm]
+  \node[box] (re)  {\textbf{Regex}\\[-1pt]{\footnotesize regular expression}};
+  \node[box, right=of re] (nfa) {\textbf{NFA}\\[-1pt]{\footnotesize with $\eps$-moves}};
+  \node[box, right=of nfa] (dfa) {\textbf{DFA}};
+  \node[box, below=1.35cm of dfa] (min) {\textbf{minimal DFA}};
+  \draw[->, thick] (re.15) -- node[lbl, above] {\texttt{to\_NFA}} (nfa.165);
+  \draw[->, thick] (nfa.195) -- node[lbl, below] {\texttt{to\_regex}} (re.345);
+  \draw[->, thick] (nfa.15) -- node[lbl, above] {\texttt{to\_DFA}} (dfa.165);
+  \draw[->, thick] (dfa.195) -- node[lbl, below] {\texttt{to\_NFA}} (nfa.345);
+  \draw[->, thick] (dfa) -- node[lbl, right] {\texttt{minimize}} (min);
+  \draw[->, muted] (nfa.north) ++(-0.35,0) arc[start angle=200, end angle=-20, radius=0.38]
+    node[pos=0.5, above, lbl, text=muted, align=center] {\texttt{nfa\_union}\\[-2pt]\texttt{nfa\_concat}\\[-2pt]\texttt{nfa\_star}};
+  \draw[->, muted] (dfa.north) ++(-0.35,0) arc[start angle=200, end angle=-20, radius=0.38]
+    node[pos=0.5, above, lbl, text=muted, align=center] {\texttt{complement}\\[-2pt]\texttt{intersection}};
+  \coordinate (div) at ($(min.south)+(0,-0.45)$);
+  \draw[rule] (div -| re.west) ++(-0.2,0) -- ($(div -| min.east)+(0.2,0)$);
+  \node[lbl, text=muted, anchor=south west] at ($(re.north west)+(-0.2,0.15)$) {\itshape regular languages};
+  \node[lbl, text=muted, anchor=north west] at ($(div -| re.west)+(-0.2,-0.05)$) {\itshape context-free languages};
+  \node[box, anchor=north] (cfg) at ($(div -| re)+(0,-0.6)$) {\textbf{CFG}\\[-1pt]{\footnotesize in Chomsky Normal Form}};
+  \node[box, anchor=north] (pda) at ($(div -| nfa)+(0,-0.6)$) {\textbf{PDA}};
+  \node[lbl, right=0.2cm of cfg, text=muted, align=left] {\texttt{cyk(G, w)}\\$\to$ yes / no};
+  \node[lbl, right=0.2cm of pda, text=muted, align=left] {\texttt{P(w)}\\$\to$ yes / no};
+\end{tikzpicture}
+\caption{What the library builds and how the machines convert into each other.
+Every machine can also be run on a word by calling it like a function.}
+\label{fig:map}
+\end{figure}
+
+% ================================================================= 2
+\section{Using the Library}
+\label{sec:using}
+
+\subsection{Building}
+
+There is nothing to install or link. Copy the headers next to your program,
+include the ones you need and compile with C++17:
+\begin{shellcode}
+g++ -std=c++17 -Wall -Wextra my_program.cpp -o my_program
+\end{shellcode}
+Each header includes the ones it depends on (\texttt{Regex.h} pulls in
+\texttt{NFA.h}, which pulls in \texttt{DFA.h} and \texttt{STL\_util.h}).
+The project's \texttt{makefile} has four targets:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}l X@{}}
+\toprule
+\textnormal{\small\bfseries Command} & \textnormal{\small\bfseries What it does} \\
+\midrule
+make run      & Builds and runs the test suite in \texttt{main.cpp} (Section~\ref{sec:testing}). \\
+make example  & Builds and runs \texttt{example.cpp}, a short tour of every machine. \\
+make docs     & Rebuilds both PDFs with \texttt{python docs/build\_docs.py} (needs Doxygen and pdflatex). \\
+make clean    & Deletes the built programs. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{The Pattern Every Machine Follows}
+
+All five classes work the same way:
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em]
+  \item \textbf{Pick the types.} Each class is a template over the type of
+        its symbols and the type of its states, for example
+        \code{DFA<char, int>} or \code{NFA<std::string, std::string>}.
+  \item \textbf{Write down the formal definition.} The constructor takes the
+        same parts as the textbook tuple, in the same order: alphabet,
+        states, start state, final states, transition function. Sets are
+        \code{std::unordered\_set}, and the transition function is an
+        \code{std::unordered\_map} keyed by \code{(state, symbol)} pairs.
+  \item \textbf{Let the constructor check it.} If the parts do not fit
+        together (a start state that is not a state, a transition to an
+        unknown state, a missing DFA transition, and so on) the constructor
+        throws \code{std::invalid\_argument} with a message saying what is
+        wrong. A machine that exists is always valid.
+  \item \textbf{Call it on words.} A word is a \code{std::vector} of
+        symbols, and \code{M(w)} returns \code{true} iff \code{M} accepts
+        \code{w}.
+\end{enumerate}
+
+Here is a complete program with a DFA for binary numbers divisible by 3.
+The state is the value read so far, mod 3. Reading bit $b$ in state $r$
+gives the number $2r+b$, so the next state is $(2r+b) \bmod 3$.
+
+\begin{cppcode}
+#include <iostream>
+#include "DFA.h"
+
+int main()
+{
+    DFA< char, int >::Delta_t delta;
+    for (int r = 0; r < 3; ++r)
+    {
+        delta[{r, '0'}] = (2 * r) % 3;
+        delta[{r, '1'}] = (2 * r + 1) % 3;
+    }
+    //                    Sigma       Q          q0  F    delta
+    DFA< char, int > div3({'0', '1'}, {0, 1, 2}, 0,  {0}, delta);
+
+    std::cout << div3({'1', '1', '0'}) << '\n';      // 1: 110 = 6
+    for (const auto & id : div3.IDs({'1', '1', '0'}))
+        std::cout << id << '\n';                      // (0, [1, 1, 0]) ...
+    std::cout << div3 << '\n';                        // the whole DFA
+}
+\end{cppcode}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2.3cm, auto]
+  \node[state, initial, accepting] (0) {$0$};
+  \node[state, right=of 0] (1) {$1$};
+  \node[state, right=of 1] (2) {$2$};
+  \path[->]
+    (0) edge[loop above] node[lbl] {0} ()
+    (0) edge[bend left]  node[lbl] {1} (1)
+    (1) edge[bend left]  node[lbl] {1} (0)
+    (1) edge[bend left]  node[lbl] {0} (2)
+    (2) edge[bend left]  node[lbl] {0} (1)
+    (2) edge[loop above] node[lbl] {1} ();
+\end{tikzpicture}
+\caption{The DFA \code{div3}. Running it on 110 visits $0 \to 1 \to 0 \to 0$,
+which is exactly what \api{DFA::IDs} prints.}
+\label{fig:div3}
+\end{figure}
+
+\subsection{One Example per Machine}
+
+\textbf{NFA.} Like a DFA, but each transition maps to a \emph{set} of states,
+missing transitions are allowed, and one extra value of the symbol type
+stands for $\eps$. Here \code{""} is $\eps$:
+\begin{cppcode}
+NFA< std::string, std::string >::Delta_t d;
+d[{"s", "0"}] = {"s"};
+d[{"s", ""}]  = {"t"};             // epsilon-move s -> t
+d[{"t", "1"}] = {"u"};
+NFA< std::string, std::string > N({"0", "1"}, {"s", "t", "u"}, "s", {"u"}, d, "");
+N({"0", "0", "1"});                // true: the language is 0*1
+auto D = to_DFA(N);                // an equivalent DFA
+auto m = minimize(D);              // the smallest equivalent DFA
+\end{cppcode}
+
+\textbf{Regex.} Build the syntax tree with \code{symbol()}, \code{|} (union),
+\code{+} (concatenation) and \code{star()}:
+\begin{cppcode}
+typedef Regex< char > R;
+R a = R::symbol('a'), b = R::symbol('b');
+R r = (a | b).star() + a + b + b;              // (a+b)*abb
+r({'b', 'a', 'b', 'b'});                       // true
+auto T = to_NFA(r, {'a', 'b'}, '\0');          // alphabet, epsilon
+std::cout << r << ' ' << to_regex(T) << '\n';  // and back again
+\end{cppcode}
+
+\textbf{CFG.} A rule $A \to X_1 \cdots X_n$ is the pair
+\code{(A, \{X1, ..., Xn\})}, and $A \to \eps$ is \code{(A, \{\})}.
+\api{cyk} needs the grammar in Chomsky Normal Form:
+\begin{cppcode}
+// S -> AT | AB,  T -> SB,  A -> a,  B -> b      generates a^n b^n, n >= 1
+CFG< std::string > G({"S", "T", "A", "B"}, {"a", "b"},
+                     {{"S", {"A", "T"}}, {"S", {"A", "B"}}, {"T", {"S", "B"}},
+                      {"A", {"a"}}, {"B", {"b"}}},
+                     "S");
+G.is_CNF();                        // true
+cyk(G, {"a", "a", "b", "b"});      // true
+\end{cppcode}
+
+\textbf{PDA.} A transition is keyed by \code{(state, (input or }$\eps$\code{, stack top))}
+and maps to a set of \code{(new state, symbols to push)} moves. The first
+symbol pushed becomes the new top, and an empty list just pops:
+\begin{cppcode}
+typedef PDA< char, char, char > P;
+P::Delta_t d;                                   // balanced parentheses
+d[{'q', {'(', 'Z'}}]  = {{'q', {'X', 'Z'}}};    // push X
+d[{'q', {'(', 'X'}}]  = {{'q', {'X', 'X'}}};
+d[{'q', {')', 'X'}}]  = {{'q', {}}};            // pop X
+d[{'q', {'\0', 'Z'}}] = {{'q', {}}};            // pop Z at the end
+P M({'(', ')'}, {'X', 'Z'}, {'q'}, 'q', 'Z', {}, d, '\0', P::Mode::EMPTY_STACK);
+M({'(', '(', ')', ')'});                        // true
+\end{cppcode}
+
+\texttt{example.cpp} runs all of these and a few more and prints the
+results. It is the best place to start a new program from.
+
+\subsection{Choosing Symbol and State Types}
+
+Symbols and states can be any type that supports \code{==},
+\code{std::hash} and \code{std::to\_string}. The standard library only
+provides the last two for numbers and strings, so \texttt{STL\_util.h}
+adds them for \code{char}, pairs, vectors, lists, deques, sets, unordered
+sets and unordered maps, nested to any depth
+(Section~\ref{sec:stl}). That is what lets the constructions use
+\emph{pairs} of states (\api{intersection}) and \emph{sets} of states
+(\api{to_DFA}, \api{minimize}) as states without any extra work.
+
+For a type of your own, declare both \emph{before} including the library,
+so the templates can see them:
+\begin{cppcode}
+struct Light { int id; bool operator==(const Light & o) const { return id == o.id; } };
+namespace std
+{
+    std::string to_string(const Light & x) { return "L" + std::to_string(x.id); }
+    template <> struct hash< Light >
+    { size_t operator()(const Light & x) const { return x.id; } };
+}
+#include "DFA.h"        // DFA< char, Light > now works
+\end{cppcode}
+
+\begin{caution}[Common mistakes]
+\begin{itemize}[leftmargin=1.1em]
+  \item \textbf{A partial DFA.} A DFA needs a transition for \emph{every}
+        (state, symbol) pair. If some are missing, add a dead state, or
+        build an NFA and call \api{to_DFA}, which adds one automatically.
+  \item \textbf{$\eps$ inside the alphabet.} The value used for $\eps$
+        must not be in Sigma; the constructor rejects it. \code{""} works
+        for strings and \code{'\textbackslash 0'} for chars.
+  \item \textbf{Different alphabets.} \api{intersection} needs both DFAs
+        over the same alphabet, and the NFA operations need both NFAs to
+        use the same $\eps$.
+  \item \textbf{Unknown symbols in a word.} Running a DFA on a symbol
+        outside Sigma throws \code{std::out\_of\_range}; an NFA simply
+        rejects it.
+\end{itemize}
+\end{caution}
+
+\seeapi{DFA::DFA, DFA::operator(), DFA::IDs, NFA::NFA, Regex::symbol, CFG::CFG, PDA::PDA}
+
+% ================================================================= 3
+\section{The Foundation: \texttt{STL\_util.h}}
+\label{sec:stl}
+
+Formal definitions are built from sets, pairs and functions, and the
+constructions build new machines whose states are pairs of states or sets
+of states. To write that directly in C++, three things have to work for
+\emph{every} nesting of STL containers: printing, hashing and set algebra.
+
+\subsection{Printing}
+
+\texttt{STL\_util.h} overloads \code{std::to\_string} for each container,
+and each overload calls \code{to\_string} on the elements, so nesting works
+to any depth:
+\begin{center}
+\begin{tabular}{@{}l l@{}}
+\toprule
+\textnormal{\small\bfseries Value} & \textnormal{\small\bfseries \code{std::to\_string}} \\
+\midrule
+\code{pair<int,char>(42, \textquotesingle a\textquotesingle)}                & \code{(42, a)} \\
+\code{vector<int>\{2, 3, 5\}}                 & \code{[2, 3, 5]} \\
+\code{unordered\_set<int>\{3, 1, 2\}}         & \code{\{1, 2, 3\}} \\
+\code{unordered\_map<pair<int,int>,int>}      & \code{\{(42, 1):2, (43, 2):3\}} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Because the overloads call each other recursively, \emph{every prototype is
+declared before any definition}. Otherwise \code{to\_string} of a vector of
+pairs would be compiled before the pair overload had been declared, and
+would not find it.
+
+\subsection{Hashing, and Why Sets Are Printed Sorted}
+
+\code{std::unordered\_set} and \code{std::unordered\_map} need a hash for
+their keys. The library hashes every container the same way: it hashes the
+string from \code{std::to\_string}. This is simple and works for any
+nesting, but it has one trap, and the test suite checks it directly.
+
+\begin{keyidea}[Equal sets must hash equally]
+Two equal \code{unordered\_set}s can iterate in different orders, for
+example if one was built in another order or has been rehashed. If
+\code{to\_string} printed them in iteration order, the two equal sets would
+produce different strings and therefore different hashes. A hash table
+would then store the same DFA state twice, and \api{to_DFA} could build
+duplicate states or never finish.
+
+The fix is in \code{to\_string}: for unordered containers it converts each
+element to a string, \emph{sorts} the strings, and then joins them. Equal
+sets always print the same, so they always hash the same. The
+\code{std::hash} test in \texttt{main.cpp} builds the same 12-element set
+in two orders, rehashes one of them to 64 buckets, and checks that the
+hashes match.
+\end{keyidea}
+
+Sorting also makes all output deterministic, so a printed machine looks the
+same on every run and every compiler. That is what makes it possible for
+the tests to compare printed output against fixed strings.
+
+\subsection{Set Operations}
+
+The constructions read most naturally in set notation, so the library
+provides it:
+\begin{center}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textnormal{\small\bfseries Math} & \textnormal{\small\bfseries Code} & \textnormal{\small\bfseries Used for} \\
+\midrule
+$e \in X$             & \code{is\_member(e, X)}, \code{has(X, e)} & validation, final-state tests \\
+$X \subseteq Y$       & \code{is\_subset(X, Y)}           & validation \\
+$X \cup Y$, $X \cap Y$, $X - Y$ & \code{X | Y}, \code{X \& Y}, \code{X - Y} (and \code{|=}, \code{\&=}, \code{-=}) & \api{complement}, \api{to_DFA}, NFA steps \\
+$X \times Y$          & \code{crossprod(X, Y)}           & \\
+$\mathcal{P}(X)$      & \code{powset(X)}                 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\code{powset} starts from $\{\emptyset\}$ and, for each element $x$, adds a
+copy of every subset so far with $x$ added, doubling the collection each
+time. The compound operators guard against aliasing: \code{X -= X} would
+otherwise erase from \code{X} while iterating over it, so it is handled as
+\code{X.clear()}.
+
+\seeapi{is_member, has, is_subset, operator|, operator&, operator-, crossprod, powset}
+
+% ================================================================= 4
+\section{Deterministic Finite Automata}
+
+\subsection{Definition and Running a Word}
+
+A DFA is a tuple $M = (\Sigma, Q, q_0, F, \delta)$ with
+$\delta : Q \times \Sigma \to Q$. The extended transition function follows
+a word one symbol at a time,
+\[
+\hat\delta(q, \eps) = q, \qquad \hat\delta(q, wa) = \delta(\hat\delta(q, w), a),
+\]
+and $M$ accepts $w$ iff $\hat\delta(q_0, w) \in F$. \api{DFA::operator()}
+is exactly this loop: start at $q_0$, call \api{DFA::next} once per
+symbol, and test membership in $F$. It takes $O(|w|)$ table lookups.
+\api{DFA::IDs} runs the same loop but records each instantaneous
+description (current state, remaining input).
+
+\subsection{Validation}
+
+The constructor rejects a tuple that is not a DFA. Most checks are direct
+($q_0 \in Q$, $F \subseteq Q$, every target in $Q$). The interesting one is
+checking that the keys of $\delta$ are \emph{exactly} $Q \times \Sigma$,
+without building $Q \times \Sigma$:
+\begin{enumerate}[leftmargin=1.6em]
+  \item Check $|\delta| = |Q|\cdot|\Sigma|$.
+  \item Check that every pair $(q, a) \in Q \times \Sigma$ is a key.
+\end{enumerate}
+Step 2 shows $Q \times \Sigma \subseteq \operatorname{keys}(\delta)$. Both
+sets have the same size, so they are equal and there is no stray key. This
+is what makes $\delta$ \emph{total}, which \api{complement} relies on.
+
+\subsection{Complement}
+
+Because $\delta$ is total, every word ends in exactly one state. Swapping
+accepting and rejecting states, $F' = Q - F$, therefore flips the answer for
+every word: $L(M') = \Sigma^* - L(M)$. With a partial transition function
+this would be wrong, since a word that ``falls off'' the machine would be
+rejected by both $M$ and $M'$.
+
+\subsection{Intersection: the Product Construction}
+
+To accept $L(M_1) \cap L(M_2)$, run both DFAs side by side. The states are
+pairs, and
+\[
+\delta\big((p, q), a\big) = \big(\delta_1(p, a),\ \delta_2(q, a)\big), \qquad
+(p,q) \in F \iff p \in F_1 \text{ and } q \in F_2 .
+\]
+By induction on $|w|$,
+$\hat\delta((p,q), w) = (\hat\delta_1(p, w), \hat\delta_2(q, w))$, so the
+pair DFA accepts exactly when both machines do.
+
+The full product has $|Q_1|\cdot|Q_2|$ states, but many may be
+unreachable. \api{intersection} starts from $(q_{0,1}, q_{0,2})$ and uses a
+worklist to build only the pairs it can reach. The result has type
+\code{DFA<S, std::pair<Q1, Q2>{}>}, which works because
+\texttt{STL\_util.h} can hash pairs. Changing the final-state rule to
+``$p \in F_1$ or $q \in F_2$'' would give union instead.
+
+\subsection{Minimization}
+
+Two states are \emph{equivalent} if no word can tell them apart: for every
+$w$, $\hat\delta(p, w) \in F \iff \hat\delta(q, w) \in F$. Merging
+equivalent states does not change the language, and by the
+Myhill--Nerode theorem the DFA whose states are the equivalence classes of
+the reachable states is the unique smallest DFA for the language.
+\api{minimize} builds it in three steps.
+
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em]
+  \item \textbf{Remove unreachable states} with a breadth-first search from
+        $q_0$. They can never affect the language.
+  \item \textbf{Find the classes with Moore's algorithm.} Start with two
+        classes, $F$ and $Q - F$, since the empty word already separates
+        them. Then repeatedly give each state the \emph{signature}
+        \[
+        \operatorname{sig}(q) = \big(\,\operatorname{class}(q),\
+        \operatorname{class}(\delta(q, a_1)),\ \ldots,\
+        \operatorname{class}(\delta(q, a_k))\,\big)
+        \]
+        and put states with equal signatures in the same class. Two states
+        that move to different classes on some symbol $a$ can be told apart
+        by $a$ followed by the word that separates those classes.
+  \item \textbf{Build the quotient DFA.} Each class becomes a state (an
+        \code{unordered\_set<Q>}). Its transitions are copied from any one
+        member, since all members behave the same.
+\end{enumerate}
+
+\begin{keyidea}[Why the loop stops]
+The signature includes the state's current class, so each round can only
+split classes, never merge them. The number of classes therefore never
+goes down. When a round leaves the count unchanged, no class was split, so
+the partition is stable and the loop stops. There can be at most $|Q|$
+classes, so there are at most $|Q|$ rounds, each costing
+$O(|Q|\cdot|\Sigma|)$ lookups, for $O(|Q|^2|\Sigma|)$ in total.
+\end{keyidea}
+
+Table~\ref{tab:moore} runs the algorithm on a test from \texttt{main.cpp}:
+a 5-state DFA for ``ends in \texttt{b}'' with duplicate states and one
+unreachable state.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}c cc c c c c@{}}
+\toprule
+\textnormal{\small\bfseries State} & $a$ & $b$ & \textnormal{\small\bfseries Final} & \textnormal{\small\bfseries Start class} & \textnormal{\small\bfseries Signature} & \textnormal{\small\bfseries After round 1} \\
+\midrule
+A & C & D & no  & 0 & (0, 0, 1) & 0 \\
+B & C & D & yes & 1 & (1, 0, 1) & 1 \\
+C & A & B & no  & 0 & (0, 0, 1) & 0 \\
+D & A & B & yes & 1 & (1, 0, 1) & 1 \\
+\textcolor{muted}{E} & \textcolor{muted}{E} & \textcolor{muted}{E} & \textcolor{muted}{no} & \multicolumn{3}{c}{\textcolor{muted}{\itshape unreachable: removed in step 1}} \\
+\bottomrule
+\end{tabular}
+\caption{Moore's algorithm on the \code{M2} test. Round 1 finds 2 classes;
+round 2 finds the same 2, so the loop stops. The result has the two states
+$\{A, C\}$ and $\{B, D\}$.}
+\label{tab:moore}
+\end{table}
+
+\seeapi{DFA, DFA::next, complement, intersection, minimize}
+
+% ================================================================= 5
+\section{Nondeterministic Finite Automata}
+
+\subsection{Definition, \texorpdfstring{$\eps$}{Epsilon}-Closure and Simulation}
+
+An NFA has $\delta : Q \times (\Sigma \cup \{\eps\}) \to \mathcal{P}(Q)$.
+It accepts $w$ if \emph{some} sequence of choices reads $w$ and ends in a
+final state. The library stores $\eps$ as an ordinary value of the symbol
+type that is not in $\Sigma$, so $\eps$-moves live in the same map as
+everything else.
+
+Rather than trying every sequence of choices, \api{NFA::operator()} tracks
+the \emph{set} of states the NFA could be in. Two operations do all the
+work:
+\begin{itemize}
+  \item \api{NFA::eclose}$(X)$: every state reachable from $X$ using only
+        $\eps$-moves, including $X$ itself. It is a depth-first search with
+        an explicit stack, and each state is pushed at most once.
+  \item \api{NFA::step}$(X, a)$: take every $a$-move from every state in
+        $X$, then close under $\eps$:
+        \[ \operatorname{step}(X, a) = \operatorname{eclose}\Big(\bigcup_{q \in X} \delta(q, a)\Big). \]
+\end{itemize}
+Acceptance is then
+$X_0 = \operatorname{eclose}(\{q_0\})$, $X_{i} = \operatorname{step}(X_{i-1}, a_i)$,
+accept iff $X_n \cap F \neq \emptyset$. Each step touches at most $|Q|$
+states and their transitions, so a word costs $O(|w|\cdot|Q|^2)$ in the
+worst case, which is polynomial even though the number of paths can be
+exponential.
+
+\subsection{Union, Concatenation and Star}
+
+The closure constructions glue NFAs together with new $\eps$-moves:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+\textnormal{\small\bfseries Function} & \textnormal{\small\bfseries Construction} \\
+\midrule
+\api{nfa_union}  & A new start state with $\eps$-moves to both old start states. Final: both old final sets. \\
+\api{nfa_concat} & $\eps$-moves from every final state of $N_1$ to the start of $N_2$. Start: $N_1$'s. Final: $N_2$'s only. \\
+\api{nfa_star}   & A new start state that is also final (so $\eps$ is accepted), an $\eps$-move to the old start, and $\eps$-moves from every old final state back to the old start. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{keyidea}[Tagged states keep the two machines apart]
+Both input NFAs may use the same state names (two copies of the same NFA,
+for example). Copying them into one machine would merge those states and
+change the language. So every state in the result is a pair
+\code{(tag, q)}: tag 1 for states of $N_1$, tag 2 for $N_2$, and tag 0 for
+the one new state, written \code{(0, Q\{\})}. The result type is
+\code{NFA<S, std::pair<int, Q>{}>}.
+\end{keyidea}
+
+\begin{caution}[Why star needs a new start state]
+A tempting shortcut is to make the old start state final and add the loop
+back to it. That is wrong when the old start state has incoming
+transitions: a word that leaves and returns to it partway through would be
+accepted even though it is not in $L(N)^*$. The new start state has no
+incoming transitions, so it accepts only $\eps$ by itself.
+\end{caution}
+
+\subsection{From NFA to DFA: the Subset Construction}
+
+Every NFA has an equivalent DFA (Rabin and Scott, 1959). The DFA's state is
+the \emph{set} of NFA states the NFA could be in, which is exactly what the
+simulation above tracks. \api{to_DFA} builds it:
+\[
+q_0' = \operatorname{eclose}(\{q_0\}), \qquad
+\delta'(X, a) = \operatorname{step}(X, a), \qquad
+X \in F' \iff X \cap F \neq \emptyset .
+\]
+It starts from $q_0'$ and uses a worklist so that only \emph{reachable}
+subsets are built, which in practice is usually far fewer than all
+$2^{|Q|}$. If some subset has no move on a symbol, $\operatorname{step}$
+returns $\emptyset$, which becomes an ordinary non-final state that loops
+to itself. That is the dead state, and it is why the result always passes
+the DFA's totality check.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=2.1cm, auto]
+  \node[state, initial] (p) {$p$};
+  \node[state, accepting, right=of p] (q) {$q$};
+  \path[->]
+    (p) edge[loop above] node[lbl] {0, 1} ()
+    (p) edge node[lbl] {1} (q);
+  \node[font=\small, text=muted] at ($(p)!0.5!(q)+(0,-1.15)$) {NFA: ``ends in 1''};
+
+  \begin{scope}[xshift=7.2cm]
+  \node[state, initial, minimum size=1.0cm] (P) {$\{p\}$};
+  \node[state, accepting, right=of P, minimum size=1.0cm] (PQ) {$\{p,q\}$};
+  \path[->]
+    (P) edge[loop above] node[lbl] {0} ()
+    (P) edge[bend left] node[lbl] {1} (PQ)
+    (PQ) edge[bend left] node[lbl] {0} (P)
+    (PQ) edge[loop above] node[lbl] {1} ();
+  \node[font=\small, text=muted] at ($(P)!0.5!(PQ)+(0,-1.15)$) {\code{to\_DFA}: two reachable subsets};
+  \end{scope}
+  \draw[->, thick, muted] (3.6,0) -- (6.0,0);
+\end{tikzpicture}
+\caption{The subset construction on the \code{ends\_in\_1} test NFA. Of the
+four subsets of $\{p, q\}$, only two are reachable, and only those are built.}
+\label{fig:subset}
+\end{figure}
+
+\begin{caution}[The exponential worst case is real]
+For the language ``the $n$-th symbol from the end is \texttt{a}'', an NFA
+needs only $n+1$ states (it guesses where that \texttt{a} is), but every DFA
+needs $2^n$, because it must remember the last $n$ symbols.
+Section~\ref{sec:results} measures exactly this blow-up.
+\end{caution}
+
+Going the other way is trivial: \apilink{to_NFA@NFA}{\texttt{to\_NFA()}}
+turns a DFA into an NFA with $\delta'(q, a) = \{\delta(q, a)\}$.
+
+\seeapi{NFA, NFA::eclose, NFA::step, nfa_union, nfa_concat, nfa_star, to_DFA, to_NFA@NFA}
+
+% ================================================================= 6
+\section{Regular Expressions}
+
+\subsection{Representation}
+
+A \api{Regex} is a syntax tree. Each node has a kind (\code{EMPTY\_SET},
+\code{EPSILON}, \code{SYMBOL}, \code{UNION}, \code{CONCAT} or
+\code{STAR}) and up to two children. Nodes are held by
+\code{std::shared\_ptr} and never changed after they are built, so copying
+a regex copies one pointer, and different regexes can share subtrees
+safely. This matters for derivatives and state elimination, which reuse
+the same subtree in many places.
+
+The operators build nodes exactly as written. The \emph{smart constructors}
+\api{Regex::union_of}, \api{Regex::concat_of} and \api{Regex::star_of}
+also apply the obvious algebraic identities:
+\[
+\emptyset + r = r, \qquad r + r = r, \qquad
+\emptyset r = r\emptyset = \emptyset, \qquad \eps r = r\eps = r, \qquad
+\emptyset^* = \eps^* = \eps, \qquad (r^*)^* = r^* .
+\]
+Without them, the algorithms below would fill their results with useless
+$\emptyset$ and $\eps$ terms, and the regexes would grow quickly.
+
+\subsection{Matching with Brzozowski Derivatives}
+
+The \emph{derivative} of a language by a symbol $a$ is what is left of its
+words after removing a leading $a$:
+$a^{-1}L = \{\, w : aw \in L \,\}$. Brzozowski (1964) showed that the
+derivative of a regex is again a regex, computed by structural recursion.
+It needs one helper, $\nu(r)$, which is true iff $\eps \in L(r)$
+(\api{Regex::nullable}):
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+$r$ & $\nu(r)$ & $a^{-1} r$ \quad (\api{Regex::derivative}) \\
+\midrule
+$\emptyset$ & false & $\emptyset$ \\
+$\eps$      & true  & $\emptyset$ \\
+$b$         & false & $\eps$ if $b = a$, else $\emptyset$ \\
+$r + s$     & $\nu(r) \lor \nu(s)$ & $a^{-1}r + a^{-1}s$ \\
+$rs$        & $\nu(r) \land \nu(s)$ & $(a^{-1}r)\,s \ +\ a^{-1}s$ if $\nu(r)$, else $(a^{-1}r)\,s$ \\
+$r^*$       & true  & $(a^{-1}r)\, r^*$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The concatenation rule is the subtle one: if $r$ can match the empty word,
+the leading $a$ might come from $s$ instead, so both cases are added.
+
+Matching follows directly: $a_1 \cdots a_n \in L(r)$ iff
+$\nu\big(a_n^{-1} \cdots a_1^{-1} r\big)$. \api{Regex::operator()} takes
+one derivative per symbol and tests nullability at the end, stopping early
+as soon as the derivative is $\emptyset$, since nothing can match after
+that. No automaton is built at all.
+
+\subsection{Regex to NFA: Thompson's Construction}
+
+\apilink{to_NFA@Regex}{\texttt{to\_NFA()}} builds the NFA bottom-up
+(Thompson, 1968). Every node becomes a fragment with \emph{one} start state
+and \emph{one} final state, and fragments are joined only through those two
+states with $\eps$-moves (Figure~\ref{fig:thompson}). States are ints from
+a counter, so they never clash. Every node creates exactly two states, so
+the NFA has $2 \times (\text{number of nodes})$ states and the construction
+runs in linear time. For example \code{(a+b)*abb} has 10 nodes and gives a
+20-state NFA.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=0.8cm, >={Stealth[length=1.8mm]}, every edge/.style={draw, ->}]
+  % symbol
+  \node[dot] (s1) at (0,0) {s};
+  \node[dot] (f1) at (1.4,0) {f};
+  \draw[->] (s1) -- node[lbl, above] {$a$} (f1);
+  \node[font=\small\bfseries] at (0.7,-0.8) {symbol $a$};
+  % concat
+  \begin{scope}[xshift=3.0cm]
+  \node[dot] (s) at (0,0) {s};
+  \node[frag] (A) at (1.6,0) {$r$};
+  \node[frag] (B) at (3.6,0) {$s$};
+  \node[dot] (f) at (5.2,0) {f};
+  \draw[->] (s) -- node[lbl, above] {$\eps$} (A);
+  \draw[->] (A) -- node[lbl, above] {$\eps$} (B);
+  \draw[->] (B) -- node[lbl, above] {$\eps$} (f);
+  \node[font=\small\bfseries] at (2.6,-0.8) {concatenation $rs$};
+  \end{scope}
+  % union
+  \begin{scope}[yshift=-2.9cm]
+  \node[dot] (s) at (0,0) {s};
+  \node[frag] (A) at (1.7,0.6) {$r$};
+  \node[frag] (B) at (1.7,-0.6) {$s$};
+  \node[dot] (f) at (3.4,0) {f};
+  \draw[->] (s) -- node[lbl, above left] {$\eps$} (A.west);
+  \draw[->] (s) -- node[lbl, below left] {$\eps$} (B.west);
+  \draw[->] (A.east) -- node[lbl, above right] {$\eps$} (f);
+  \draw[->] (B.east) -- node[lbl, below right] {$\eps$} (f);
+  \node[font=\small\bfseries] at (1.7,-1.55) {union $r+s$};
+  \end{scope}
+  % star
+  \begin{scope}[xshift=5.6cm, yshift=-2.9cm]
+  \node[dot] (s) at (0,0) {s};
+  \node[frag] (A) at (1.8,0) {$r$};
+  \node[dot] (f) at (3.6,0) {f};
+  \draw[->] (s) -- node[lbl, above] {$\eps$} (A);
+  \draw[->] (A) -- node[lbl, above] {$\eps$} (f);
+  \draw[->] (A.north east) to[out=60, in=120, looseness=1.6] node[lbl, above] {$\eps$ (repeat)} (A.north west);
+  \draw[->] (s) to[out=-50, in=-130] node[lbl, below] {$\eps$ (skip)} (f);
+  \node[font=\small\bfseries] at (1.8,-1.55) {star $r^*$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Thompson fragments. A dashed box is the fragment of a subexpression;
+arrows into a box go to its start state and arrows out leave from its final
+state. $\emptyset$ is two states with no edge, and $\eps$ is a single
+$\eps$-edge.}
+\label{fig:thompson}
+\end{figure}
+
+\subsection{NFA to Regex: State Elimination}
+
+\api{to_regex} goes the other way using a \emph{generalized} NFA, whose
+edges are labeled by regexes instead of symbols. It adds a new start state
+with an $\eps$-edge to $q_0$ and a new final state with $\eps$-edges from
+every state in $F$, then removes the original states one at a time.
+Removing state $k$ keeps every path through it as a direct edge:
+\[
+R(i, j) \;\leftarrow\; R(i, j) \;+\; R(i, k)\, R(k, k)^*\, R(k, j)
+\qquad \text{for every } i \to k \to j .
+\]
+When only the two new states are left, the label on the edge between them
+describes exactly the words that took some path from start to final, which
+is $L(N)$. Edges are stored in a \code{std::map} keyed by
+\code{(i, j)}, and a missing edge means $\emptyset$.
+
+\begin{caution}[Correct, but not short]
+State elimination guarantees the right language, not a readable regex. On
+the 20-state Thompson NFA for \code{((((a+b)*a)b)b)} (15 characters),
+\api{to_regex} returns
+\begin{center}\small
+\code{(((a(bb))+((aa*)(a(bb))))+(((}$\eps$\code{+(aa*))(b+((ba)a*))*)((b(a(bb)))+(((ba)a*)(a(bb))))))}
+\end{center}
+which is equivalent but more than five times as long. The size depends
+heavily on the order states are removed in, and finding the shortest
+equivalent regex is computationally hard. The order here comes from
+iterating an \code{unordered\_set}, so the exact text can differ between
+compilers, but the language never does.
+\end{caution}
+
+\seeapi{Regex, Regex::nullable, Regex::derivative, Regex::operator(), Regex::union_of, to_NFA@Regex, to_regex}
+
+% ================================================================= 7
+\section{Context-Free Grammars and CYK}
+
+\subsection{Grammars and Chomsky Normal Form}
+
+A \api{CFG} is $G = (V, T, R, S)$. Variables and terminals use the same
+C++ type and are told apart by which set they are in, so the constructor
+checks that $V \cap T = \emptyset$, that $S \in V$, and that every rule
+uses only declared symbols. A rule is a pair (left side, list of right-side
+symbols), and an empty list is an $\eps$-rule.
+
+\api{CFG::is_CNF} checks Chomsky Normal Form: every rule is $A \to BC$ with
+$B, C$ variables or $A \to a$ with $a$ a terminal. The one exception is
+$S \to \eps$, allowed only when $S$ never appears on a right side; without
+it no CNF grammar could generate the empty word.
+
+\subsection{The CYK Algorithm}
+
+In CNF, any derivation of a word of length $\ge 2$ starts with some
+$A \to BC$, and then $B$ derives a prefix and $C$ derives the rest. That
+makes membership a dynamic-programming problem over substrings (Cocke,
+Younger, Kasami). Let $T[i][j]$ be the set of variables that derive
+$w_i \cdots w_j$:
+\[
+T[i][i] = \{\, A : A \to w_i \,\}, \qquad
+T[i][j] = \{\, A : A \to BC,\ B \in T[i][k],\ C \in T[k{+}1][j],\ i \le k < j \,\}.
+\]
+\api{cyk} fills the table by increasing substring length and answers
+$S \in T[0][n{-}1]$. The empty word is handled separately: in CNF only
+$S \to \eps$ can derive it. There are $O(n^2)$ cells, each tries $O(n)$
+split points, and each split scans the rules, so the running time is
+$O(n^3 |R|)$.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.25cm, y=0.8cm]
+  \foreach \len/\row in {1/0, 2/1, 3/2, 4/3} {
+    \pgfmathtruncatemacro{\cells}{5-\len}
+    \foreach \i in {1,...,\cells} {
+      \draw[rule] ({\i-1+(\len-1)/2}, \row) rectangle ++(1, 1);
+    }
+    \node[font=\footnotesize, text=muted, anchor=east] at (-0.2, \row+0.5) {length \len};
+  }
+  % length 1
+  \node at (0.5, 0.5) {$A$}; \node at (1.5, 0.5) {$A$};
+  \node at (2.5, 0.5) {$B$}; \node at (3.5, 0.5) {$B$};
+  % length 2
+  \node[text=muted] at (1.0, 1.5) {$\emptyset$}; \node at (2.0, 1.5) {$S$};
+  \node[text=muted] at (3.0, 1.5) {$\emptyset$};
+  % length 3
+  \node[text=muted] at (1.5, 2.5) {$\emptyset$}; \node at (2.5, 2.5) {$T$};
+  % length 4
+  \node[draw=ink, line width=0.8pt, minimum size=0.55cm] at (2.0, 3.5) {$S$};
+  % word
+  \foreach \c/\x in {a/0.5, a/1.5, b/2.5, b/3.5}
+    \node[font=\ttfamily] at (\x, -0.45) {\c};
+  \node[anchor=west, align=left, font=\footnotesize] at (4.6, 2.2)
+    {$T[1][2] = \{S\}$: $S \to AB$ on \texttt{ab}\\[2pt]
+     $T[1][3] = \{T\}$: $T \to SB$ on \texttt{ab}\,$\cdot$\,\texttt{b}\\[2pt]
+     $T[0][3] = \{S\}$: $S \to AT$ on \texttt{a}\,$\cdot$\,\texttt{abb}};
+\end{tikzpicture}
+\caption{The CYK table for \texttt{aabb} with $S \to AT \mid AB$,
+$T \to SB$, $A \to a$, $B \to b$. The top cell contains $S$, so the word is
+in the language.}
+\label{fig:cyk}
+\end{figure}
+
+\seeapi{CFG, CFG::is_CNF, cyk}
+
+% ================================================================= 8
+\section{Pushdown Automata}
+
+\subsection{Moves and Instantaneous Descriptions}
+
+A \api{PDA} adds a stack to an NFA. A move looks at the state, the next
+input symbol or $\eps$, and the top of the stack; pops the top; and
+nondeterministically picks a new state and a list of symbols to push. The
+stack is a \code{std::vector} with the top at index 0, so pushing $\gamma$
+puts $\gamma[0]$ on top, and $\gamma = [\,]$ just pops. The two acceptance
+modes from the course are both supported: by final state (all input read,
+in a state of $F$) and by empty stack (all input read, stack empty).
+
+The complete situation of a PDA is an \emph{instantaneous description}
+(state, remaining input, stack). \api{PDA::next_IDs} lists every ID one
+move away: the $\eps$-moves, plus the moves that read the next symbol.
+
+\subsection{Searching the IDs}
+
+\api{PDA::operator()} answers ``is there an accepting sequence of moves?'' by
+breadth-first search over IDs, starting from $(q_0, w, [Z_0])$, with a
+visited set so that no ID is expanded twice. Breadth-first matters: a
+depth-first search could follow one infinite branch forever and never come
+back to try the branch that accepts.
+
+\begin{caution}[\texorpdfstring{$\eps$}{Epsilon}-moves can make the search infinite]
+Unlike an NFA, a PDA can have infinitely many reachable IDs. A move like
+$(q, \eps, Z) \to (q, ZZ)$ never reads input and pushes forever, so every
+ID it produces is new and the visited set never stops the search. The
+\code{looping PDA} test in \texttt{main.cpp} is exactly this machine.
+
+The search therefore skips any ID whose stack is taller than
+\[
+\text{bound} \;=\; (|w| + 1)\cdot\big(|Q|\cdot|\Gamma| + 1\big)\cdot m \;+\; 1,
+\]
+where $m$ is the longest list any single move pushes. The idea is that
+between two input symbols, a computation that does not repeat a
+(state, top symbol) combination makes at most $|Q|\cdot|\Gamma|$ moves,
+each pushing at most $m$ symbols. With the cap, the set of reachable IDs is
+finite, so the search always ends.
+\end{caution}
+
+This cap is a generous engineering bound rather than a proved theorem for
+every PDA: in principle a PDA whose \emph{only} accepting run needs a
+taller stack would be wrongly rejected. Every machine in the tests, and the
+usual hand-built PDAs, stay far below it. Section~\ref{sec:future} lists a
+way to remove this limitation.
+
+\seeapi{PDA, PDA::operator(), PDA::next_IDs, PDA::Mode}
+
+% ================================================================= 9
+\section{Measured Results}
+\label{sec:results}
+
+All numbers were measured with a separate benchmark program built with
+\code{g++ 16.2 -O2} on a Windows desktop PC. Times are for one run and are
+only meant to show growth rates; the state counts do not depend on the
+machine.
+
+\subsection{The Subset Construction Blow-Up}
+
+For $L_n$ = ``the $n$-th symbol from the end is \texttt{a}'' over
+$\{a, b\}$, the benchmark built the $(n{+}1)$-state NFA directly, the
+Thompson NFA for $(a{+}b)^*a(a{+}b)^{n-1}$, then ran \api{to_DFA} and
+\api{minimize}.
+
+\begin{center}
+\begin{tabular}{@{}c rr rr rr@{}}
+\toprule
+& \multicolumn{2}{c}{\textnormal{\small\bfseries NFA states}} & \multicolumn{2}{c}{\textnormal{\small\bfseries DFA states}} & \multicolumn{2}{c}{\textnormal{\small\bfseries Time}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+$n$ & \textnormal{\small direct} & \textnormal{\small Thompson} & \textnormal{\small \code{to\_DFA}} & \textnormal{\small \code{minimize}} & \textnormal{\small \code{to\_DFA}} & \textnormal{\small \code{minimize}} \\
+\midrule
+2  & 3  & 20  & 4         & 4         & $<$0.001\,s & $<$0.001\,s \\
+4  & 5  & 36  & 16        & 16        & $<$0.001\,s & $<$0.001\,s \\
+6  & 7  & 52  & 64        & 64        & 0.001\,s    & 0.002\,s \\
+8  & 9  & 68  & 256       & 256       & 0.002\,s    & 0.009\,s \\
+10 & 11 & 84  & 1{,}024   & 1{,}024   & 0.010\,s    & 0.045\,s \\
+12 & 13 & 100 & 4{,}096   & 4{,}096   & 0.055\,s    & 0.314\,s \\
+14 & 15 & 116 & \textbf{16{,}384} & \textbf{16{,}384} & 0.326\,s & 2.632\,s \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[
+    width=0.82\linewidth, height=5.6cm,
+    xlabel={$n$}, ylabel={States},
+    xtick={2,4,6,8,10,12,14}, ymin=1, ymax=4e4,
+    log basis y=10,
+    axis lines=left, axis line style={draw=muted},
+    tick style={draw=muted}, tick label style={font=\normalfont\footnotesize},
+    label style={font=\normalfont\small},
+    ymajorgrids, grid style={draw=rule},
+    legend pos=north west, legend cell align=left,
+    legend style={draw=none, fill=none, font=\normalfont\footnotesize}]
+  \addplot[mark=*, ink, very thick, mark size=2pt]
+    coordinates {(1,2) (2,4) (3,8) (4,16) (5,32) (6,64) (7,128) (8,256) (9,512) (10,1024) (11,2048) (12,4096) (13,8192) (14,16384)};
+  \addlegendentry{\code{to\_DFA} (= minimal DFA)}
+  \addplot[mark=triangle*, accent, thick, mark size=2pt]
+    coordinates {(1,12) (2,20) (3,28) (4,36) (5,44) (6,52) (7,60) (8,68) (9,76) (10,84) (11,92) (12,100) (13,108) (14,116)};
+  \addlegendentry{Thompson NFA}
+  \addplot[mark=square*, muted, thick, dashed, mark size=1.8pt]
+    coordinates {(1,2) (2,3) (3,4) (4,5) (5,6) (6,7) (7,8) (8,9) (9,10) (10,11) (11,12) (12,13) (13,14) (14,15)};
+  \addlegendentry{direct NFA}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{States per machine (log scale). The NFAs grow linearly; the DFA
+doubles with every step, exactly $2^n$.}
+\label{fig:blowup}
+\end{figure}
+
+\begin{keyidea}[What the results say]
+\begin{itemize}[leftmargin=1.1em]
+  \item \textbf{The worst case is reached exactly.} \api{to_DFA} produced
+        $2^n$ states for every $n$, and \api{minimize} removed none of
+        them, which confirms the theory: no smaller DFA exists for $L_n$.
+  \item \textbf{Thompson NFAs are larger but still linear.} They have
+        $8n + 4$ states (2 per syntax-tree node), against $n + 1$ for the
+        hand-built NFA, because of all the $\eps$-glue.
+  \item \textbf{Minimization costs more than the subset construction}
+        here. Each doubling of the DFA adds one Moore round (the
+        distinguishing suffixes get one symbol longer), and every lookup
+        hashes the string of a set-valued state, so the time grows by
+        about $2.5$--$3\times$ per step rather than $2\times$.
+\end{itemize}
+\end{keyidea}
+
+On \code{(a+b)*abb}, the 20-state Thompson NFA became a 5-state DFA after
+\api{to_DFA} and the textbook 4-state DFA after \api{minimize}.
+
+\subsection{CYK and the PDA}
+
+Both machines below recognize $\{a^k b^k\}$ (\code{0}/\code{1} for the
+PDA), and each was run on a word of length $n = 2k$ in the language.
+
+\begin{center}
+\begin{tabular}{@{}r rr rr@{}}
+\toprule
+$n$ & \textnormal{\small \api{cyk}} & \textnormal{\small growth} & \textnormal{\small PDA} & \textnormal{\small growth} \\
+\midrule
+64  & 0.0005\,s & ---          & 0.0002\,s & --- \\
+128 & 0.0031\,s & 6.2$\times$  & 0.0006\,s & 3.0$\times$ \\
+256 & 0.0228\,s & 7.4$\times$  & 0.0018\,s & 3.0$\times$ \\
+512 & 0.1848\,s & \textbf{8.1$\times$} & 0.0078\,s & \textbf{4.3$\times$} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+CYK approaches $8\times$ per doubling, as $O(n^3)$ predicts. The PDA for
+this language is nearly deterministic, so the search explores only $O(n)$
+IDs, but each ID stores a copy of the remaining input and the stack, so the
+total is about $O(n^2)$ and approaches $4\times$. For a fixed grammar, a
+hand-built PDA is much faster; CYK's advantage is that it works for
+\emph{any} CNF grammar with no machine to design.
+
+% ================================================================= 10
+\section{Testing}
+\label{sec:testing}
+
+\subsection{The Test Harness}
+
+\texttt{main.cpp} is the test suite. \code{make run} builds and runs it,
+and the program exits with status 0 only if every check passed. It is built
+from three small pieces:
+
+\begin{itemize}
+  \item \code{run\_test(name, f)} prints a heading and runs one test
+        function. It catches exceptions, so one broken test cannot stop the
+        others: a \api{todo_error} (from the \api{TODO} macro in
+        \texttt{todo.h}) is reported as \code{[TODO]}, and any other
+        exception as \code{[ERROR]}.
+  \item \code{check(what, ok)} prints \code{PASS} or \code{FAIL} for one
+        condition and counts it.
+  \item \code{check\_eq(what, got, expected)} compares two strings and, on
+        failure, also prints the expected value.
+\end{itemize}
+
+\begin{keyidea}[Why \texttt{TODO} exists]
+The library was written function by function against this suite. Each
+unwritten function's body was \code{TODO("...")}, which throws a
+\api{todo_error}. The harness turned that into a \code{[TODO]} line instead
+of a crash, so the suite always ran to the end and showed exactly what was
+left. In the finished library no function calls \code{TODO} any more, and
+the last line of output is the summary:
+\code{passed: 103  failed: 0  todo: 0}.
+\end{keyidea}
+
+\subsection{What Is Tested}
+
+The 13 test groups contain 103 checks. Each targets a specific way the code
+could be wrong:
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule
+\textnormal{\bfseries Test group} & \textnormal{\bfseries Checks} & \textnormal{\bfseries What it guards against} \\
+\midrule
+\code{std::to\_string}           & 15 & Wrong format for any container, or unordered containers printing in hash order \\
+\code{to\_string (nested)}       & 3  & Recursion failing for sets inside pairs inside vectors \\
+\code{std::hash}                 & 4  & Equal sets (built in different orders, rehashed) getting different hashes \\
+\code{set operations}            & 14 & Wrong $\cup$, $\cap$, $-$, $\times$, $\mathcal{P}$; the \code{X - X} aliasing case \\
+\code{DFA}                       & 2  & The handout DFA's answers, plus a printed trace of \api{DFA::IDs} \\
+\code{DFA (other types)}         & 5  & Code that only works with string states; validation not throwing \\
+\code{DFA operations}            & 8  & \api{complement}/\api{intersection} errors; \api{minimize} missing duplicates or keeping unreachable states \\
+\code{NFA}                       & 2  & Basic nondeterministic acceptance \\
+\code{NFA operations}            & 13 & Union, concatenation and star accepting too much or too little; conversions disagreeing \\
+\code{NFA (epsilon)}             & 7  & Wrong $\eps$-closure; \api{to_DFA} ignoring $\eps$-moves \\
+\code{Regex}                     & 10 & Derivative matching; regex $\to$ NFA $\to$ regex round trip; $\emptyset$ vs.\ $\eps$ \\
+\code{CYK}                       & 9  & Wrong table fill; the empty word with and without $S \to \eps$; non-CNF grammars not rejected \\
+\code{PDA}                       & 11 & Both acceptance modes; an infinite $\eps$-push loop hanging the search \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Many checks test a construction by running the result on words that
+\emph{should} and \emph{should not} be accepted, since a construction that
+accepts too much is as wrong as one that accepts too little. The
+round-trip tests (regex $\to$ NFA $\to$ regex, DFA $\to$ NFA, NFA $\to$ DFA)
+check that conversions preserve the language.
+
+\subsection{Adding a Test}
+
+Write a \code{void} function that calls \code{check} and register it in
+\code{main}:
+\begin{cppcode}
+void test_my_dfa()
+{
+    auto M = handout_dfa();
+    check("M accepts bb", M({"b", "b"}));
+    check("minimize keeps 3 states", minimize(M).Q_set().size() == 3);
+}
+...
+run_test("my DFA", test_my_dfa);     // in main()
+\end{cppcode}
+
+\texttt{example.cpp} is \emph{not} a test: it checks nothing and only
+prints results. It exists to show how the library is used
+(Section~\ref{sec:using}).
+
+\seeapi{todo_error, TODO}
+
+% ================================================================= 11
+\section{Limitations and Future Work}
+\label{sec:future}
+
+In rough order of usefulness:
+
+\newcommand{\impact}[1]{\hfill{\small\itshape (#1)}}
+\begin{enumerate}[label=\arabic*., leftmargin=1.6em, itemsep=0.5em]
+  \item \textbf{Faster hashing.}\impact{Speed}\\
+        Hashing by \code{to\_string} is simple and always correct, but every
+        lookup of a set-valued state builds, sorts and hashes a string.
+        Combining element hashes with an order-independent operation (such
+        as a sum of mixed hashes) would avoid the strings entirely and speed
+        up \api{to_DFA} and \api{minimize} considerably.
+  \item \textbf{Hopcroft's algorithm.}\impact{Speed}\\
+        Moore's algorithm is $O(|Q|^2|\Sigma|)$. Hopcroft's algorithm
+        (1971) minimizes in $O(|Q|\log|Q|\cdot|\Sigma|)$ by only re-splitting
+        with the smaller half of each split class.
+  \item \textbf{A proved bound for the PDA.}\impact{Correctness}\\
+        Replace the stack-height cap with an exact method: convert the PDA
+        to a CFG with the standard triple construction, convert that to CNF,
+        and run \api{cyk}. That needs the next item.
+  \item \textbf{CFG to CNF, and CFG $\leftrightarrow$ PDA.}\impact{Features}\\
+        \api{cyk} requires a grammar already in CNF. Adding the CNF
+        conversion (new start, remove $\eps$-rules, unit rules, long rules)
+        would make it work on any grammar. \texttt{CFG.h} also leaves room
+        for a shift-reduce parser.
+  \item \textbf{Smarter regex simplification.}\impact{Output size}\\
+        \api{Regex::union_of} only spots $r + r$ when both sides are the
+        same node. Normalizing unions (sorting and removing duplicates, as
+        Brzozowski suggested) would keep derivatives small and would make
+        it possible to build a DFA directly from derivatives. Choosing the
+        elimination order in \api{to_regex} by fewest edges first would
+        shorten its output.
+  \item \textbf{More decision procedures.}\impact{Features}\\
+        DFA equivalence (minimize both and compare, or search the product
+        for a distinguishing state), emptiness and finiteness tests, and
+        printing for PDAs, which have no \code{to\_string} yet.
+\end{enumerate}
+
+% ================================================================= references
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}[label={[\arabic*]}, leftmargin=2em]
+  \item M.~Sipser, \emph{Introduction to the Theory of Computation}, 3rd ed.
+        Cengage Learning, 2013. Ch.~1 (finite automata, regular
+        expressions) and Ch.~2 (context-free languages, pushdown automata).
+  \item J.~E.~Hopcroft, R.~Motwani and J.~D.~Ullman, \emph{Introduction to
+        Automata Theory, Languages, and Computation}, 3rd ed. Pearson, 2006.
+  \item M.~O.~Rabin and D.~Scott, ``Finite automata and their decision
+        problems,'' \emph{IBM Journal of Research and Development} 3(2),
+        pp.~114--125, 1959.
+  \item J.~A.~Brzozowski, ``Derivatives of regular expressions,''
+        \emph{Journal of the ACM} 11(4), pp.~481--494, 1964.
+  \item K.~Thompson, ``Regular expression search algorithm,''
+        \emph{Communications of the ACM} 11(6), pp.~419--422, 1968.
+  \item E.~F.~Moore, ``Gedanken-experiments on sequential machines,'' in
+        \emph{Automata Studies}, Princeton University Press, pp.~129--153,
+        1956.
+  \item J.~E.~Hopcroft, ``An $n \log n$ algorithm for minimizing states in
+        a finite automaton,'' in \emph{Theory of Machines and Computations},
+        Academic Press, pp.~189--196, 1971.
+  \item D.~H.~Younger, ``Recognition and parsing of context-free languages
+        in time $n^3$,'' \emph{Information and Control} 10(2),
+        pp.~189--208, 1967.
+\end{enumerate}
+
+% ================================================================= appendix
+\newpage
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{API at a Glance}
+\label{app:api}
+
+Every public class and function, grouped by header. The signatures and
+one-line descriptions are taken from the \href{\apifile}{API Reference}.
+Click a name to open its full entry. Accessors (\code{Sigma()},
+\code{Q\_set()}, \code{q0()}, \code{F()}, \code{delta()}, \ldots) and
+\code{operator<{}<} are listed only in the reference.
+
+% Each cell is braced so that a key like operator& is not read as a column
+% separator once it reaches \csname.
+\newcommand{\apirow}[1]{%
+  {\apilink{#1}{\texttt{\textbf{\apidisp{#1}}}}%
+   \ifcsempty{apisig@#1}{}{\,{\ttfamily\footnotesize\color{muted}\csuse{apisig@#1}}}}%
+  & {\csuse{apibrief@#1}} & {\apilink{#1}{\textnormal{\small\csuse{apipg@#1}}}} \\}
+\newcommand{\apigroup}[1]{%
+  \multicolumn{3}{@{}l}{\rule{0pt}{1.5em}\normalfont\small\itshape #1} \\[1pt]}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textnormal{\bfseries Symbol} & \textnormal{\bfseries Description} & \textnormal{\bfseries Page} \\
+\midrule
+\apigroup{DFA.h}
+\apirow{DFA}
+\apirow{DFA::DFA}
+\apirow{DFA::operator()}
+\apirow{DFA::IDs}
+\apirow{DFA::next}
+\apirow{complement}
+\apirow{intersection}
+\apirow{minimize}
+\apigroup{NFA.h}
+\apirow{NFA}
+\apirow{NFA::NFA}
+\apirow{NFA::operator()}
+\apirow{NFA::IDs}
+\apirow{NFA::eclose}
+\apirow{NFA::step}
+\apirow{nfa_union}
+\apirow{nfa_concat}
+\apirow{nfa_star}
+\apirow{to_NFA@NFA}
+\apirow{to_DFA}
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textnormal{\bfseries Symbol} & \textnormal{\bfseries Description} & \textnormal{\bfseries Page} \\
+\midrule
+\apigroup{Regex.h}
+\apirow{Regex}
+\apirow{Regex::symbol}
+\apirow{Regex::epsilon}
+\apirow{Regex::empty_set}
+\apirow{Regex::operator|}
+\apirow{Regex::operator+}
+\apirow{Regex::star}
+\apirow{Regex::union_of}
+\apirow{Regex::concat_of}
+\apirow{Regex::star_of}
+\apirow{Regex::nullable}
+\apirow{Regex::derivative}
+\apirow{Regex::operator()}
+\apirow{to_NFA@Regex}
+\apirow{to_regex}
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.47\linewidth} >{\raggedright\arraybackslash}X r@{}}
+\toprule
+\textnormal{\bfseries Symbol} & \textnormal{\bfseries Description} & \textnormal{\bfseries Page} \\
+\midrule
+\apigroup{CFG.h}
+\apirow{CFG}
+\apirow{CFG::CFG}
+\apirow{CFG::is_CNF}
+\apirow{cyk}
+\apigroup{PDA.h}
+\apirow{PDA}
+\apirow{PDA::PDA}
+\apirow{PDA::operator()}
+\apirow{PDA::next_IDs}
+\apirow{PDA::Mode}
+\apigroup{STL\_util.h and todo.h}
+\apirow{is_member}
+\apirow{is_subset}
+\apirow{operator|}
+\apirow{operator&}
+\apirow{operator-}
+\apirow{crossprod}
+\apirow{powset}
+\apirow{todo_error}
+\apirow{TODO}
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

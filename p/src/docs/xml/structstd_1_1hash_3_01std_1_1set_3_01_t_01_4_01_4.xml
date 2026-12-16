@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.18.0" xml:lang="en-US">
+  <compounddef id="structstd_1_1hash_3_01std_1_1set_3_01_t_01_4_01_4" kind="struct" language="C++" prot="public">
+    <compoundname>std::hash&lt; std::set&lt; T &gt; &gt;</compoundname>
+    <templateparamlist>
+      <param>
+        <type>typename T</type>
+      </param>
+    </templateparamlist>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="structstd_1_1hash_3_01std_1_1set_3_01_t_01_4_01_4_1a60f45d961495f2c9f92f3e4b1be1389c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>size_t</type>
+        <definition>size_t std::hash&lt; std::set&lt; T &gt; &gt;::operator()</definition>
+        <argsstring>(const std::set&lt; T &gt; &amp;x) const</argsstring>
+        <name>operator()</name>
+        <qualifiedname>std::hash&lt; std::set&lt; T &gt; &gt;::operator()</qualifiedname>
+        <param>
+          <type>const std::set&lt; T &gt; &amp;</type>
+          <declname>x</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="STL_util.h" line="450" column="16" bodyfile="STL_util.h" bodystart="450" bodyend="453"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <location file="STL_util.h" line="448" column="5" bodyfile="STL_util.h" bodystart="449" bodyend="454"/>
+    <listofallmembers>
+      <member refid="structstd_1_1hash_3_01std_1_1set_3_01_t_01_4_01_4_1a60f45d961495f2c9f92f3e4b1be1389c" prot="public" virt="non-virtual"><scope>std::hash&lt; std::set&lt; T &gt; &gt;</scope><name>operator()</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>
