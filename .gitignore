@@ -6,6 +6,10 @@
 # Output of the embedded python blocks
 *.py.out
 
+# Submission bundles
+submit/
+submit.tar.gz
+
 # Python bytecode
 __pycache__/
 *.pyc
