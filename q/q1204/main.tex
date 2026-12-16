@@ -54,7 +54,20 @@ is the language of words containing $aba$.
 The alphabet $\Sigma$ is $\{a, b\}$.
 Make sure you have the least number of states.
 \begin{answercode}
-
+M = DFA(Q=['q0', 'q1', 'q2', 'q3'], # states
+        F=['q3'],                   # accept states
+        S=['a', 'b'],               # Sigma (symbols)
+        d={('q0','a'):'q1',         # q0: no progress on aba
+           ('q0','b'):'q0',
+           ('q1','a'):'q1',         # q1: just read a
+           ('q1','b'):'q2',
+           ('q2','a'):'q3',         # q2: just read ab
+           ('q2','b'):'q0',
+           ('q3','a'):'q3',         # q3: aba has been seen
+           ('q3','b'):'q3',
+           },
+        start='q0',                 # start/initial state
+        )
 \end{answercode}
 
 
@@ -65,7 +78,20 @@ is the language of words not containing $aba$.
 The alphabet $\Sigma$ is $\{a, b\}$.
 Make sure you have the least number of states.
 \begin{answercode}
-
+M = DFA(Q=['q0', 'q1', 'q2', 'q3'], # states
+        F=['q0', 'q1', 'q2'],       # accept states
+        S=['a', 'b'],               # Sigma (symbols)
+        d={('q0','a'):'q1',         # q0: no progress on aba
+           ('q0','b'):'q0',
+           ('q1','a'):'q1',         # q1: just read a
+           ('q1','b'):'q2',
+           ('q2','a'):'q3',         # q2: just read ab
+           ('q2','b'):'q0',
+           ('q3','a'):'q3',         # q3: aba has been seen
+           ('q3','b'):'q3',
+           },
+        start='q0',                 # start/initial state
+        )
 \end{answercode}
 
 %------------------------------------------------------------------------------

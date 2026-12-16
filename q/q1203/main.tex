@@ -38,6 +38,24 @@ Make sure you have the least number of states.
 \\
 \ANSWER
 \begin{answerlong}
+$q_3$ is the dead state.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state,accepting] (q1) at (3, 0) {$q_1$};
+    \node[state,accepting] (q2) at (6, 0) {$q_2$};
+    \node[state] (q3) at (3, -3) {$q_3$};
+
+    \path[->]
+    (q0) edge  node {$a$} (q1)
+    (q0) edge [bend right=20] node {$b$} (q3)
+    (q1) edge  node {$a$} (q3)
+    (q1) edge  node {$b$} (q2)
+    (q2) edge [bend left=20] node {$a,b$} (q3)
+    (q3) edge [loop below] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -47,6 +65,24 @@ Make sure you have the least number of states.
 \\
 \ANSWER
 \begin{answerlong}
+$b$ and $ab$ both end in $q_2$; $q_3$ is the dead state.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (3, 0) {$q_1$};
+    \node[state,accepting] (q2) at (6, 0) {$q_2$};
+    \node[state] (q3) at (3, -3) {$q_3$};
+
+    \path[->]
+    (q0) edge  node {$a$} (q1)
+    (q0) edge [bend left=35] node {$b$} (q2)
+    (q1) edge  node {$a$} (q3)
+    (q1) edge  node {$b$} (q2)
+    (q2) edge [bend left=20] node {$a,b$} (q3)
+    (q3) edge [loop below] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -58,6 +94,22 @@ Make sure you have the least number of states.
 \\
 \ANSWER
 \begin{answerlong}
+State $q_i$ remembers the longest suffix of the input read so far that is a prefix of the pattern ($q_0$: $\ep$, $q_1$: $a$); $q_2$ means the pattern has been seen.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (2.4, 0) {$q_1$};
+    \node[state,accepting] (q2) at (4.8, 0) {$q_2$};
+
+    \path[->]
+    (q0) edge  node {$a$} (q1)
+    (q0) edge [loop above] node {$b$} ()
+    (q1) edge [loop above] node {$a$} ()
+    (q1) edge  node {$b$} (q2)
+    (q2) edge [loop above] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -69,6 +121,28 @@ Make sure you have the least number of states.
 \\
 \ANSWER
 \begin{answerlong}
+State $q_i$ remembers the longest suffix of the input read so far that is a prefix of the pattern ($q_0$: $\ep$, $q_1$: $a$, $q_2$: $ab$, $q_3$: $aba$); $q_4$ means the pattern has been seen.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (2.4, 0) {$q_1$};
+    \node[state] (q2) at (4.8, 0) {$q_2$};
+    \node[state] (q3) at (7.2, 0) {$q_3$};
+    \node[state,accepting] (q4) at (9.6, 0) {$q_4$};
+
+    \path[->]
+    (q0) edge  node {$a$} (q1)
+    (q0) edge [loop above] node {$b$} ()
+    (q1) edge [loop above] node {$a$} ()
+    (q1) edge  node {$b$} (q2)
+    (q2) edge  node {$a$} (q3)
+    (q2) edge [bend left=45] node {$b$} (q0)
+    (q3) edge [bend left=45] node {$a$} (q1)
+    (q3) edge  node {$b$} (q4)
+    (q4) edge [loop above] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -80,6 +154,37 @@ Make sure you have the least number of states.
 \\
 \ANSWER
 \begin{answerlong}
+State $q_i$ remembers the longest suffix of the input read so far that is a prefix of the patterns ($q_0$: $\ep$, $q_1$: $a$, $q_2$: $b$, $q_3$: $ab$, $q_4$: $ba$, $q_5$: $aba$, $q_6$: $bab$); $q_7$ means the pattern has been seen.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, -2.5) {$q_0$};
+    \node[state] (q1) at (3, 0) {$q_1$};
+    \node[state] (q2) at (3, -5) {$q_2$};
+    \node[state] (q3) at (6, 0) {$q_3$};
+    \node[state] (q4) at (6, -5) {$q_4$};
+    \node[state] (q5) at (9, 0) {$q_5$};
+    \node[state] (q6) at (9, -5) {$q_6$};
+    \node[state,accepting] (q7) at (12, -2.5) {$q_7$};
+
+    \path[->]
+    (q0) edge  node {$a$} (q1)
+    (q0) edge  node {$b$} (q2)
+    (q1) edge [loop above] node {$a$} ()
+    (q1) edge  node {$b$} (q3)
+    (q2) edge  node {$a$} (q4)
+    (q2) edge [loop below] node {$b$} ()
+    (q3) edge  node {$a$} (q5)
+    (q3) edge  node {$b$} (q2)
+    (q4) edge  node {$a$} (q1)
+    (q4) edge  node {$b$} (q6)
+    (q5) edge [bend right=35] node {$a$} (q1)
+    (q5) edge  node {$b$} (q7)
+    (q6) edge  node {$a$} (q7)
+    (q6) edge [bend left=35] node {$b$} (q2)
+    (q7) edge [loop right] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -90,6 +195,21 @@ Make sure you have the least number of states.
 \\
 \ANSWER
 \begin{answerlong}
+$q_2$ is the dead state.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state,accepting] (q1) at (3, 0) {$q_1$};
+    \node[state] (q2) at (6, 0) {$q_2$};
+
+    \path[->]
+    (q0) edge [loop above] node {$a$} ()
+    (q0) edge  node {$b$} (q1)
+    (q1) edge  node {$a,b$} (q2)
+    (q2) edge [loop above] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 %------------------------------------------------------------------------------

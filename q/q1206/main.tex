@@ -28,6 +28,22 @@ A diagram is enough -- no formal definition is needed.
 
 \ANSWER
 \begin{answerlong}
+Three states arranged in a cycle; the state records $|x| \bmod 3$. Every state needs a
+transition on each of $a$, $b$ (otherwise a word would be lost), so 3 states and 6 transitions
+(drawn as 3 edges labeled $a, b$) is the least possible.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$q'_0$};
+    \node[state] (q1) at (3, 0) {$q'_1$};
+    \node[state] (q2) at (1.5, -2.4) {$q'_2$};
+
+    \path[->]
+    (q0) edge  node {$a,b$} (q1)
+    (q1) edge  node {$a,b$} (q2)
+    (q2) edge  node {$a,b$} (q0)
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 \newpage
@@ -46,6 +62,23 @@ should only be applied to a DFA, not an NFA.)
 
 \ANSWER
 \begin{answerlong}
+$q''_0$: the last symbol is not $b$ (or nothing read); $q''_1$: the last symbol is $b$;
+$q''_2$: $bb$ has been seen.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q''_0$};
+    \node[state] (q1) at (3, 0) {$q''_1$};
+    \node[state,accepting] (q2) at (6, 0) {$q''_2$};
+
+    \path[->]
+    (q0) edge [loop above] node {$a$} ()
+    (q0) edge [bend left=15] node {$b$} (q1)
+    (q1) edge [bend left=15] node {$a$} (q0)
+    (q1) edge  node {$b$} (q2)
+    (q2) edge [loop above] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 \newpage
@@ -62,6 +95,22 @@ A diagram is enough -- no formal definition is needed.
 
 \ANSWER
 \begin{answerlong}
+Same DFA with accept and non-accept states swapped:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$q''_0$};
+    \node[state,accepting] (q1) at (3, 0) {$q''_1$};
+    \node[state] (q2) at (6, 0) {$q''_2$};
+
+    \path[->]
+    (q0) edge [loop above] node {$a$} ()
+    (q0) edge [bend left=15] node {$b$} (q1)
+    (q1) edge [bend left=15] node {$a$} (q0)
+    (q1) edge  node {$b$} (q2)
+    (q2) edge [loop above] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 \begin{comment}
@@ -112,6 +161,32 @@ A diagram is enough -- no formal definition is needed.
 
 \ANSWER
 \begin{answerlong}
+Union construction: a new start state $q'''_0$ with $\ep$-transitions to the start states of
+the two machines above; the accept states are those of both machines.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, -1.6) {$q'''_0$};
+    \node[state,accepting] (q1) at (2.5, 1.2) {$q'_0$};
+    \node[state] (q2) at (5.5, 1.2) {$q'_1$};
+    \node[state] (q3) at (8.5, 1.2) {$q'_2$};
+    \node[state,accepting] (q4) at (2.5, -4.4) {$q''_0$};
+    \node[state,accepting] (q5) at (5.5, -4.4) {$q''_1$};
+    \node[state] (q6) at (8.5, -4.4) {$q''_2$};
+
+    \path[->]
+    (q1) edge  node {$a,b$} (q2)
+    (q2) edge  node {$a,b$} (q3)
+    (q3) edge [bend right=35] node {$a,b$} (q1)
+    (q4) edge [loop below] node {$a$} ()
+    (q4) edge [bend left=15] node {$b$} (q5)
+    (q5) edge [bend left=15] node {$a$} (q4)
+    (q5) edge  node {$b$} (q6)
+    (q6) edge [loop below] node {$a,b$} ()
+    (q0) edge  node {$\ep$} (q1)
+    (q0) edge  node {$\ep$} (q4)
+    ;
+  \end{tikzpicture}
+\end{center}
 \end{answerlong}
 
 \begin{comment}
@@ -158,6 +233,28 @@ A diagram is enough -- no formal definition is needed.
 
 \ANSWER
 \begin{answerlong}
+Subset construction applied to the NFA of Q4. The start state is the $\ep$-closure
+$\{q'''_0, q'_0, q''_0\}$, and a state is accepting iff it contains an accept state of the NFA.
+Only the reachable subsets are listed. The table is the complete DFA (states, start state,
+accept states and transition function); with 10 states it is much easier to read than a diagram.
+\begin{center}
+{\small
+\begin{tabular}{|l|c|l|l|}
+\hline
+state & accept & $a$ & $b$ \\ \hline
+$\{q'''_0, q'_0, q''_0\}$ (start) & yes & $\{q'_1, q''_0\}$ & $\{q'_1, q''_1\}$ \\
+$\{q'_1, q''_0\}$ & yes & $\{q'_2, q''_0\}$ & $\{q'_2, q''_1\}$ \\
+$\{q'_1, q''_1\}$ & yes & $\{q'_2, q''_0\}$ & $\{q'_2, q''_2\}$ \\
+$\{q'_2, q''_0\}$ & yes & $\{q'_0, q''_0\}$ & $\{q'_0, q''_1\}$ \\
+$\{q'_2, q''_1\}$ & yes & $\{q'_0, q''_0\}$ & $\{q'_0, q''_2\}$ \\
+$\{q'_2, q''_2\}$ & no & $\{q'_0, q''_2\}$ & $\{q'_0, q''_2\}$ \\
+$\{q'_0, q''_0\}$ & yes & $\{q'_1, q''_0\}$ & $\{q'_1, q''_1\}$ \\
+$\{q'_0, q''_1\}$ & yes & $\{q'_1, q''_0\}$ & $\{q'_1, q''_2\}$ \\
+$\{q'_0, q''_2\}$ & yes & $\{q'_1, q''_2\}$ & $\{q'_1, q''_2\}$ \\
+$\{q'_1, q''_2\}$ & no & $\{q'_2, q''_2\}$ & $\{q'_2, q''_2\}$ \\
+\hline
+\end{tabular}}
+\end{center}
 \end{answerlong}
 
 \begin{center}

@@ -1,6 +1,6 @@
 \input{thispreamble.tex}
 
-\renewcommand\AUTHOR{jdoe5@cougars.ccis.edu} % CHANGE TO YOURS
+\renewcommand\AUTHOR{bglandis1@cougars.ccis.edu} % CHANGE TO YOURS
 
 \begin{document}
 \topmattertwo
@@ -12,27 +12,27 @@ or write an angry bird program in \cpp.
 \\
 \ANSWER
 \begin{answercode}
-
+int x;
 \end{answercode}
 
 %------------------------------------------------------------------------------
 \nextq
-$1 + 1$ is \answerbox{ }.
+$1 + 1$ is \answerbox{2}.
 
 %------------------------------------------------------------------------------
 \nextq
 \tf: $1 + 2 = 42$
-\dotfill\answerbox{ }
+\dotfill\answerbox{F}
 
 %------------------------------------------------------------------------------
 \nextq
 \tf: $1 + 2 =$
-\dotfill\answerbox{ }
+\dotfill\answerbox{M}
 
 %------------------------------------------------------------------------------
 \nextq
 Where does rain come from?
-\dotfill\answerbox{ }
+\dotfill\answerbox{d}
 \begin{enumerate}[nosep]
 \item[(a)] Macy's
 \item[(b)] 7-11
@@ -46,7 +46,7 @@ Advanced math. If you have three apples how many apples do you have?
 \\
 \ANSWER
 \begin{answerlong}
-
+Three apples.
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -55,7 +55,7 @@ Simplify $\frac{1}{2} t_{1} + (1 + 3)t_{1}$.
 \\
 \ANSWER
 \begin{answerlong}
-$ $
+$\frac{1}{2} t_{1} + (1 + 3)t_{1} = \frac{1}{2} t_{1} + 4 t_{1} = \frac{9}{2} t_{1}$
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -66,13 +66,13 @@ Compute $\frac{d}{dx} \left(  x^3 \sin x + \frac{1}{2} x \right)$.
 \begin{answerlong}
 \begin{align*}
 \frac{d}{dx} \left(  x^3 \sin x + \frac{1}{2} x \right)
-  &=  \frac{d}{dx} x^3 \sin x + \frac{d}{dx} \left( ? \right) & & \text{by the addition rule}
+  &=  \frac{d}{dx} x^3 \sin x + \frac{d}{dx} \left( \frac{1}{2} x \right) & & \text{by the addition rule}
   \\
-  &=  \left( \frac{d}{dx} ? \right) \sin x                         
-      + x^3 \left( \frac{d}{dx} ? \right)
-      + ? & & \text{by the ? rule}
+  &=  \left( \frac{d}{dx} x^3 \right) \sin x                         
+      + x^3 \left( \frac{d}{dx} \sin x \right)
+      + \frac{1}{2} & & \text{by the product rule}
       \\
-  &=  ? + ? + ?
+  &=  3x^2 \sin x + x^3 \cos x + \frac{1}{2}
 \end{align*}
 \end{answerlong}
 

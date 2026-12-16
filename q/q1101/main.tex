@@ -34,42 +34,49 @@ In the following $\Sigma = \{a, b, c\}$ is an alphabet of symbols.
 \\
 \ANSWER
 \begin{answerlong}
+T. $a^2b^3c^4 = aabbbcccc$ has $2 + 3 + 4 = 9$ symbols.
 \end{answerlong}
 
 \nextq \tf: $|\ep| = 1$
 \\
 \ANSWER
 \begin{answerlong}
+F. $\ep$ is the empty word, so $|\ep| = 0$.
 \end{answerlong}
 
 \nextq \tf: $|a \ep b | = 3$
 \\
 \ANSWER
 \begin{answerlong}
+F. $a \ep b = ab$ since $\ep$ is the identity for concatenation, so $|a \ep b| = 2$.
 \end{answerlong}
 
 \nextq \tf: $a^b \in \{a^n \mid n \geq 0\}$
 \\
 \ANSWER
 \begin{answerlong}
+M. The exponent in $a^n$ must be a nonnegative integer; $b$ is a symbol, so $a^b$ is meaningless.
 \end{answerlong}
 
 \nextq \tf: $b^0 = \ep$
 \\
 \ANSWER
 \begin{answerlong}
+T. By definition $x^0 = \ep$ for every word $x$.
 \end{answerlong}
 
 \nextq \tf: $ab \cdot ba = abba$
 \\
 \ANSWER
 \begin{answerlong}
+T. Concatenation: $ab \cdot ba = abba$.
 \end{answerlong}
 
 \nextq \tf: $a_5 = aaaaa$
 \\
 \ANSWER
 \begin{answerlong}
+M. $a_5$ is not defined (a subscript is not repetition); $aaaaa$ is $a^5$.
 \end{answerlong}
 
 In the following let $L_1$ be the language of words of the
@@ -80,102 +87,120 @@ language of words of the form $a^n b^{n+2}$ for $n \geq 0$.
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, so it has length at least 1.
 \end{answerlong}
 
 \nextq \tf: $a \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, but $a$ starts with $a$.
 \end{answerlong}
 
 \nextq \tf: $b \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+T. $b = ba^{0}$ is of the form $ba^n$ with $n = 0$.
 \end{answerlong}
 
 \nextq \tf: $aa \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, but $aa$ starts with $a$.
 \end{answerlong}
 
 \nextq \tf: $ab \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, but $ab$ starts with $a$.
 \end{answerlong}
 
 \nextq \tf: $ba \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+T. $ba = ba^{1}$ is of the form $ba^n$ with $n = 1$.
 \end{answerlong}
 
 \nextq \tf: $bb \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. After the first $b$, a word in $L_1$ has only $a$\'s, but $bb$ has another $b$.
 \end{answerlong}
 
 \nextq \tf: $aaa \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, but $aaa$ starts with $a$.
 \end{answerlong}
 
 \nextq \tf: $aab \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, but $aab$ starts with $a$.
 \end{answerlong}
 
 \nextq \tf: $aba \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, but $aba$ starts with $a$.
 \end{answerlong}
 
 \nextq \tf: $baa \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+T. $baa = ba^{2}$ is of the form $ba^n$ with $n = 2$.
 \end{answerlong}
 
 \nextq \tf: $abb \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, but $abb$ starts with $a$.
 \end{answerlong}
 
 \nextq \tf: $bab \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. After the first $b$, a word in $L_1$ has only $a$\'s, but $bab$ has another $b$.
 \end{answerlong}
 
 \nextq \tf: $bba \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. After the first $b$, a word in $L_1$ has only $a$\'s, but $bba$ has another $b$.
 \end{answerlong}
 
 \nextq \tf: $bbb \in L_1$
 \\
 \ANSWER
 \begin{answerlong}
+F. After the first $b$, a word in $L_1$ has only $a$\'s, but $bbb$ has another $b$.
 \end{answerlong}
 
 \nextq \tf: $aabab \in L_1^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word in $L_1$ starts with $b$, so every word in $L_1^2 = L_1L_1$ starts with $b$.
+But $aabab$ starts with $a$.
 \end{answerlong}
 
 \nextq \tf: $baabb \in L_1L_2$
 \\
 \ANSWER
 \begin{answerlong}
+T. $baabb = (baa)(bb)$ where $baa = ba^2 \in L_1$ and $bb = a^0b^{0+2} \in L_2$.
 \end{answerlong}
 
 %------------------------------------------------------------------------------

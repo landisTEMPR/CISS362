@@ -7,90 +7,105 @@ form $b^ma^n$ for $m \geq 0$ and $n \geq m$.
 \\
 \ANSWER
 \begin{answerlong}
+T. $\ep = (\ep)(\ep)$ with $\ep = b^0a^0$ $\in L$ and $\ep = b^0a^0$ $\in L$.
 \end{answerlong}
 
 \nextq \tf:  $a \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+T. $a = (\ep)(a)$ with $\ep = b^0a^0$ $\in L$ and $a = b^{0}a^{1}$ $\in L$.
 \end{answerlong}
 
 \nextq \tf:  $b \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. The only splits are $\ep \cdot b$ and $b \cdot \ep$, and $b = b^1a^0 \notin L$ since $0 < 1$.
 \end{answerlong}
 
 \nextq \tf:  $aa \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+T. $aa = (\ep)(aa)$ with $\ep = b^0a^0$ $\in L$ and $aa = b^{0}a^{2}$ $\in L$.
 \end{answerlong}
 
 \nextq \tf:  $ab \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. The only splits are $\ep \cdot ab$, $a \cdot b$ and $ab \cdot \ep$. But $ab \notin L$ (a word of $L$ has no $a$ before a $b$) and $b = b^1a^0 \notin L$ (since $0 < 1$), so none of them works.
 \end{answerlong}
 
 \nextq \tf:  $ba \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+T. $ba = (\ep)(ba)$ with $\ep = b^0a^0$ $\in L$ and $ba = b^{1}a^{1}$ $\in L$.
 \end{answerlong}
 
 \nextq \tf:  $bb \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every split contains a word $b$ or $bb$ (or $\ep$ with $bb$), and $b, bb \notin L$ since they have more $b$\'s than $a$\'s.
 \end{answerlong}
 
 \nextq \tf:  $aaa \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+T. $aaa = (\ep)(aaa)$ with $\ep = b^0a^0$ $\in L$ and $aaa = b^{0}a^{3}$ $\in L$.
 \end{answerlong}
 
 \nextq \tf:  $aab \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. The last factor contains the final $b$ and must be $b$, $ab$ or $aab$; none is in $L$ ($b$ has more $b$\'s than $a$\'s, and $ab$, $aab$ have an $a$ before a $b$).
 \end{answerlong}
 
 \nextq \tf:  $aba \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+T. $aba = (a)(ba)$ with $a = b^{0}a^{1}$ $\in L$ and $ba = b^{1}a^{1}$ $\in L$.
 \end{answerlong}
 
 \nextq \tf:  $baa \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+T. $baa = (\ep)(baa)$ with $\ep = b^0a^0$ $\in L$ and $baa = b^{1}a^{2}$ $\in L$.
 \end{answerlong}
 
 \nextq \tf:  $abb \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. The last factor contains the final $b$ and must be $b$, $bb$, $abb$; none is in $L$.
 \end{answerlong}
 
 \nextq \tf:  $bab \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. The last factor contains the final $b$ and must be $b$, $ab$ or $bab$; none is in $L$.
 \end{answerlong}
 
 \nextq \tf:  $bba \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. The first factor contains the first $b$: it is $b$, $bb$ or $bba$, and none is in $L$ ($b$, $bb$ have no $a$\'s; $bba = b^2a^1$ has $1 < 2$).
 \end{answerlong}
 
 \nextq \tf:  $bbb \in L^2$
 \\
 \ANSWER
 \begin{answerlong}
+F. Every word of $L$ has at least as many $a$\'s as $b$\'s, so every word of $L^2$ does too; $bbb$ has no $a$.
 \end{answerlong}
 
 \nextq What is the smallest $n$ such that $aababa \in L^n$?
@@ -98,6 +113,9 @@ If there is no such $n$, write None.
 \\
 \ANSWER
 \begin{answerlong}
+3. $aababa = (aa)(ba)(ba)$ with $aa = b^0a^2$, $ba = b^1a^1 \in L$, so $aababa \in L^3$.
+It is not in $L^2$ (or $L^1$, $L^0$): a word of $L$ cannot have an $a$ before a $b$, so a new
+factor must begin at each of the two places where $b$ follows $a$, which needs at least 3 factors.
 \end{answerlong}
 
 \nextq What is the smallest $n$ such that $bbabab\in L^n$?
@@ -105,6 +123,10 @@ If there is no such $n$, write None.
 \\
 \ANSWER
 \begin{answerlong}
+None. The first factor that is not $\ep$ starts with $b$ and must be a prefix
+$b^m a^k$ of $bbabab$, i.e., $b$, $bb$, or $bba$ (a word of $L$ cannot contain $ab$).
+None of these is in $L$: $b = b^1a^0$, $bb = b^2a^0$, $bba = b^2a^1$ all have fewer $a$'s than
+$b$'s. So $bbabab \notin L^n$ for every $n$.
 \end{answerlong}
 
 %------------------------------------------------------------------------------

@@ -11,6 +11,9 @@ that is empty.
 \\
 \ANSWER
 \begin{answerlong}
+F. Counterexample: $n = 2$ objects in $n - 1 = 1$ box. The only box has both
+objects, so no box is empty. (The pigeonhole principle says some box has at least
+2 objects, not that some box is empty.)
 \end{answerlong}
 
 \nextq \tf:
@@ -19,6 +22,9 @@ objects.
 \\
 \ANSWER
 \begin{answerlong}
+F. Counterexample: $k = 1$ object placed in $k + 1 = 2$ boxes. Every box has at most
+1 object. (There are more boxes than objects, so the pigeonhole principle does not
+apply.)
 \end{answerlong}
 
 \nextq \tf:
@@ -27,6 +33,9 @@ monsters has 2 or more cookies.
 \\
 \ANSWER
 \begin{answerlong}
+T. Since $N - 1$ is a positive integer, $N \geq 2$ and there are $N$ cookies for
+$N - 1 < N$ monsters. If every monster had at most 1 cookie, at most $N - 1$ cookies
+would be given out, a contradiction. So some monster has at least 2 cookies.
 \end{answerlong}
 
 \nextq \tf:
@@ -34,6 +43,9 @@ If 20 people are given 21 coffee cups, then someone has exactly 2 cups.
 \\
 \ANSWER
 \begin{answerlong}
+F. Counterexample: one person gets all 21 cups and the other 19 people get none.
+Nobody has exactly 2 cups. (The pigeonhole principle only says someone has
+\textit{at least} 2 cups.)
 \end{answerlong}
 
 \nextq \tf:
@@ -42,6 +54,9 @@ viruses.
 \\
 \ANSWER
 \begin{answerlong}
+T. If every computer had at most 2 viruses, there would be at most
+$10 \cdot 2 = 20 < 21$ viruses. So some computer has at least
+$\lceil 21 / 10 \rceil = 3$ viruses.
 \end{answerlong}
 
 %------------------------------------------------------------------------------

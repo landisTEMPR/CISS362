@@ -17,6 +17,7 @@ Examples:
 \\
 \ANSWER
 \begin{answerlong}
+T. Take $m = 0$: $a^0b^0c^0 = \ep \in L$.
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -24,6 +25,7 @@ Examples:
 \\
 \ANSWER
 \begin{answerlong}
+T. $\ep \in L^0 \subseteq L^*$ (and also $\ep \in L \subseteq L^*$).
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -31,6 +33,7 @@ Examples:
 \\
 \ANSWER
 \begin{answerlong}
+$abbc$ (the case $m = 1$; every other nonempty word of $L$ has $m \geq 2$ and is longer).
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -38,6 +41,7 @@ Examples:
 \\
 \ANSWER
 \begin{answerlong}
+$abbc$. Since $\ep \in L$, $abbc = abbc \cdot \ep \in L^2$, and a nonempty word of $L^2$ contains a nonempty word of $L$ as a factor, so it has length at least 4.
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -45,6 +49,7 @@ Examples:
 \\
 \ANSWER
 \begin{answerlong}
+$abbc$. It is in $L = L^1 \subseteq L^*$, and every nonempty word of $L^*$ contains a nonempty word of $L$, so it has length at least 4.
 \end{answerlong}
 
 The following is a DFA over $\Sigma = \{a, b\}$:
@@ -98,7 +103,7 @@ b^3
 \]
 (Write them in the order as above.)
 \begin{answerlong}
-$?,?$
+$b, a^2b, ab^2, b^3$
 \end{answerlong}
 
 %------------------------------------------------------------------------------
@@ -123,10 +128,10 @@ for the word $a^2b^2$.
 \ANSWER
 \begin{answerlong}
 \begin{align*}
-(q_{0}, aabb) &\vdash (q_{?}, abb) \\
-             &\vdash (q_{?}, ?) \\
-             &\vdash ? \\
-             &\vdash ?
+(q_{0}, aabb) &\vdash (q_{1}, abb) \\
+             &\vdash (q_{0}, bb) \\
+             &\vdash (q_{3}, b) \\
+             &\vdash (q_{2}, \ep)
 \end{align*}
 \end{answerlong}
 
@@ -138,11 +143,11 @@ Do the same as the previous question but using the $\delta^*$ function:
 \begin{answerlong}
 \begin{align*}
 \delta^*(q_{0}, aabb)
-             &= \delta^*(q_{?}, abb) \\
-             &= \delta^*(q_{?}, ?) \\
-             &= \delta^*(q_{?}, ?) \\
-             &= \delta^*(q_{?}, ?) \\
-             &= q_{?}
+             &= \delta^*(q_{1}, abb) \\
+             &= \delta^*(q_{0}, bb) \\
+             &= \delta^*(q_{3}, b) \\
+             &= \delta^*(q_{2}, \ep) \\
+             &= q_{2}
 \end{align*}
 \end{answerlong}
 
