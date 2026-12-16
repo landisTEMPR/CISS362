@@ -1,0 +1,37 @@
+Let $n \geq 1$. For a binary string $x$ let $v(x)$ be the number it represents
+($v(\ep) = 0$; leading 0s are allowed). Note $v(xb) = 2v(x) + b$ for $b \in \{0, 1\}$.
+
+Define the DFA $M_n = (Q, \{0,1\}, \delta, q_0, F)$ with
+\begin{tightlist}
+\li $Q = \{q_0, q_1, \ldots, q_{n-1}\}$ ($q_r$ means \lq\lq the number read so far is $\equiv r \pmod n$''),
+\li $\delta(q_r, b) = q_{(2r + b) \bmod n}$,
+\li start state $q_0$, and $F = \{q_0\}$.
+\end{tightlist}
+
+\textsc{Claim.} $\delta^*(q_0, x) = q_{v(x) \bmod n}$ for every $x \in \{0,1\}^*$.
+By induction on $|x|$: for $x = \ep$, $\delta^*(q_0, \ep) = q_0 = q_{0 \bmod n}$.
+If the claim holds for $x$, then
+\[
+\delta^*(q_0, xb) = \delta(q_{v(x) \bmod n}, b) = q_{(2(v(x) \bmod n) + b) \bmod n}
+= q_{(2v(x) + b) \bmod n} = q_{v(xb) \bmod n}
+\]
+Hence $x \in L(M_n) \iff v(x) \bmod n = 0 \iff x \in C_n$, so $C_n$ is regular for every
+$n \geq 1$. \qed
+
+For example, $M_3$:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (3, 0) {$q_1$};
+    \node[state] (q2) at (6, 0) {$q_2$};
+
+    \path[->]
+    (q0) edge [loop above] node {$0$} ()
+    (q0) edge [bend left=15] node {$1$} (q1)
+    (q1) edge [bend left=15] node {$0$} (q2)
+    (q1) edge [bend left=15] node {$1$} (q0)
+    (q2) edge [bend left=15] node {$0$} (q1)
+    (q2) edge [loop above] node {$1$} ()
+    ;
+  \end{tikzpicture}
+\end{center}

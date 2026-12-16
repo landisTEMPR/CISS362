@@ -2,28 +2,41 @@ from latextool_basic import *
 p = Plot()
 
 d = positions(r"""
-     A
-   B K L
-   C   D
-   F   G
-   I
+    A
+    B
+    C
+D   E   N
+    F
+    G
+  H I M
+    J
+    K
+    L
 """, xscale=0.7)
-edges = {'A':['B', 'K', 'L'],
+edges = {'A':['B'],
   'B':['C'],
-  'C':['F'],
-  'F':['I'],
-  'L':['D'],
-  'D':['G'],
+  'C':['D', 'E', 'N'],
+  'E':['F'],
+  'F':['G'],
+  'G':['H', 'I', 'M'],
+  'I':['J'],
+  'J':['K'],
+  'K':['L'],
   }
 labels = {'A':r'$E$',
-  'B':r'$E$',
-  'C':r'$T$',
-  'D':r'$F$',
-  'F':r'$F$',
-  'G':r'\texttt{a}',
-  'I':r'\texttt{a}',
-  'K':r'\texttt{+}',
-  'L':'$T$',
+  'B':r'$T$',
+  'C':r'$F$',
+  'D':r'\texttt{(}',
+  'E':r'$E$',
+  'F':r'$T$',
+  'G':r'$F$',
+  'H':r'\texttt{(}',
+  'I':r'$E$',
+  'J':r'$T$',
+  'K':r'$F$',
+  'L':r'\texttt{a}',
+  'M':r'\texttt{)}',
+  'N':r'\texttt{)}',
 }
 
 def draw(p, d, edges):

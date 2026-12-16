@@ -1,0 +1,31 @@
+Two directions.
+
+\textsc{(1) Every regular language is recognized by an all-NFA.}
+If $A$ is regular, let $M$ be a DFA for $A$. A DFA is an all-NFA (with $\delta(q, a) = \{q'\}$
+and no $\ep$-transitions): after reading $x$ the only possible state is $\delta^*(q_0, x)$, so
+\lq\lq every possible state is in $F$'' is the same as \lq\lq the state is in $F$''.
+So the all-NFA $M$ recognizes $A$.
+
+\textsc{(2) Every language recognized by an all-NFA is regular.}
+Let $N = (Q, \Sigma, \delta, q_0, F)$ be an all-NFA.
+Use the subset construction (Theorem 1.39) exactly as for ordinary NFAs, changing only
+the accept states.
+Let $E(R)$ be the set of states reachable from $R$ by $\ep$-transitions, and define the DFA
+$M = (P(Q), \Sigma, \delta', q_0', F')$ by
+\begin{tightlist}
+\li $q_0' = E(\{q_0\})$,
+\li $\delta'(R, a) = E\left( \bigcup_{r \in R} \delta(r, a) \right)$,
+\li $F' = \{ R \subseteq Q \mid R \subseteq F \}$.
+\end{tightlist}
+
+As in the proof of Theorem 1.39, after reading $x$ the DFA $M$ is in the state
+$R_x = $ the set of all states $N$ could be in after reading $x$.
+$N$ accepts $x$ iff every state of $R_x$ is in $F$, i.e., iff $R_x \subseteq F$, i.e., iff
+$R_x \in F'$, i.e., iff $M$ accepts $x$.
+So $L(M) = L(N)$ and $L(N)$ is regular.
+
+(If, when all branches of $N$ die, one does not want to accept vacuously, take
+$F' = \{R \mid \emptyset \neq R \subseteq F\}$ instead; the argument is the same.)
+
+By (1) and (2), all-NFAs recognize exactly the class of regular languages.
+\qed

@@ -1,6 +1,43 @@
+Let $L_1, L_2$ be Turing-recognizable, recognized by TMs $M_1, M_2$ (which may loop
+on strings not in the language). The difficulty compared with 3.15 is that we cannot run one
+machine to completion before trying another, because it might loop; instead we use
+nondeterminism, or run the computations in parallel (dovetailing).
+(Part (a), union, is in the textbook.)
 
-(b)
+(b) \textsc{Concatenation.} Nondeterministic TM $N$ = \lq\lq On input $w$:
+\begin{mylist}
+\item Nondeterministically split $w = xy$.
+\item Run $M_1$ on $x$. If it rejects, \textit{reject}. If it accepts, go on.
+\item Run $M_2$ on $y$. If it accepts, \textit{accept}; if it rejects, \textit{reject}.''
+\end{mylist}
 
-(c)
+If $w = xy$ with $x \in L_1$, $y \in L_2$, the branch that guesses this split accepts. If $N$
+accepts, some branch found such a split. So $L(N) = L_1L_2$. Nondeterministic TMs recognize exactly
+the Turing-recognizable languages (Theorem 3.16), so $L_1L_2$ is Turing-recognizable.
+(Deterministically: for $i = 1, 2, \ldots$ run $M_1$ and $M_2$ for $i$ steps on every split $xy$ of
+$w$, and accept if some split has both accepting.)
 
-(d)
+(c) \textsc{Star.} Nondeterministic TM $N$ = \lq\lq On input $w$:
+\begin{mylist}
+\item If $w = \ep$, \textit{accept}.
+\item Nondeterministically split $w = w_1 \cdots w_k$ into nonempty pieces.
+\item Run $M_1$ on $w_1$, then $w_2$, \ldots, then $w_k$. If $M_1$ accepts all of them,
+\textit{accept}; if it rejects one of them, \textit{reject}.''
+\end{mylist}
+
+A branch accepts iff its split consists of strings in $L_1$, so $L(N) = L_1^*$, which is therefore
+Turing-recognizable.
+
+(d) \textsc{Intersection.} $M$ = \lq\lq On input $w$:
+\begin{mylist}
+\item Run $M_1$ on $w$. If it rejects, \textit{reject}.
+\item If it accepts, run $M_2$ on $w$. If it accepts, \textit{accept}; if it rejects,
+\textit{reject}.''
+\end{mylist}
+
+If $w \in L_1 \cap L_2$, both runs halt and accept, so $M$ accepts. If $w \notin L_1 \cap L_2$,
+one of the machines does not accept, so $M$ rejects or loops, but in any case does not accept.
+So $L(M) = L_1 \cap L_2$. (Here sequential simulation is fine: if $M_1$ loops then $w \notin L_1$
+anyway.)
+
+((e) is to be ignored.)

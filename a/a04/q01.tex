@@ -1,67 +1,330 @@
+For each part, $M_1$ and $M_2$ recognize the two simpler languages, and $M$ is the product construction: its states are pairs $(p, q)$, it moves on symbol $c$ to $(\delta_1(p, c), \delta_2(q, c))$, and a pair is accepting iff both components are accepting.
 
-(a)
+(a) $M_1$: at least three $a$'s. $M_2$: at least two $b$'s.
+
 \begin{center}
   \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
+    \node[state,initial] (q0) at (0, 0) {$p_{0}$};
+    \node[state] (q1) at (2.2, 0) {$p_{1}$};
+    \node[state] (q2) at (4.4, 0) {$p_{2}$};
+    \node[state,accepting] (q3) at (6.6, 0) {$p_{3}$};
 
     \path[->]
+    (q0) edge  node {$a$} (q1)
+    (q0) edge [loop above] node {$b$} ()
+    (q1) edge  node {$a$} (q2)
+    (q1) edge [loop above] node {$b$} ()
+    (q2) edge  node {$a$} (q3)
+    (q2) edge [loop above] node {$b$} ()
+    (q3) edge [loop above] node {$a,b$} ()
     ;
   \end{tikzpicture}
 \end{center}
 
-
-(c)
 \begin{center}
   \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
+    \node[state,initial] (q0) at (0, 0) {$q_{0}$};
+    \node[state] (q1) at (2.2, 0) {$q_{1}$};
+    \node[state,accepting] (q2) at (4.4, 0) {$q_{2}$};
 
     \path[->]
+    (q0) edge  node {$b$} (q1)
+    (q0) edge [loop above] node {$a$} ()
+    (q1) edge  node {$b$} (q2)
+    (q1) edge [loop above] node {$a$} ()
+    (q2) edge [loop above] node {$a,b$} ()
     ;
   \end{tikzpicture}
 \end{center}
 
+$M$ (start state $(p_0, q_0)$, accepting state $(p_3, q_2)$):
 
-
-
-(e)
 \begin{center}
   \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
+    \node[state,initial] (q0) at (0, 0) {$p_{0},q_{0}$};
+    \node[state] (q1) at (2.6, 0) {$p_{0},q_{1}$};
+    \node[state] (q2) at (5.2, 0) {$p_{0},q_{2}$};
+    \node[state] (q3) at (0, -2.4) {$p_{1},q_{0}$};
+    \node[state] (q4) at (2.6, -2.4) {$p_{1},q_{1}$};
+    \node[state] (q5) at (5.2, -2.4) {$p_{1},q_{2}$};
+    \node[state] (q6) at (0, -4.8) {$p_{2},q_{0}$};
+    \node[state] (q7) at (2.6, -4.8) {$p_{2},q_{1}$};
+    \node[state] (q8) at (5.2, -4.8) {$p_{2},q_{2}$};
+    \node[state] (q9) at (0, -7.2) {$p_{3},q_{0}$};
+    \node[state] (q10) at (2.6, -7.2) {$p_{3},q_{1}$};
+    \node[state,accepting] (q11) at (5.2, -7.2) {$p_{3},q_{2}$};
 
     \path[->]
+    (q0) edge  node {$a$} (q3)
+    (q0) edge  node {$b$} (q1)
+    (q1) edge  node {$a$} (q4)
+    (q1) edge  node {$b$} (q2)
+    (q2) edge  node {$a$} (q5)
+    (q2) edge [loop right] node {$b$} ()
+    (q3) edge  node {$a$} (q6)
+    (q3) edge  node {$b$} (q4)
+    (q4) edge  node {$a$} (q7)
+    (q4) edge  node {$b$} (q5)
+    (q5) edge  node {$a$} (q8)
+    (q5) edge [loop right] node {$b$} ()
+    (q6) edge  node {$a$} (q9)
+    (q6) edge  node {$b$} (q7)
+    (q7) edge  node {$a$} (q10)
+    (q7) edge  node {$b$} (q8)
+    (q8) edge  node {$a$} (q11)
+    (q8) edge [loop right] node {$b$} ()
+    (q9) edge [loop below] node {$a$} ()
+    (q9) edge  node {$b$} (q10)
+    (q10) edge [loop below] node {$a$} ()
+    (q10) edge  node {$b$} (q11)
+    (q11) edge [loop right] node {$a,b$} ()
     ;
   \end{tikzpicture}
 \end{center}
 
+\newpage
 
+(c) $M_1$: even number of $a$'s ($e$ = even, $o$ = odd). $M_2$: one or two $b$'s ($q_3$ means three or more).
 
-
-(f)
 \begin{center}
   \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
+    \node[state,initial,accepting] (q0) at (0, 0) {$e$};
+    \node[state] (q1) at (2.5, 0) {$o$};
 
     \path[->]
+    (q0) edge [bend left=15] node {$a$} (q1)
+    (q0) edge [loop above] node {$b$} ()
+    (q1) edge [bend left=15] node {$a$} (q0)
+    (q1) edge [loop above] node {$b$} ()
     ;
   \end{tikzpicture}
 \end{center}
 
-
-
-
-(g)
 \begin{center}
   \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
+    \node[state,initial] (q0) at (0, 0) {$q_{0}$};
+    \node[state,accepting] (q1) at (2.2, 0) {$q_{1}$};
+    \node[state,accepting] (q2) at (4.4, 0) {$q_{2}$};
+    \node[state] (q3) at (6.6, 0) {$q_{3}$};
 
     \path[->]
+    (q0) edge  node {$b$} (q1)
+    (q0) edge [loop above] node {$a$} ()
+    (q1) edge  node {$b$} (q2)
+    (q1) edge [loop above] node {$a$} ()
+    (q2) edge  node {$b$} (q3)
+    (q2) edge [loop above] node {$a$} ()
+    (q3) edge [loop above] node {$a,b$} ()
     ;
   \end{tikzpicture}
 \end{center}
 
+$M$:
 
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$e,q_{0}$};
+    \node[state,accepting] (q1) at (2.8, 0) {$e,q_{1}$};
+    \node[state,accepting] (q2) at (5.6, 0) {$e,q_{2}$};
+    \node[state] (q3) at (8.4, 0) {$e,q_{3}$};
+    \node[state] (q4) at (0, -3.2) {$o,q_{0}$};
+    \node[state] (q5) at (2.8, -3.2) {$o,q_{1}$};
+    \node[state] (q6) at (5.6, -3.2) {$o,q_{2}$};
+    \node[state] (q7) at (8.4, -3.2) {$o,q_{3}$};
+
+    \path[->]
+    (q0) edge [bend left=15] node {$a$} (q4)
+    (q0) edge  node {$b$} (q1)
+    (q1) edge [bend left=15] node {$a$} (q5)
+    (q1) edge  node {$b$} (q2)
+    (q2) edge [bend left=15] node {$a$} (q6)
+    (q2) edge  node {$b$} (q3)
+    (q3) edge [bend left=15] node {$a$} (q7)
+    (q3) edge [loop above] node {$b$} ()
+    (q4) edge [bend left=15] node {$a$} (q0)
+    (q4) edge  node {$b$} (q5)
+    (q5) edge [bend left=15] node {$a$} (q1)
+    (q5) edge  node {$b$} (q6)
+    (q6) edge [bend left=15] node {$a$} (q2)
+    (q6) edge  node {$b$} (q7)
+    (q7) edge [bend left=15] node {$a$} (q3)
+    (q7) edge [loop below] node {$b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\newpage
+
+(e) $M_1$: starts with an $a$ ($s$ = start, $y$ = yes, $n$ = no). $M_2$: at most one $b$.
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$s$};
+    \node[state,accepting] (q1) at (2.5, 0) {$y$};
+    \node[state] (q2) at (5, 0) {$n$};
+
+    \path[->]
+    (q0) edge  node {$a$} (q1)
+    (q0) edge [bend right=30] node {$b$} (q2)
+    (q1) edge [loop above] node {$a,b$} ()
+    (q2) edge [loop above] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$q_{0}$};
+    \node[state,accepting] (q1) at (2.2, 0) {$q_{1}$};
+    \node[state] (q2) at (4.4, 0) {$q_{2}$};
+
+    \path[->]
+    (q0) edge  node {$b$} (q1)
+    (q0) edge [loop above] node {$a$} ()
+    (q1) edge  node {$b$} (q2)
+    (q1) edge [loop above] node {$a$} ()
+    (q2) edge [loop above] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+$M$ (the states $(s, q_1)$, $(s, q_2)$ are unreachable but are part of the construction):
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$s,q_{0}$};
+    \node[state] (q1) at (3, 0) {$s,q_{1}$};
+    \node[state] (q2) at (6, 0) {$s,q_{2}$};
+    \node[state,accepting] (q3) at (0, 2.6) {$y,q_{0}$};
+    \node[state,accepting] (q4) at (3, 2.6) {$y,q_{1}$};
+    \node[state] (q5) at (6, 2.6) {$y,q_{2}$};
+    \node[state] (q6) at (0, -2.6) {$n,q_{0}$};
+    \node[state] (q7) at (3, -2.6) {$n,q_{1}$};
+    \node[state] (q8) at (6, -2.6) {$n,q_{2}$};
+
+    \path[->]
+    (q0) edge  node {$a$} (q3)
+    (q0) edge  node {$b$} (q7)
+    (q1) edge  node {$a$} (q4)
+    (q1) edge  node {$b$} (q8)
+    (q2) edge  node {$a$} (q5)
+    (q2) edge  node {$b$} (q8)
+    (q3) edge [loop above] node {$a$} ()
+    (q3) edge  node {$b$} (q4)
+    (q4) edge [loop above] node {$a$} ()
+    (q4) edge  node {$b$} (q5)
+    (q5) edge [loop above] node {$a,b$} ()
+    (q6) edge [loop below] node {$a$} ()
+    (q6) edge  node {$b$} (q7)
+    (q7) edge [loop below] node {$a$} ()
+    (q7) edge  node {$b$} (q8)
+    (q8) edge [loop below] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\newpage
+
+(f) $M_1$: odd number of $a$'s. $M_2$: ends with $b$ ($y$ = last symbol is $b$).
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$e$};
+    \node[state,accepting] (q1) at (2.5, 0) {$o$};
+
+    \path[->]
+    (q0) edge [bend left=15] node {$a$} (q1)
+    (q0) edge [loop above] node {$b$} ()
+    (q1) edge [bend left=15] node {$a$} (q0)
+    (q1) edge [loop above] node {$b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$n$};
+    \node[state,accepting] (q1) at (2.5, 0) {$y$};
+
+    \path[->]
+    (q0) edge [loop above] node {$a$} ()
+    (q0) edge [bend left=15] node {$b$} (q1)
+    (q1) edge [bend left=15] node {$a$} (q0)
+    (q1) edge [loop above] node {$b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+$M$:
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$e,n$};
+    \node[state] (q1) at (3.5, 0) {$e,y$};
+    \node[state] (q2) at (0, -3) {$o,n$};
+    \node[state,accepting] (q3) at (3.5, -3) {$o,y$};
+
+    \path[->]
+    (q0) edge [bend left=15] node {$a$} (q2)
+    (q0) edge  node {$b$} (q1)
+    (q1) edge  node {$a$} (q2)
+    (q1) edge [loop above] node {$b$} ()
+    (q2) edge [bend left=15] node {$a$} (q0)
+    (q2) edge  node {$b$} (q3)
+    (q3) edge  node {$a$} (q0)
+    (q3) edge [loop below] node {$b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\newpage
+
+(g) $M_1$: even length ($E$/$O$ = even/odd length). $M_2$: odd number of $a$'s ($e$/$o$).
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$E$};
+    \node[state] (q1) at (2.5, 0) {$O$};
+
+    \path[->]
+    (q0) edge [bend left=15] node {$a,b$} (q1)
+    (q1) edge [bend left=15] node {$a,b$} (q0)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$e$};
+    \node[state,accepting] (q1) at (2.5, 0) {$o$};
+
+    \path[->]
+    (q0) edge [bend left=15] node {$a$} (q1)
+    (q0) edge [loop above] node {$b$} ()
+    (q1) edge [bend left=15] node {$a$} (q0)
+    (q1) edge [loop above] node {$b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+$M$:
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$E,e$};
+    \node[state,accepting] (q1) at (3.5, 0) {$E,o$};
+    \node[state] (q2) at (0, -3) {$O,e$};
+    \node[state] (q3) at (3.5, -3) {$O,o$};
+
+    \path[->]
+    (q0) edge [bend left=10] node {$a$} (q3)
+    (q0) edge [bend left=15] node {$b$} (q2)
+    (q1) edge [bend left=10] node {$a$} (q2)
+    (q1) edge [bend left=15] node {$b$} (q3)
+    (q2) edge [bend left=10] node {$a$} (q1)
+    (q2) edge [bend left=15] node {$b$} (q0)
+    (q3) edge [bend left=10] node {$a$} (q0)
+    (q3) edge [bend left=15] node {$b$} (q1)
+    ;
+  \end{tikzpicture}
+\end{center}

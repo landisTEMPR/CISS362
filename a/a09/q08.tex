@@ -8,3 +8,17 @@ $\#$ or strings of the form $0^n \# 0^{2n}$, i.e.,
 \[
 L(G) = L(0^* \# 0^* \# 0^*) \cup \{0^n \# 0^{2n} \mid n \geq 0\} 
 \]
+
+(b) Suppose $L(G)$ is regular. The language $0^*\#0^*$ is regular, and regular languages are
+closed under intersection, so
+\[
+L(G) \cap 0^*\#0^* = \{0^n\#0^{2n} \mid n \geq 0\}
+\]
+would be regular. (Strings derived from $TT$ have exactly two $\#$'s, so only the strings
+$0^n\#0^{2n}$ derived from $U$ survive the intersection.)
+We show $C = \{0^n\#0^{2n} \mid n \geq 0\}$ is not regular with the pumping lemma.
+Let $p$ be the pumping length of $C$ and $s = 0^p\#0^{2p} \in C$.
+If $s = xyz$ with $|xy| \leq p$ and $|y| \geq 1$, then $y = 0^k$ with $k \geq 1$, lying before
+the $\#$, and $xy^2z = 0^{p+k}\#0^{2p}$. Since $2(p + k) \neq 2p$, $xy^2z \notin C$, a
+contradiction. So $C$ is not regular, and therefore $L(G)$ is not regular.
+\qed

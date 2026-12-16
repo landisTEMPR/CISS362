@@ -1,0 +1,29 @@
+Let $P = (Q, \Sigma, \Gamma, \delta, q_0, F)$ be a PDA recognizing $A$ and
+$M = (R, \Sigma, \delta_M, r_0, F_M)$ a DFA recognizing $B$.
+
+\textsc{Idea.} On input $w$, the new PDA $P'$ first simulates $P$ on $w$. At some point (when the
+input is used up) it guesses the string $x \in B$ symbol by symbol without reading input:
+for each guessed symbol $c$ it makes a move of $P$ as if $P$ read $c$, and at the same time runs
+$M$ on $c$. It accepts if $P$ is in an accept state and $M$ is in an accept state, i.e., if
+$wx \in A$ for some $x \in B$.
+
+\textsc{Construction.} $P' = (Q', \Sigma, \Gamma, \delta', q_0, F')$ where
+\begin{tightlist}
+\li $Q' = Q \cup (Q \times R)$. States in $Q$: phase 1 (reading $w$). States $(q, r)$: phase 2
+(guessing $x$, with $M$ in state $r$).
+\li Phase 1: $\delta'(q, a, b) = \delta(q, a, b)$ for $a \in \Sigma_\ep$, and in addition
+$(\,(q, r_0), \ep) \in \delta'(q, \ep, \ep)$ (switch to phase 2 at any time).
+\li Phase 2 reads no input: for $c \in \Sigma$, if $(q', b') \in \delta(q, c, b)$, then
+$((q', \delta_M(r, c)), b') \in \delta'((q, r), \ep, b)$; and if $(q', b') \in \delta(q, \ep, b)$
+then $((q', r), b') \in \delta'((q, r), \ep, b)$.
+\li $F' = F \times F_M$.
+\end{tightlist}
+
+If $wx \in A$ with $x \in B$, then $P'$ can follow an accepting computation of $P$ on $wx$, using
+phase 1 for $w$ and phase 2 for $x$; at the end the $M$ component is $\delta_M^*(r_0, x) \in F_M$,
+so $P'$ accepts $w$.
+Conversely an accepting computation of $P'$ on $w$ reads $w$ in phase 1 and then guesses some
+string $x$ in phase 2; it corresponds to an accepting computation of $P$ on $wx$ with
+$\delta_M^*(r_0, x) \in F_M$, so $wx \in A$ and $x \in B$.
+Therefore $L(P') = A/B$ and $A/B$ is context-free.
+\qed

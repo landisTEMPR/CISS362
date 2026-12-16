@@ -1,0 +1,88 @@
+In each part I convert the DFA to a GNFA by adding a new start state $s$ with an
+$\ep$-transition to the old start state and a new accept state $t$ with $\ep$-transitions
+from the old accept states, and then remove the old states one at a time.
+When state $q_{rip}$ is removed, each pair $q_i, q_j$ gets the new label
+$R_1 R_2^* R_3 \cup R_4$ where $R_1 = \delta(q_i, q_{rip})$, $R_2 = \delta(q_{rip}, q_{rip})$,
+$R_3 = \delta(q_{rip}, q_j)$, $R_4 = \delta(q_i, q_j)$.
+
+(a) The DFA (start state 1, accept state 2):
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$1$};
+    \node[state,accepting] (q1) at (2.5, 0) {$2$};
+
+    \path[->]
+    (q0) edge [loop above] node {$a$} ()
+    (q0) edge [bend left=15] node {$b$} (q1)
+    (q1) edge [loop above] node {$a$} ()
+    (q1) edge [bend left=15] node {$b$} (q0)
+    ;
+  \end{tikzpicture}
+\end{center}
+GNFA: $s \xrightarrow{\ep} 1$, $1 \xrightarrow{a} 1$, $1 \xrightarrow{b} 2$,
+$2 \xrightarrow{a} 2$, $2 \xrightarrow{b} 1$, $2 \xrightarrow{\ep} t$.
+
+\textit{Remove state 1.} $R_2 = a$.
+\begin{tightlist}
+\li $s \to 2$: $\ep\, a^* b = a^*b$.
+\li $2 \to 2$: $b\, a^* b \cup a$.
+\end{tightlist}
+
+Now: $s \xrightarrow{a^*b} 2$, $2 \xrightarrow{a \cup ba^*b} 2$, $2 \xrightarrow{\ep} t$.
+
+\textit{Remove state 2.} $R_2 = a \cup ba^*b$.
+\begin{tightlist}
+\li $s \to t$: $a^*b(a \cup ba^*b)^*\ep$.
+\end{tightlist}
+
+Answer:
+\[
+a^*b(a \cup ba^*b)^*
+\]
+
+\newpage
+(b) The DFA (start state 1, accept states 1 and 3):
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$1$};
+    \node[state] (q1) at (2.5, 1.5) {$2$};
+    \node[state,accepting] (q2) at (5, 0) {$3$};
+
+    \path[->]
+    (q0) edge  node {$a,b$} (q1)
+    (q1) edge [loop above] node {$a$} ()
+    (q1) edge [bend left=15] node {$b$} (q2)
+    (q2) edge  node {$a$} (q0)
+    (q2) edge [bend left=15] node {$b$} (q1)
+    ;
+  \end{tikzpicture}
+\end{center}
+GNFA: $s \xrightarrow{\ep} 1$, $1 \xrightarrow{a \cup b} 2$, $2 \xrightarrow{a} 2$,
+$2 \xrightarrow{b} 3$, $3 \xrightarrow{a} 1$, $3 \xrightarrow{b} 2$,
+$1 \xrightarrow{\ep} t$, $3 \xrightarrow{\ep} t$.
+
+\textit{Remove state 1.} $R_2 = \emptyset$ (no self loop), so $R_2^* = \ep$.
+\begin{tightlist}
+\li $s \to 2$: $\ep(a \cup b) = a \cup b$.
+\li $s \to t$: $\ep\,\ep = \ep$.
+\li $3 \to 2$: $a(a \cup b) \cup b$.
+\li $3 \to t$: $a\,\ep \cup \ep = a \cup \ep$.
+\end{tightlist}
+
+\textit{Remove state 2.} $R_2 = a$.
+\begin{tightlist}
+\li $s \to 3$: $(a \cup b)a^*b$.
+\li $3 \to 3$: $(b \cup a(a \cup b))a^*b$.
+\end{tightlist}
+
+\textit{Remove state 3.} $R_2 = (b \cup a(a \cup b))a^*b$.
+\begin{tightlist}
+\li $s \to t$: $(a \cup b)a^*b\big((b \cup a(a \cup b))a^*b\big)^*(\ep \cup a) \cup \ep$.
+\end{tightlist}
+
+Answer:
+\[
+\ep \cup (a \cup b)a^*b\big((b \cup a(a \cup b))a^*b\big)^*(\ep \cup a)
+\]
+
+(Both answers were checked against the DFAs on all strings of length at most 10.)

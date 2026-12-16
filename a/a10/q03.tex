@@ -1,0 +1,45 @@
+Original grammar:
+$A \rightarrow BAB \mid B \mid \ep$, \ $B \rightarrow 00 \mid \ep$.
+
+\textit{Step 1. New start variable.}
+\[
+S_0 \rightarrow A, \quad A \rightarrow BAB \mid B \mid \ep, \quad B \rightarrow 00 \mid \ep
+\]
+
+\textit{Step 2. Remove $\ep$-rules.}
+Remove $B \rightarrow \ep$: from $A \rightarrow BAB$ we add $AB$, $BA$, $A$; from $A \rightarrow B$ we add
+$A \rightarrow \ep$ (already there).
+\[
+S_0 \rightarrow A, \quad A \rightarrow BAB \mid AB \mid BA \mid A \mid B \mid \ep, \quad B \rightarrow 00
+\]
+Remove $A \rightarrow \ep$: from $S_0 \rightarrow A$ add $S_0 \rightarrow \ep$; from $BAB$ add $BB$;
+from $AB$ and $BA$ add $B$ (already there); $A \rightarrow A$ gives nothing new.
+\[
+S_0 \rightarrow A \mid \ep, \quad A \rightarrow BAB \mid BB \mid AB \mid BA \mid A \mid B, \quad B \rightarrow 00
+\]
+
+\textit{Step 3. Remove unit rules.}
+Remove $A \rightarrow A$ (trivial). Remove $A \rightarrow B$: add $A \rightarrow 00$.
+Remove $S_0 \rightarrow A$: add all rules of $A$ to $S_0$.
+\[
+\begin{cases}
+S_0 \rightarrow BAB \mid BB \mid AB \mid BA \mid 00 \mid \ep \\
+A \rightarrow BAB \mid BB \mid AB \mid BA \mid 00 \\
+B \rightarrow 00
+\end{cases}
+\]
+
+\textit{Step 4. Convert to the proper form.}
+Introduce $U \rightarrow 0$ and replace $00$ by $UU$; replace $BAB$ by $BA_1$ with $A_1 \rightarrow AB$.
+The grammar in Chomsky normal form is
+\[
+\begin{cases}
+S_0 \rightarrow BA_1 \mid BB \mid AB \mid BA \mid UU \mid \ep \\
+A \rightarrow BA_1 \mid BB \mid AB \mid BA \mid UU \\
+A_1 \rightarrow AB \\
+B \rightarrow UU \\
+U \rightarrow 0
+\end{cases}
+\]
+(Both grammars generate $\{0^{2k} \mid k \geq 0\}$; this was checked by generating all strings of
+length at most 12 from each grammar.)

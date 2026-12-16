@@ -1,0 +1,115 @@
+Notation: an edge labeled $a, b \rightarrow c$ means: read $a$ from the input, pop $b$ and
+push $c$ (any of them may be $\ep$). $\Sigma = \{0, 1\}$. Every PDA was checked by simulation on all
+strings of length at most 8.
+
+(a) $\{w \mid w \text{ contains at least three 1s}\}$. This language is regular, so the PDA
+is just a DFA that never uses its stack: $q_i$ means $i$ 1s have been read ($q_3$: three or more).
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (3, 0) {$q_1$};
+    \node[state] (q2) at (6, 0) {$q_2$};
+    \node[state,accepting] (q3) at (9, 0) {$q_3$};
+
+    \path[->]
+    (q0) edge [loop above] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\end{tabular}} ()
+    (q0) edge  node {\begin{tabular}{c}$1, \ep \rightarrow \ep$\end{tabular}} (q1)
+    (q1) edge [loop above] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\end{tabular}} ()
+    (q1) edge  node {\begin{tabular}{c}$1, \ep \rightarrow \ep$\end{tabular}} (q2)
+    (q2) edge [loop above] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\end{tabular}} ()
+    (q2) edge  node {\begin{tabular}{c}$1, \ep \rightarrow \ep$\end{tabular}} (q3)
+    (q3) edge [loop above] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\\$1, \ep \rightarrow \ep$\end{tabular}} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(b) $\{w \mid w \text{ starts and ends with the same symbol}\}$. Again no stack is needed.
+The PDA remembers the first symbol in its state ($q_1$ for 0, $q_2$ for 1), reads anything, and
+nondeterministically guesses that the current symbol is the last one; it may only move to the
+accept state $q_3$ on a symbol equal to the first one. A one-symbol string goes directly from
+$q_0$ to $q_3$.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (3.5, 2) {$q_1$};
+    \node[state] (q2) at (3.5, -2) {$q_2$};
+    \node[state,accepting] (q3) at (7, 0) {$q_3$};
+
+    \path[->]
+    (q0) edge  node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\end{tabular}} (q1)
+    (q1) edge [loop above] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\\$1, \ep \rightarrow \ep$\end{tabular}} ()
+    (q1) edge  node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\end{tabular}} (q3)
+    (q0) edge [bend left=10] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\\$1, \ep \rightarrow \ep$\end{tabular}} (q3)
+    (q0) edge  node {\begin{tabular}{c}$1, \ep \rightarrow \ep$\end{tabular}} (q2)
+    (q2) edge [loop below] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\\$1, \ep \rightarrow \ep$\end{tabular}} ()
+    (q2) edge  node {\begin{tabular}{c}$1, \ep \rightarrow \ep$\end{tabular}} (q3)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(c) $\{w \mid \text{the length of $w$ is odd}\}$. The PDA alternates between $q_e$ (even
+number of symbols read) and $q_o$ (odd), ignoring the stack.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_e$};
+    \node[state,accepting] (q1) at (3.5, 0) {$q_o$};
+
+    \path[->]
+    (q0) edge [bend left=25] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\\$1, \ep \rightarrow \ep$\end{tabular}} (q1)
+    (q1) edge [bend left=25] node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\\$1, \ep \rightarrow \ep$\end{tabular}} (q0)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(d) $\{w \mid \text{$w$ has odd length and its middle symbol is a 0}\}$.
+Push $\$$ to mark the bottom of the stack. In $q_1$ read symbols, pushing an $x$ for each.
+Nondeterministically guess that the current symbol is the middle one: this is only allowed on a
+$0$, and moves to $q_2$. In $q_2$ read symbols, popping one $x$ for each. When $\$$ is on top,
+the two halves have equal length and the PDA moves to the accept state $q_3$.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (3.2, 0) {$q_1$};
+    \node[state] (q2) at (6.4, 0) {$q_2$};
+    \node[state,accepting] (q3) at (9.6, 0) {$q_3$};
+
+    \path[->]
+    (q0) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow \$$\end{tabular}} (q1)
+    (q1) edge [loop above] node {\begin{tabular}{c}$0, \ep \rightarrow x$\\$1, \ep \rightarrow x$\end{tabular}} ()
+    (q1) edge  node {\begin{tabular}{c}$0, \ep \rightarrow \ep$\end{tabular}} (q2)
+    (q2) edge [loop above] node {\begin{tabular}{c}$0, x \rightarrow \ep$\\$1, x \rightarrow \ep$\end{tabular}} ()
+    (q2) edge  node {\begin{tabular}{c}$\ep, \$ \rightarrow \ep$\end{tabular}} (q3)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(e) $\{w \mid w = w^R\}$. Push $\$$, then push the symbols of the first half.
+Nondeterministically guess the middle: either the length is even (move to $q_2$ on $\ep$) or the
+middle symbol is skipped (move to $q_2$ reading a 0 or a 1). In $q_2$ every symbol read must
+match the symbol on top of the stack, which is popped. Accept when the stack is back to $\$$.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (3.2, 0) {$q_1$};
+    \node[state] (q2) at (6.4, 0) {$q_2$};
+    \node[state,accepting] (q3) at (9.6, 0) {$q_3$};
+
+    \path[->]
+    (q0) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow \$$\end{tabular}} (q1)
+    (q1) edge [loop above] node {\begin{tabular}{c}$0, \ep \rightarrow 0$\\$1, \ep \rightarrow 1$\end{tabular}} ()
+    (q1) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow \ep$\\$0, \ep \rightarrow \ep$\\$1, \ep \rightarrow \ep$\end{tabular}} (q2)
+    (q2) edge [loop above] node {\begin{tabular}{c}$0, 0 \rightarrow \ep$\\$1, 1 \rightarrow \ep$\end{tabular}} ()
+    (q2) edge  node {\begin{tabular}{c}$\ep, \$ \rightarrow \ep$\end{tabular}} (q3)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(f) The empty set: a PDA with no accept state.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+
+    \path[->]
+    ;
+  \end{tikzpicture}
+\end{center}

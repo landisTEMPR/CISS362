@@ -1,0 +1,16 @@
+Suppose $Y$ is regular and let $p$ be its pumping length. Let
+\[
+s = 1^p \# 1^{p+1} \# 1^{p+2} \# \cdots \# 1^{2p}
+\]
+The blocks $1^p, 1^{p+1}, \ldots, 1^{2p}$ are pairwise different, so $s \in Y$, and
+$|s| \geq p$.
+Let $s = xyz$ with $|xy| \leq p$ and $|y| \geq 1$.
+Since the first $p$ symbols of $s$ are 1s, $y = 1^k$ with $1 \leq k \leq p$, inside the first
+block. Then
+\[
+xy^2z = 1^{p+k} \# 1^{p+1} \# \cdots \# 1^{2p}
+\]
+Since $p + 1 \leq p + k \leq 2p$, the first block $1^{p+k}$ equals one of the other blocks.
+So $xy^2z \notin Y$, contradicting the pumping lemma.
+Therefore $Y$ is not regular.
+\qed

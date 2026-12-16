@@ -1,1 +1,38 @@
+We use strong induction on $n \geq 1$.
 
+\textsc{Base case $n = 1$.}
+$1$ is the product of the empty collection of primes $()$, by definition.
+So $P(1)$ holds.
+
+\textsc{Inductive step.}
+Let $n \geq 1$ and assume $P(1), P(2), \ldots, P(n)$ all hold.
+We prove $P(n + 1)$. Note $n + 1 \geq 2$.
+There are two cases.
+
+\textsc{Case 1: $n + 1$ is prime.}
+Then $n + 1$ is the product of the collection $(n+1)$ consisting of one prime.
+So $P(n+1)$ holds.
+
+\textsc{Case 2: $n + 1$ is not prime.}
+Since $n + 1 \geq 2$ is not prime, $n + 1$ has a divisor $a$ with
+$1 < a < n + 1$.
+Write $n + 1 = ab$. Then $b = (n+1)/a$ satisfies $1 < b < n + 1$ as well.
+So $2 \leq a, b \leq n$, and by the induction hypothesis
+$P(a)$ and $P(b)$ hold:
+\[
+a = p_1 p_2 \cdots p_k, \,\,\, b = q_1 q_2 \cdots q_\ell
+\]
+where the $p_i$'s and $q_j$'s are primes.
+Then
+\[
+n + 1 = ab = p_1 \cdots p_k \, q_1 \cdots q_\ell
+\]
+is a product of primes (sorting these primes in ascending order gives the
+ordered collection). So $P(n+1)$ holds.
+
+In both cases $P(n+1)$ holds.
+By strong induction, $P(n)$ holds for all $n \geq 1$.
+\qed
+
+(Euclid's lemma is not needed for existence; it is needed for
+uniqueness.)

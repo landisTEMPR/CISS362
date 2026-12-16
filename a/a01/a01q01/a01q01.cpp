@@ -49,7 +49,10 @@ void sort(std::vector<int>& vec, size_t k)
     size_t max_idx = max(vec, curr_size); 
     if (max_idx != curr_size - 1)
     {
-      flip(vec, max_idx);
+      if (max_idx != 0)
+      {
+        flip(vec, max_idx);
+      }
       flip(vec, curr_size - 1);
     }
   }

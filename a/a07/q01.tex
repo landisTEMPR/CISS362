@@ -1,0 +1,38 @@
+Each symbol is a column $\left[\begin{smallmatrix}a\\b\\c\end{smallmatrix}\right]$.
+By Problem 1.31 the regular languages are closed under reversal, so it suffices to show
+that $B^R$ is regular (then $B = (B^R)^R$ is regular).
+
+A string in $B^R$ lists the columns starting from the \textit{least} significant bit, which
+is exactly the order in which we add binary numbers by hand.
+The DFA remembers the carry: state $c_k$ means the carry into the current column is $k$.
+On column $\left[\begin{smallmatrix}a\\b\\c\end{smallmatrix}\right]$ in state $c_k$, let
+$s = a + b + k$. If $s \bmod 2 = c$, the bottom bit is correct and the machine moves to
+$c_{\lfloor s/2 \rfloor}$; otherwise it moves to the dead state $d$.
+At the end the carry must be $0$ (otherwise the sum would need one more bit),
+so $c_0$ is the only accept state.
+\begin{tightlist}
+\li $c_0$: columns $\left[\begin{smallmatrix}0\\0\\0\end{smallmatrix}\right],
+\left[\begin{smallmatrix}0\\1\\1\end{smallmatrix}\right],
+\left[\begin{smallmatrix}1\\0\\1\end{smallmatrix}\right]$ stay in $c_0$;
+$\left[\begin{smallmatrix}1\\1\\0\end{smallmatrix}\right]$ goes to $c_1$; the rest go to $d$.
+\li $c_1$: $\left[\begin{smallmatrix}0\\0\\1\end{smallmatrix}\right]$ goes to $c_0$;
+$\left[\begin{smallmatrix}0\\1\\0\end{smallmatrix}\right],
+\left[\begin{smallmatrix}1\\0\\0\end{smallmatrix}\right],
+\left[\begin{smallmatrix}1\\1\\1\end{smallmatrix}\right]$ stay in $c_1$; the rest go to $d$.
+\end{tightlist}
+
+(Missing transitions go to a dead state $d$, which is not drawn.)
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$c_0$};
+    \node[state] (q1) at (4.5, 0) {$c_1$};
+
+    \path[->]
+    (q0) edge [loop above] node {$\left[\begin{smallmatrix}0\\0\\0\end{smallmatrix}\right],\left[\begin{smallmatrix}0\\1\\1\end{smallmatrix}\right],\left[\begin{smallmatrix}1\\0\\1\end{smallmatrix}\right]$} ()
+    (q0) edge [bend left=20] node {$\left[\begin{smallmatrix}1\\1\\0\end{smallmatrix}\right]$} (q1)
+    (q1) edge [bend left=20] node {$\left[\begin{smallmatrix}0\\0\\1\end{smallmatrix}\right]$} (q0)
+    (q1) edge [loop above] node {$\left[\begin{smallmatrix}0\\1\\0\end{smallmatrix}\right],\left[\begin{smallmatrix}1\\0\\0\end{smallmatrix}\right],\left[\begin{smallmatrix}1\\1\\1\end{smallmatrix}\right]$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+Therefore $B^R$ is regular, and by Problem 1.31, $B = (B^R)^R$ is regular.

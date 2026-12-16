@@ -1,4 +1,34 @@
+(a) \textsc{2-PDAs are more powerful than 1-PDAs.}
+Every 1-PDA is a 2-PDA that never uses its second stack, so 2-PDAs recognize every context-free
+language. To show they recognize more, consider
+$A = \{a^nb^nc^n \mid n \geq 0\}$, which is not context-free (Example 2.36), so no 1-PDA recognizes it.
+A 2-PDA for $A$: read the $a$'s, pushing an $a$ onto stack 1 for each; read the $b$'s, popping an
+$a$ from stack 1 and pushing a $b$ onto stack 2 for each; read the $c$'s, popping a $b$ from stack 2
+for each. Accept iff the input has the form $a^*b^*c^*$ and both stacks become empty exactly at
+the end (using bottom markers $\$$ to test emptiness).
+So 2-PDAs recognize a language that no 1-PDA recognizes.
 
-(a)
+In fact 2-PDAs are equivalent to Turing machines:
+\begin{tightlist}
+\li A 2-PDA can simulate a TM. First read the whole input and push it onto stack 1, then move
+it to stack 2 so that the first input symbol is on top of stack 2. Now stack 2 holds the tape
+from the head position to the right (top = symbol under the head), and stack 1 holds the tape to
+the left of the head (top = the cell just left of the head). A TM move \lq\lq write $b$, move
+right'' is: pop the head symbol from stack 2 and push $b$ on stack 1. \lq\lq Write $b$, move left'' is:
+pop the head symbol from stack 2, push $b$ on stack 2, then pop the top of stack 1 and push it on
+stack 2. If stack 2 becomes empty (the head moves onto blank cells) push a blank.
+The finite control of the 2-PDA holds the TM state.
+\li A TM can simulate a 2-PDA (or any $k$-PDA) by keeping the stacks on its tape, e.g., on
+separate tracks or separated by $\#$'s, or with a multitape TM using one tape per stack
+(Theorem 3.13).
+\end{tightlist}
 
-(b)
+So 2-PDAs recognize exactly the Turing-recognizable languages, which strictly contain the
+context-free languages.
+
+(b) \textsc{3-PDAs are not more powerful than 2-PDAs.}
+A 3-PDA can be simulated by a Turing machine (keep the three stacks on three tapes of a multitape
+TM, which is equivalent to a single tape TM), and by (a) a Turing machine can be simulated by a
+2-PDA. Hence every language recognized by a 3-PDA is recognized by a 2-PDA.
+Conversely a 2-PDA is a 3-PDA that ignores its third stack. So 3-PDAs and 2-PDAs are equally
+powerful (both are equivalent to Turing machines).

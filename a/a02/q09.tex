@@ -1,0 +1,30 @@
+We prove $P(n)$ for all $n \geq 0$ by induction on $n$.
+
+\textsc{Base case $n = 0$.}
+A graph with no nodes has no edges, and $0 \leq 0 \cdot 1 / 2 = 0$.
+So $P(0)$ holds.
+
+\textsc{Inductive step.}
+Let $n \geq 0$ and assume $P(n)$.
+Let $G$ be an undirected simple graph with $n + 1$ nodes.
+Pick any node $v$ of $G$ and let $G'$ be the graph obtained from $G$ by removing
+$v$ and all the edges attached to $v$.
+$G'$ is an undirected simple graph with $n$ nodes,
+so by $P(n)$, $G'$ has at most $n(n+1)/2$ edges.
+
+Since $G$ is simple, $v$ has no loop edge and at most one edge to each of the
+other $n$ nodes. So at most $n$ edges were removed.
+Therefore the number of edges of $G$ is at most
+\[
+\frac{n(n+1)}{2} + n
+\leq \frac{n(n+1)}{2} + (n + 1)
+= \frac{n(n+1) + 2(n+1)}{2}
+= \frac{(n+1)(n+2)}{2}
+\]
+So $P(n+1)$ holds.
+
+By induction, $P(n)$ holds for all $n \geq 0$.
+\qed
+
+(The same argument with base case $n = 1$ and bound $n(n-1)/2$ gives the
+sharper, exact bound $n(n-1)/2$.)

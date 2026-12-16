@@ -1,7 +1,60 @@
 
-(a)
+(a) Informal description.
+To accept $w^R$ we run $M$ \lq\lq backwards''.
+Reverse every arrow of $M$, make the old start state $q_0$ the only accept state, and start
+in the old accept states. Since $F$ may contain several states, add a new start state with
+$\ep$-transitions to every state of $F$.
+This gives an NFA that accepts $w$ iff there is a path in $M$ from $q_0$ to a state in $F$
+labeled $w^R$, i.e., iff $w^R \in L$.
+(Reversing arrows makes the machine nondeterministic: a state may have several incoming
+arrows with the same label, or none.)
+Finally convert this NFA to a DFA with the subset construction.
+Doing both steps at once: the DFA keeps track of the \textit{set} of states of $M$ from which
+the reverse of the input read so far leads into $F$.
 
-(b)
+(b) Formal description.
+Define
+\[
+M^R = (\Sigma, \; P(Q), \; F, \; F^R, \; \delta^R)
+\]
+where
+\begin{tightlist}
+\li the states are the subsets of $Q$,
+\li the start state is the set $F$,
+\li the accept states are $F^R = \{ S \subseteq Q \mid q_0 \in S \}$,
+\li $\delta^R(S, a) = \{ q \in Q \mid \delta(q, a) \in S \}$ for $S \subseteq Q$ and $a \in \Sigma$.
+\end{tightlist}
 
-(c)
+$M^R$ is a DFA since $\delta^R$ is a function $P(Q) \times \Sigma \rightarrow P(Q)$.
 
+(c) Proof that $L(M^R) = L^R$.
+
+\textsc{Claim.} For every $S \subseteq Q$ and $w \in \Sigma^*$,
+\[
+(\delta^R)^*(S, w) = \{ q \in Q \mid \delta^*(q, w^R) \in S \}
+\]
+Proof by induction on $|w|$.
+If $w = \ep$: $(\delta^R)^*(S, \ep) = S = \{ q \mid \delta^*(q, \ep) \in S \}$.
+Now assume the claim for $w$ (and all $S$), and let $a \in \Sigma$.
+Using $(wa)^R = a w^R$ and $\delta^*(q, a w^R) = \delta^*(\delta(q, a), w^R)$:
+\begin{align*}
+(\delta^R)^*(S, wa)
+&= \delta^R\big((\delta^R)^*(S, w), a\big) \\
+&= \{ q \mid \delta(q, a) \in (\delta^R)^*(S, w) \} && \text{(definition of $\delta^R$)} \\
+&= \{ q \mid \delta^*(\delta(q, a), w^R) \in S \} && \text{(induction hypothesis)} \\
+&= \{ q \mid \delta^*(q, a w^R) \in S \} \\
+&= \{ q \mid \delta^*(q, (wa)^R) \in S \}
+\end{align*}
+which proves the claim.
+
+Therefore, for $w \in \Sigma^*$,
+\begin{align*}
+w \in L(M^R)
+&\iff (\delta^R)^*(F, w) \in F^R \\
+&\iff q_0 \in (\delta^R)^*(F, w) \\
+&\iff \delta^*(q_0, w^R) \in F && \text{(claim with $S = F$)} \\
+&\iff w^R \in L \\
+&\iff w \in L^R
+\end{align*}
+So $L(M^R) = L^R$. In particular, the class of regular languages is closed under reversal.
+\qed

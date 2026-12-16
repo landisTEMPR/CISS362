@@ -1,0 +1,54 @@
+Following the proof of Theorem 1.47, the start state is the start state of $N_1$, every accept state of $N_1$ gets an $\ep$-transition to the start state of $N_2$ (and is no longer accepting), and the accept states are those of $N_2$. Dead states are omitted as in Q1.
+
+(a) 1.6g $\{w \mid w$ has length at most 5$\}$ (states $g_i$) concatenated with 1.6i $\{w \mid$ every odd position of $w$ is a 1$\}$ (states $i_j$). Every $g_k$ has an $\ep$-transition to $i_0$:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$g_{0}$};
+    \node[state] (q1) at (1.6, 0) {$g_{1}$};
+    \node[state] (q2) at (3.2, 0) {$g_{2}$};
+    \node[state] (q3) at (4.8, 0) {$g_{3}$};
+    \node[state] (q4) at (6.4, 0) {$g_{4}$};
+    \node[state] (q5) at (8, 0) {$g_{5}$};
+    \node[state,accepting] (q6) at (3.2, -3) {$i_{0}$};
+    \node[state,accepting] (q7) at (5.4, -3) {$i_{1}$};
+
+    \path[->]
+    (q0) edge  node {$0,1$} (q1)
+    (q1) edge  node {$0,1$} (q2)
+    (q2) edge  node {$0,1$} (q3)
+    (q3) edge  node {$0,1$} (q4)
+    (q4) edge  node {$0,1$} (q5)
+    (q6) edge [bend left=15] node {$1$} (q7)
+    (q7) edge [bend left=15] node {$0,1$} (q6)
+    (q0) edge  node {$\ep$} (q6)
+    (q1) edge  node {$\ep$} (q6)
+    (q2) edge  node {$\ep$} (q6)
+    (q3) edge  node {$\ep$} (q6)
+    (q4) edge  node {$\ep$} (q6)
+    (q5) edge  node {$\ep$} (q6)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(b) 1.6b (at least three 1s, states $b_i$) concatenated with 1.6m (the empty set, state $m_0$, which has no accept state). The resulting NFA has no accept states, so it recognizes $\emptyset$, as it should:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$b_{0}$};
+    \node[state] (q1) at (2, 0) {$b_{1}$};
+    \node[state] (q2) at (4, 0) {$b_{2}$};
+    \node[state] (q3) at (6, 0) {$b_{3}$};
+    \node[state] (q4) at (8, 0) {$m_{0}$};
+
+    \path[->]
+    (q0) edge [loop above] node {$0$} ()
+    (q0) edge  node {$1$} (q1)
+    (q1) edge [loop above] node {$0$} ()
+    (q1) edge  node {$1$} (q2)
+    (q2) edge [loop above] node {$0$} ()
+    (q2) edge  node {$1$} (q3)
+    (q3) edge [loop above] node {$0,1$} ()
+    (q4) edge [loop above] node {$0,1$} ()
+    (q3) edge  node {$\ep$} (q4)
+    ;
+  \end{tikzpicture}
+\end{center}

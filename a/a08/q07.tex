@@ -1,7 +1,24 @@
+(a) \textsc{Claim.} $B = 1(0 \cup 1)^*1(0 \cup 1)^*$, i.e., $B$ is the set of strings that
+start with 1 and contain at least one more 1.
 
-(a)
+If $w \in B$ then $w = 1^ky$ with $k \geq 1$ and $y$ containing at least $k \geq 1$ 1s, so
+$w$ starts with 1 and has another 1 after the first symbol.
+Conversely, if $w = 1y$ where $y$ contains at least one 1, then $w = 1^ky$ with $k = 1$ and
+$y$ has at least $1 = k$ 1s, so $w \in B$.
+Hence $B$ is described by a regular expression and is regular.
 
-(b)
-
-(c)
-
+(b) Suppose $C$ is regular and let $p$ be its pumping length. Let
+\[
+s = 1^p\,0\,1^p
+\]
+$s \in C$: take $k = p$ and $y = 01^p$, which contains $p \leq k$ 1s. $|s| \geq p$.
+Let $s = xyz$ with $|xy| \leq p$, $|y| \geq 1$; then $y = 1^j$ with $1 \leq j \leq p$.
+Pump down: $xy^0z = 1^{p - j}01^p$.
+If $p - j = 0$, the string starts with $0$ and is not in $C$ (every string in $C$ starts with
+$1$).
+Otherwise suppose $1^{p-j}01^p = 1^k y'$ with $k \geq 1$ and $y'$ containing at most $k$ 1s.
+Since the string starts with exactly $p - j$ 1s, $k \leq p - j$, and $y'$ contains
+$(p - j - k) + p$ 1s. So $(p - j - k) + p \leq k$, i.e., $2p - j \leq 2k \leq 2(p - j)$,
+which gives $j \leq 0$, a contradiction.
+So $xy^0z \notin C$, contradicting the pumping lemma. Therefore $C$ is not regular.
+\qed

@@ -1,1 +1,23 @@
+Let $A$ and $B$ be regular, with DFAs $M_A = (Q_A, \Sigma, \delta_A, q_A, F_A)$ and
+$M_B = (Q_B, \Sigma, \delta_B, q_B, F_B)$.
+The idea: run $M_A$ on the odd positions and $M_B$ on the even positions, alternating.
+Define the DFA $M = (Q, \Sigma, \delta, q_0, F)$ where
+\begin{tightlist}
+\li $Q = Q_A \times Q_B \times \{0, 1\}$; the last component says whose turn it is
+($0$: the next symbol belongs to $A$, $1$: to $B$),
+\li $\delta((p, q, 0), c) = (\delta_A(p, c), q, 1)$ and
+$\delta((p, q, 1), c) = (p, \delta_B(q, c), 0)$,
+\li $q_0 = (q_A, q_B, 0)$,
+\li $F = F_A \times F_B \times \{0\}$.
+\end{tightlist}
 
+After reading $w = c_1 c_2 \cdots c_m$, by induction on $m$ the state of $M$ is
+\[
+(\delta_A^*(q_A, c_1c_3c_5\cdots), \; \delta_B^*(q_B, c_2c_4c_6\cdots), \; m \bmod 2)
+\]
+So $M$ accepts $w$ iff $m$ is even, say $m = 2k$ and $w = a_1b_1\cdots a_kb_k$,
+with $a_1\cdots a_k \in A$ and $b_1 \cdots b_k \in B$, i.e., iff $w$ is in the perfect shuffle of
+$A$ and $B$. Hence the perfect shuffle of $A$ and $B$ is regular.
+\qed
+
+(The construction was tested on sample DFAs against the definition on all short strings.)

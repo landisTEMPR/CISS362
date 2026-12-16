@@ -1,0 +1,22 @@
+The grammar of Exercise 2.3:
+$R \rightarrow XRX \mid S$, \ $S \rightarrow aTb \mid bTa$, \
+$T \rightarrow XTX \mid X \mid \ep$, \ $X \rightarrow a \mid b$.
+
+The construction of Theorem 2.20 (same as in Q1): push $\$R$, then in $q_{\text{loop}}$ either expand
+the variable on top of the stack using one of its rules or match the terminal on top with the input;
+accept when $\$$ is back on top.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_{\text{start}}$};
+    \node[state] (q1) at (4, 0) {$q_{\text{loop}}$};
+    \node[state,accepting] (q2) at (8, 0) {$q_{\text{accept}}$};
+
+    \path[->]
+    (q0) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow R\$$\end{tabular}} (q1)
+    (q1) edge [loop above] node {\begin{tabular}{c}$\ep, R \rightarrow XRX$\\$\ep, R \rightarrow S$\\$\ep, S \rightarrow aTb$\\$\ep, S \rightarrow bTa$\\$\ep, T \rightarrow XTX$\\$\ep, T \rightarrow X$\\$\ep, T \rightarrow \ep$\\$\ep, X \rightarrow a$\\$\ep, X \rightarrow b$\\$a, a \rightarrow \ep$\\$b, b \rightarrow \ep$\end{tabular}} ()
+    (q1) edge  node {\begin{tabular}{c}$\ep, \$ \rightarrow \ep$\end{tabular}} (q2)
+    ;
+  \end{tikzpicture}
+\end{center}
+(The PDA was checked by simulation against the language of the grammar on all strings over
+$\{a, b\}$ of length at most 7.)

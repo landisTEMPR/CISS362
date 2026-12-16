@@ -1,0 +1,26 @@
+We show that $E$ is \textbf{not} regular using the pumping lemma.
+
+Suppose $E$ is regular and let $p$ be its pumping length.
+Let
+\[
+s =
+\left[\begin{smallmatrix}1\\0\end{smallmatrix}\right]^p
+\left[\begin{smallmatrix}0\\1\end{smallmatrix}\right]^p
+\]
+The top row of $s$ is $1^p0^p$ and the bottom row is $0^p1^p = (1^p0^p)^R$, so $s \in E$,
+and $|s| = 2p \geq p$.
+By the pumping lemma $s = xyz$ with $|xy| \leq p$, $|y| \geq 1$ and $xy^iz \in E$ for all
+$i \geq 0$.
+Since $|xy| \leq p$, $y$ consists only of columns
+$\left[\begin{smallmatrix}1\\0\end{smallmatrix}\right]$, say
+$y = \left[\begin{smallmatrix}1\\0\end{smallmatrix}\right]^k$ with $k \geq 1$.
+Then
+\[
+xy^2z =
+\left[\begin{smallmatrix}1\\0\end{smallmatrix}\right]^{p+k}
+\left[\begin{smallmatrix}0\\1\end{smallmatrix}\right]^p
+\]
+has top row $1^{p+k}0^p$, whose reverse is $0^p1^{p+k}$, but the bottom row is
+$0^{p+k}1^p \neq 0^p1^{p+k}$ (they differ in position $p+1$).
+So $xy^2z \notin E$, a contradiction. Therefore $E$ is not regular.
+\qed

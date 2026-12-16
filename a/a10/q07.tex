@@ -1,0 +1,38 @@
+\textsc{Sipser 2.21.} Strings over $\{a, b\}$ with twice as many $a$'s as $b$'s:
+\[
+S \rightarrow aSaSbS \mid aSbSaS \mid bSaSaS \mid \ep
+\]
+Each rule adds two $a$'s and one $b$, so every generated string has twice as many $a$'s as $b$'s.
+(Conversely every such string can be split according to its first symbol and the points where the
+running value $\#a - 2\#b$ returns to $0$; this was also checked by generating all strings of length
+at most 9 and comparing with the definition.)
+
+\bigskip
+\textsc{Sipser 2.30} (listed as Q7 on page 1).
+
+(a) $\{0^n1^n0^n1^n \mid n \geq 0\}$. Suppose it is context-free with pumping length $p$, and let
+$s = 0^p1^p0^p1^p = uvxyz$ with $|vxy| \leq p$, $|vy| \geq 1$.
+If $v$ or $y$ contains two different symbols, $uv^2xy^2z$ is not of the form $0^*1^*0^*1^*$
+and is not in the language.
+Otherwise $v$ and $y$ each lie inside one block, and since $|vxy| \leq p$ they lie in at most two
+adjacent blocks. Pumping to $uv^2xy^2z$ increases the length of those (one or two) blocks but not
+of the other blocks, so the four blocks no longer all have the same length (some block still has
+length $p$ and some block is longer). Contradiction.
+
+(b), (c) Solutions in the textbook.
+
+(d) $\{t_1\#t_2\#\cdots\#t_k \mid k \geq 2, t_i \in \{a,b\}^*, t_i = t_j \text{ for some } i \neq j\}$.
+Suppose it is context-free with pumping length $p$ and let
+$s = a^pb^p\#a^pb^p = uvxyz$, $|vxy| \leq p$, $|vy| \geq 1$.
+\begin{tightlist}
+\li If $v$ or $y$ contains $\#$, then $uxz$ has no $\#$ ($k = 1$), not in the language.
+\li If $vxy$ lies inside the first $a^pb^p$, then in $uv^2xy^2z$ the first block is longer than
+the second; since $k = 2$, the only pair is $t_1, t_2$ and $t_1 \neq t_2$.
+Same if $vxy$ lies inside the second block.
+\li Otherwise $vxy$ straddles the $\#$ with $v$ in the $b^p$ before $\#$ and $y$ in the $a^p$
+after $\#$. In $uxz$, either $|v| > 0$ and $t_1$ has fewer than $p$ $b$'s while $t_2$ has $p$
+$b$'s, or $|v| = 0$, $|y| > 0$ and $t_2$ has fewer $a$'s than $t_1$. Either way $t_1 \neq t_2$.
+\end{tightlist}
+
+In all cases pumping leaves the language, a contradiction.
+\qed

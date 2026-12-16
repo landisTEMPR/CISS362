@@ -1,0 +1,39 @@
+\textsc{Sipser 2.22.} $C = \{x\#y \mid x, y \in \{0,1\}^*, x \neq y\}$.
+
+$x \neq y$ iff $|x| \neq |y|$, or $|x| = |y|$ and the strings differ at some position.
+More generally (and this is the key observation) $x \neq y$ iff $|x| \neq |y|$ or there are
+$i$ with $x_i \neq y_i$; in the second case $x = u\,c\,v$ and $y = u'\,d\,v'$ with $|u| = |u'|$,
+$c \neq d$ and $v, v'$ arbitrary. The grammar does not need $|v| = |v'|$, which is what makes the
+language context-free: it pairs the symbols of $u$ with the symbols of $u'$ around the middle.
+\[
+\begin{cases}
+S \rightarrow D \mid P\,1\,W \mid Q\,0\,W \\
+D \rightarrow CDC \mid CV\# \mid \#VC & (|x| \neq |y|) \\
+P \rightarrow CPC \mid 0V\# & (u\,0\,v\,\#\,u' \text{ with } |u| = |u'|) \\
+Q \rightarrow CQC \mid 1V\# & (u\,1\,v\,\#\,u' \text{ with } |u| = |u'|) \\
+V \rightarrow CV \mid \ep, \quad W \rightarrow CW \mid \ep & \text{(any string)} \\
+C \rightarrow 0 \mid 1
+\end{cases}
+\]
+$P\,1\,W$ generates $u\,0\,v\,\#\,u'\,1\,v'$ with $|u| = |u'|$, so $x$ and $y$ differ at position
+$|u| + 1$; $Q\,0\,W$ is symmetric. $D$ generates $x\#y$ with $|x| \neq |y|$.
+So $C$ is context-free.
+(The grammar was checked against the definition on all strings over $\{0, 1, \#\}$ of length at
+most 8.)
+
+\bigskip
+\textsc{Sipser 2.31} (listed as Q8 on page 1).
+Let $B$ be the palindromes over $\{0,1\}$ with equally many 0s and 1s.
+Suppose $B$ is context-free with pumping length $p$, and let
+$s = 0^p1^{2p}0^p \in B$ (a palindrome with $2p$ 0s and $2p$ 1s).
+Write $s = uvxyz$ with $|vxy| \leq p$ and $|vy| \geq 1$, and consider $uxz$ (pump down).
+\begin{tightlist}
+\li If $vy$ contains only 0s, or only 1s, then $uxz$ has unequal numbers of 0s and 1s.
+\li Otherwise $vy$ contains both 0s and 1s. Since $|vxy| \leq p$, $vxy$ touches only one of the two
+0-blocks, say the first. Then $uxz = 0^{p-i}1^{2p-j}0^p$ with $i, j \geq 1$, which is not a
+palindrome (the first block of 0s is shorter than the last). The case of the last block is
+symmetric.
+\end{tightlist}
+
+In every case $uxz \notin B$, contradicting the pumping lemma. So $B$ is not context-free.
+\qed

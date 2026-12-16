@@ -9,13 +9,52 @@ We will show that
 L(\overline{M}) = \overline{L(M)}
 \]
 Let $w \in \Sigma^*$.
+Since $\overline{M}$ has the same states, start state and transition function as $M$,
+running $\overline{M}$ on $w$ ends in the same state $\delta^*(q_0, w)$ as running $M$ on $w$.
 \begin{align*}
   w \in L(\overline{M})
-  &\iff ? \\
-  &\iff ? \\
-  &\iff w \in \overline{L(M)} \\
+  &\iff \delta^*(q_0, w) \in Q - F \\
+  &\iff \delta^*(q_0, w) \notin F && \text{(since $\delta^*(q_0, w) \in Q$)} \\
+  &\iff w \notin L(M) \\
+  &\iff w \in \overline{L(M)}
 \end{align*}
+Therefore $L(\overline{M}) = \overline{L(M)}$.
 
 (Recall that $w \in L(M)$ iff $\delta^*(q_0, w) \in F$.)
 
+Consequently, if $B$ is regular, then $B = L(M)$ for some DFA $M$, and
+$\overline{B} = L(\overline{M})$ is recognized by the DFA $\overline{M}$, so
+$\overline{B}$ is regular.
+Hence the class of regular languages is closed under complement.
+
+Note that the argument needs $\delta^*(q_0, w)$ to be exactly one state, which is true
+for a DFA because $\delta$ is a total function $Q \times \Sigma \rightarrow Q$.
+
 (b)
+Let $\Sigma = \{0\}$ and let $N$ be the NFA with a single state $q_0$, which is
+both the start state and an accept state, and with no transitions at all:
+\begin{center}
+\begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+\node[state,initial,accepting] (q0) at (0, 0) {$q_0$};
+\end{tikzpicture}
+\end{center}
+$N$ accepts $\ep$ and every nonempty string dies immediately, so $L(N) = \{\ep\}$.
+Swapping accept and nonaccept states gives $N'$:
+\begin{center}
+\begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+\node[state,initial] (q0) at (0, 0) {$q_0$};
+\end{tikzpicture}
+\end{center}
+$N'$ has no accept states, so $L(N') = \emptyset$.
+But $\overline{L(N)} = \{0\}^+ = \{0, 00, 000, \ldots\} \neq \emptyset$.
+So swapping the accept and nonaccept states of an NFA does not necessarily give an
+NFA for the complement.
+(The proof in (a) breaks down because in an NFA a string can lead to no state
+at all, or to several states, some accepting and some not.)
+
+Nevertheless the class of languages recognized by NFAs \textbf{is} closed under
+complement: the languages recognized by NFAs are exactly the regular languages
+(every NFA can be converted into an equivalent DFA by the subset construction,
+Theorem 1.39, and every DFA is an NFA).
+So if $C$ is recognized by an NFA, convert the NFA into a DFA $M$ for $C$;
+by (a), $\overline{M}$ is a DFA, hence also an NFA, recognizing $\overline{C}$.

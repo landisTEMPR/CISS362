@@ -1,0 +1,48 @@
+Sipser 0.13 (Ramsey's theorem): every graph $G$ with $n \geq 1$ nodes
+contains either a clique or an anti-clique with at least
+$\frac{1}{2} \log_2 n$ nodes.
+
+\textsc{Proof.}
+We build a sequence of nodes $v_1, v_2, \ldots, v_k$, each labeled
+$C$ or $A$, and a decreasing sequence of node sets $S_0 \supseteq S_1 \supseteq \cdots$.
+
+Let $S_0$ be the set of all nodes, so $|S_0| = n$.
+For $i = 0, 1, 2, \ldots$, while $S_i \neq \emptyset$:
+\begin{tightlist}
+\li Pick any node $v_{i+1} \in S_i$.
+\li Let $N$ be the set of nodes of $S_i - \{v_{i+1}\}$ adjacent to $v_{i+1}$
+and $M$ the set of nodes of $S_i - \{v_{i+1}\}$ not adjacent to $v_{i+1}$.
+Then $|N| + |M| = |S_i| - 1$.
+\li If $|N| \geq |M|$, label $v_{i+1}$ with $C$ and let $S_{i+1} = N$;
+otherwise label $v_{i+1}$ with $A$ and let $S_{i+1} = M$.
+\end{tightlist}
+
+Since $|S_{i+1}| < |S_i|$, the process stops; let $k$ be the first index with
+$S_k = \emptyset$. Then $v_1, \ldots, v_k$ are defined.
+
+\textit{Size estimate.}
+By construction $|S_{i+1}| \geq (|S_i| - 1)/2$, i.e.,
+$|S_{i+1}| + 1 \geq (|S_i| + 1)/2$.
+By induction on $i$, $|S_i| + 1 \geq (n + 1)/2^i$.
+For $i = k$ this gives $1 \geq (n+1)/2^k$, i.e., $2^k \geq n + 1$, so
+\[
+k \geq \log_2(n + 1) > \log_2 n
+\]
+
+\textit{Key property.}
+If $i < j$ then $v_j \in S_{j-1} \subseteq S_i$.
+So if $v_i$ is labeled $C$, then $v_i$ is adjacent to every later $v_j$;
+if $v_i$ is labeled $A$, then $v_i$ is adjacent to no later $v_j$.
+
+\textit{Conclusion.}
+Among $v_1, \ldots, v_{k-1}$, by the pigeonhole principle one label, say $L$,
+is used at least $(k - 1)/2$ times.
+Let $H$ be the set of those nodes with label $L$, together with $v_k$.
+For any two nodes $v_i, v_j \in H$ with $i < j$, $v_i$ has label $L$
+(only $v_k$ might not, and it is the last), so by the key property
+$v_i v_j$ is an edge if $L = C$ and is not an edge if $L = A$.
+Therefore $H$ is a clique (if $L = C$) or an anti-clique (if $L = A$), and
+\[
+|H| \geq \frac{k - 1}{2} + 1 = \frac{k + 1}{2} > \frac{\log_2 n}{2}
+\]
+\qed

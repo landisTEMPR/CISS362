@@ -1,0 +1,38 @@
+Let $D$ be a TM with a doubly infinite tape. We must show that $L(D)$ is
+Turing-recognizable, i.e., recognized by an ordinary TM; and conversely that every ordinary TM
+can be simulated by a doubly infinite one.
+
+\textsc{Ordinary TM $\Rightarrow$ doubly infinite TM.}
+A doubly infinite TM $D'$ can simulate an ordinary TM $M$: first write a special marker
+$\vartriangleright$ in the cell to the left of the input. Then simulate $M$ step by step; whenever the
+simulation moves the head onto $\vartriangleright$ (which corresponds to $M$ trying to move left from
+its first cell), move right again, so the head stays on the first cell, exactly as in $M$.
+
+\textsc{Doubly infinite TM $\Rightarrow$ ordinary TM.}
+Number the cells of $D$'s tape $\ldots, -2, -1, 0, 1, 2, \ldots$ with the input starting at cell $0$.
+\lq\lq Fold'' the tape at cell $0$: the ordinary TM $M$ uses a tape with two tracks, i.e., tape
+alphabet $\Gamma \times \Gamma$ plus a marker for the first cell.
+Cell $i \geq 0$ of $M$'s tape holds the pair (cell $i$ of $D$, cell $-(i+1)$ of $D$):
+the upper track is the right half of $D$'s tape and the lower track is the left half, read
+backwards. This avoids having to reach the left half by travelling infinitely far.
+\begin{tightlist}
+\li First $M$ rewrites its input $w_1 \cdots w_n$ as $(w_1, \SPACE) \cdots (w_n, \SPACE)$ and marks the
+first cell.
+\li $M$ remembers in its finite control the current state of $D$ and which track the head of
+$D$ is on (upper = right half, lower = left half).
+\li On the upper track, $D$'s moves are copied directly: \lq\lq move right'' is right, \lq\lq move
+left'' is left, except that moving left from cell $0$ means moving to $D$'s cell $-1$, so $M$ stays
+in its first cell and switches to the lower track.
+\li On the lower track the directions are reversed: $D$ moving left (further into the negative
+cells) is $M$ moving right, and $D$ moving right is $M$ moving left, except that moving right from
+$D$'s cell $-1$ (the lower track of $M$'s first cell) switches back to the upper track of the same
+cell.
+\li Reading and writing act on the component of the pair given by the current track.
+$M$ accepts or rejects when $D$ does.
+\end{tightlist}
+
+Each step of $D$ is simulated by a bounded number of steps of $M$, and $M$'s tape always encodes
+$D$'s tape, so $M$ accepts exactly the strings that $D$ accepts (and loops when $D$ loops).
+
+Therefore TMs with doubly infinite tapes recognize exactly the Turing-recognizable languages.
+\qed

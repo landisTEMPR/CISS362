@@ -1,0 +1,34 @@
+Simpler description: a string that does not contain $ab$ cannot have an $a$ before
+a $b$, so it must be of the form $b^i a^j$. The conditions on the counts then say
+$i$ is odd and $j$ is even. So
+\[
+D = \{ b^i a^j \mid i \text{ odd}, \; j \text{ even} \}
+\]
+Regular expression:
+\[
+b(bb)^*(aa)^*
+\]
+DFA with five states. $q_0, q_1$ read the $b$'s (even/odd number of $b$'s so far),
+$q_2, q_3$ read the $a$'s (odd/even number of $a$'s so far), and $d$ is the dead state
+(an $a$ after an even number of $b$'s, or a $b$ after an $a$):
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state,accepting] (q1) at (2.5, 0) {$q_1$};
+    \node[state] (q2) at (5, 0) {$q_2$};
+    \node[state,accepting] (q3) at (7.5, 0) {$q_3$};
+    \node[state] (q4) at (3.75, -2.6) {$d$};
+
+    \path[->]
+    (q0) edge [bend left=15] node {$b$} (q1)
+    (q1) edge [bend left=15] node {$b$} (q0)
+    (q0) edge [bend right=20] node {$a$} (q4)
+    (q1) edge  node {$a$} (q2)
+    (q2) edge [bend left=15] node {$a$} (q3)
+    (q3) edge [bend left=15] node {$a$} (q2)
+    (q2) edge  node {$b$} (q4)
+    (q3) edge [bend left=20] node {$b$} (q4)
+    (q4) edge [loop below] node {$a,b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}

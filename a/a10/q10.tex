@@ -1,0 +1,179 @@
+$G$ is in Chomsky normal form. In the tables below, the cell in row $\ell$ and column $i$
+contains the variables that generate the substring of length $\ell$ starting at position $i$
+(row 1 is for single symbols). The word is generated iff $S$ is in the cell in the last row,
+column 1 (the whole word).
+\newpage
+(a) $aa$
+
+\begin{python}
+from latextool_basic import *
+p = Plot()
+m = [[r'$\{A,C\}$', r'$\{A,C\}$'],
+     [r'$\{A\}$', r'']]
+cyk(p, m, w='aa', fontsize='small')
+print(p)
+\end{python}
+
+$S$ is not in the last cell, so $aa \notin L(G)$.
+
+\newpage
+(b) $bab$
+
+\begin{python}
+from latextool_basic import *
+p = Plot()
+m = [[r'$\{B\}$', r'$\{A,C\}$', r'$\{B\}$'],
+     [r'$\{C,S\}$', r'$\{S\}$', r''],
+     [r'$\{B\}$', r'', r'']]
+cyk(p, m, w='bab', fontsize='small')
+print(p)
+\end{python}
+
+$S$ is not in the last cell, so $bab \notin L(G)$.
+
+\newpage
+(c) $abab$
+
+\begin{python}
+from latextool_basic import *
+p = Plot()
+m = [[r'$\{A,C\}$', r'$\{B\}$', r'$\{A,C\}$', r'$\{B\}$'],
+     [r'$\{S\}$', r'$\{C,S\}$', r'$\{S\}$', r''],
+     [r'$\{A,B\}$', r'$\{B\}$', r'', r''],
+     [r'$\{C,S\}$', r'', r'', r'']]
+cyk(p, m, w='abab', fontsize='small')
+print(p)
+\end{python}
+
+$S$ is in the last cell, so $abab \in L(G)$. It has 2 parse trees, hence 2 leftmost derivations:
+
+\textit{Derivation 1:}
+\begin{align*}
+S &\Rightarrow AB \\
+&\Rightarrow \texttt{a}B \\
+&\Rightarrow \texttt{a}SB \\
+&\Rightarrow \texttt{a}BAB \\
+&\Rightarrow \texttt{a}\texttt{b}AB \\
+&\Rightarrow \texttt{a}\texttt{b}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{b}\texttt{a}\texttt{b}
+\end{align*}
+
+\textit{Derivation 2:}
+\begin{align*}
+S &\Rightarrow AB \\
+&\Rightarrow ACB \\
+&\Rightarrow \texttt{a}CB \\
+&\Rightarrow \texttt{a}BAB \\
+&\Rightarrow \texttt{a}\texttt{b}AB \\
+&\Rightarrow \texttt{a}\texttt{b}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{b}\texttt{a}\texttt{b}
+\end{align*}
+
+\newpage
+(d) $aabaab$
+
+\begin{python}
+from latextool_basic import *
+p = Plot()
+m = [[r'$\{A,C\}$', r'$\{A,C\}$', r'$\{B\}$', r'$\{A,C\}$', r'$\{A,C\}$', r'$\{B\}$'],
+     [r'$\{A\}$', r'$\{S\}$', r'$\{C,S\}$', r'$\{A\}$', r'$\{S\}$', r''],
+     [r'$\{S\}$', r'$\{A,B\}$', r'$\{B,C,S\}$', r'$\{S\}$', r'', r''],
+     [r'$\{A,B,S\}$', r'$\{A,B,C,S\}$', r'$\{B,C\}$', r'', r'', r''],
+     [r'$\{A,B,C,S\}$', r'$\{A,B,C,S\}$', r'', r'', r'', r''],
+     [r'$\{A,B,C,S\}$', r'', r'', r'', r'', r'']]
+cyk(p, m, w='aabaab', fontsize='small')
+print(p)
+\end{python}
+
+$S$ is in the last cell, so $aabaab \in L(G)$. It has 6 parse trees, hence 6 leftmost derivations:
+
+\textit{Derivation 1:}
+\begin{align*}
+S &\Rightarrow AB \\
+&\Rightarrow \texttt{a}B \\
+&\Rightarrow \texttt{a}SB \\
+&\Rightarrow \texttt{a}ABB \\
+&\Rightarrow \texttt{a}\texttt{a}BB \\
+&\Rightarrow \texttt{a}\texttt{a}SAB \\
+&\Rightarrow \texttt{a}\texttt{a}BAAB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}AAB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}AB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}\texttt{b}
+\end{align*}
+
+\textit{Derivation 2:}
+\begin{align*}
+S &\Rightarrow AB \\
+&\Rightarrow \texttt{a}B \\
+&\Rightarrow \texttt{a}SB \\
+&\Rightarrow \texttt{a}BAB \\
+&\Rightarrow \texttt{a}SAAB \\
+&\Rightarrow \texttt{a}ABAAB \\
+&\Rightarrow \texttt{a}\texttt{a}BAAB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}AAB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}AB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}\texttt{b}
+\end{align*}
+
+\textit{Derivation 3:}
+\begin{align*}
+S &\Rightarrow AB \\
+&\Rightarrow ACB \\
+&\Rightarrow \texttt{a}CB \\
+&\Rightarrow \texttt{a}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{a}SB \\
+&\Rightarrow \texttt{a}\texttt{a}BAB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}AB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}ACB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}CB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}\texttt{b}
+\end{align*}
+
+\textit{Derivation 4:}
+\begin{align*}
+S &\Rightarrow AB \\
+&\Rightarrow ACB \\
+&\Rightarrow \texttt{a}CB \\
+&\Rightarrow \texttt{a}BAB \\
+&\Rightarrow \texttt{a}SAAB \\
+&\Rightarrow \texttt{a}ABAAB \\
+&\Rightarrow \texttt{a}\texttt{a}BAAB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}AAB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}AB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}\texttt{b}
+\end{align*}
+
+\textit{Derivation 5:}
+\begin{align*}
+S &\Rightarrow AB \\
+&\Rightarrow ACB \\
+&\Rightarrow ACCB \\
+&\Rightarrow \texttt{a}CCB \\
+&\Rightarrow \texttt{a}\texttt{a}CB \\
+&\Rightarrow \texttt{a}\texttt{a}BAB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}AB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}ACB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}CB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}\texttt{b}
+\end{align*}
+
+\textit{Derivation 6:}
+\begin{align*}
+S &\Rightarrow AB \\
+&\Rightarrow ACB \\
+&\Rightarrow ACCB \\
+&\Rightarrow ACCCB \\
+&\Rightarrow \texttt{a}CCCB \\
+&\Rightarrow \texttt{a}\texttt{a}CCB \\
+&\Rightarrow \texttt{a}\texttt{a}BACB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}ACB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}CB \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}B \\
+&\Rightarrow \texttt{a}\texttt{a}\texttt{b}\texttt{a}\texttt{a}\texttt{b}
+\end{align*}
+

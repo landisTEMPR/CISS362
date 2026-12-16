@@ -1,0 +1,22 @@
+Sipser 0.12: Show that every graph with two or more nodes contains two nodes
+that have equal degrees.
+
+\textsc{Proof.}
+Let $G$ be a (simple, undirected) graph with $n \geq 2$ nodes.
+Since there are no loops and no multiedges,
+a node can only be adjacent to the other $n - 1$ nodes, so the degree of every
+node is one of the $n$ values
+\[
+0, 1, 2, \ldots, n - 1
+\]
+However the values $0$ and $n - 1$ cannot both occur:
+If some node $u$ has degree $n - 1$, then $u$ is adjacent to every other node,
+so every other node has degree at least $1$; and $u$ itself has degree
+$n - 1 \geq 1$.
+So no node has degree $0$.
+
+Therefore the degrees of the $n$ nodes all lie in
+$\{0, 1, \ldots, n-2\}$ or all lie in $\{1, 2, \ldots, n-1\}$.
+In both cases there are only $n - 1$ possible values for $n$ nodes.
+By the pigeonhole principle, two nodes must have the same degree.
+\qed

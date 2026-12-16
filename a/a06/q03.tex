@@ -1,0 +1,113 @@
+The NFAs below follow the construction of Lemma 1.55 exactly: each symbol $c$ gives a
+two-state NFA $\rightarrow \circ \xrightarrow{c} \circledcirc$; concatenation adds
+$\ep$-transitions from the accept states of the first NFA to the start state of the second;
+union adds a new start state with $\ep$-transitions to the two start states; star adds a
+new accepting start state and $\ep$-transitions from the accept states back to the old start
+state.
+
+\newpage
+(a) $(0 \cup 1)^*000(0 \cup 1)^*$ 
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state] (q0) at (3.6, 0) {$q_{1}$};
+    \node[state] (q1) at (5.4, 0) {$q_{2}$};
+    \node[state] (q2) at (3.6, -1.5) {$q_{3}$};
+    \node[state] (q3) at (5.4, -1.5) {$q_{4}$};
+    \node[state] (q4) at (1.8, -0.75) {$q_{5}$};
+    \node[state,initial] (q5) at (0, -0.75) {$q_{6}$};
+    \node[state] (q6) at (7.05, 0) {$q_{7}$};
+    \node[state] (q7) at (8.85, 0) {$q_{8}$};
+    \node[state] (q8) at (0, -4.35) {$q_{9}$};
+    \node[state] (q9) at (1.8, -4.35) {$q_{10}$};
+    \node[state] (q10) at (0, -6.6) {$q_{11}$};
+    \node[state] (q11) at (1.8, -6.6) {$q_{12}$};
+    \node[state] (q12) at (3.6, -8.85) {$q_{13}$};
+    \node[state,accepting] (q13) at (5.4, -8.85) {$q_{14}$};
+    \node[state] (q14) at (3.6, -10.35) {$q_{15}$};
+    \node[state,accepting] (q15) at (5.4, -10.35) {$q_{16}$};
+    \node[state] (q16) at (1.8, -9.6) {$q_{17}$};
+    \node[state,accepting] (q17) at (0, -9.6) {$q_{18}$};
+
+    \path[->]
+    (q0) edge  node {$0$} (q1)
+    (q2) edge  node {$1$} (q3)
+    (q4) edge  node {$\ep$} (q2)
+    (q4) edge  node {$\ep$} (q0)
+    (q5) edge  node {$\ep$} (q6)
+    (q5) edge  node {$\ep$} (q4)
+    (q1) edge  node {$\ep$} (q6)
+    (q1) edge [bend right=45] node {$\ep$} (q4)
+    (q3) edge  node {$\ep$} (q6)
+    (q3) edge [bend right=45] node {$\ep$} (q4)
+    (q6) edge  node {$0$} (q7)
+    (q8) edge  node {$0$} (q9)
+    (q7) edge  node {$\ep$} (q8)
+    (q10) edge  node {$0$} (q11)
+    (q9) edge  node {$\ep$} (q10)
+    (q12) edge  node {$0$} (q13)
+    (q14) edge  node {$1$} (q15)
+    (q16) edge  node {$\ep$} (q14)
+    (q16) edge  node {$\ep$} (q12)
+    (q17) edge  node {$\ep$} (q16)
+    (q15) edge [bend right=45] node {$\ep$} (q16)
+    (q13) edge [bend right=45] node {$\ep$} (q16)
+    (q11) edge  node {$\ep$} (q17)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\newpage
+(b) $(((00)^*(11)) \cup 01)^*$ 
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state] (q0) at (5.4, 0) {$q_{1}$};
+    \node[state] (q1) at (7.2, 0) {$q_{2}$};
+    \node[state] (q2) at (8.85, 0) {$q_{3}$};
+    \node[state] (q3) at (10.65, 0) {$q_{4}$};
+    \node[state] (q4) at (3.6, 0) {$q_{5}$};
+    \node[state] (q5) at (3.6, -2.85) {$q_{6}$};
+    \node[state] (q6) at (5.4, -2.85) {$q_{7}$};
+    \node[state] (q7) at (7.05, -2.85) {$q_{8}$};
+    \node[state,accepting] (q8) at (8.85, -2.85) {$q_{9}$};
+    \node[state] (q9) at (3.6, -4.35) {$q_{10}$};
+    \node[state] (q10) at (5.4, -4.35) {$q_{11}$};
+    \node[state] (q11) at (7.05, -4.35) {$q_{12}$};
+    \node[state,accepting] (q12) at (8.85, -4.35) {$q_{13}$};
+    \node[state] (q13) at (1.8, -2.175) {$q_{14}$};
+    \node[state,initial,accepting] (q14) at (0, -2.175) {$q_{15}$};
+
+    \path[->]
+    (q0) edge  node {$0$} (q1)
+    (q2) edge  node {$0$} (q3)
+    (q1) edge  node {$\ep$} (q2)
+    (q4) edge  node {$\ep$} (q5)
+    (q4) edge  node {$\ep$} (q0)
+    (q3) edge  node {$\ep$} (q5)
+    (q3) edge [bend right=45] node {$\ep$} (q0)
+    (q5) edge  node {$1$} (q6)
+    (q7) edge  node {$1$} (q8)
+    (q6) edge  node {$\ep$} (q7)
+    (q9) edge  node {$0$} (q10)
+    (q11) edge  node {$1$} (q12)
+    (q10) edge  node {$\ep$} (q11)
+    (q13) edge  node {$\ep$} (q9)
+    (q13) edge  node {$\ep$} (q4)
+    (q14) edge  node {$\ep$} (q13)
+    (q8) edge [bend right=45] node {$\ep$} (q13)
+    (q12) edge [bend right=45] node {$\ep$} (q13)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\newpage
+(c) $\emptyset^*$ The NFA for $\emptyset$ is a single non-accepting state; starring it adds a new accepting start state, so the NFA accepts exactly $\ep$ (indeed $\emptyset^* = \{\ep\}$).
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state] (q0) at (1.8, 0) {$q_{1}$};
+    \node[state,initial,accepting] (q1) at (0, 0) {$q_{2}$};
+
+    \path[->]
+    (q1) edge  node {$\ep$} (q0)
+    ;
+  \end{tikzpicture}
+\end{center}

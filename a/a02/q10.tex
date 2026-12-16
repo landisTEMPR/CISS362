@@ -1,0 +1,127 @@
+Throughout, a triangulation graph is built by starting with one triangle and
+repeatedly gluing a new triangle along an existing edge $uv$, where the new
+triangle has a new node $w$ placed outside the current figure, and new edges
+$uw$, $vw$ (no crossings).
+Each gluing adds exactly $1$ node and $2$ edges, so (by induction) a
+triangulation graph with $n$ nodes has exactly $2n - 3$ edges and $n - 2$
+triangles.
+Also every node lies in some triangle, so every node has degree at least $2$.
+
+\textsc{(a)} Yes.
+Induction on the number of gluings.
+A single triangle has exactly one finite region, a triangle.
+Suppose all finite regions of $G$ are triangles and we glue a new triangle
+$uvw$ along edge $uv$ with $w$ placed in the outer (infinite) region.
+The new triangle $uvw$ lies in the outer region of $G$ and touches $G$ only
+along the edge $uv$, so it cuts off exactly one new finite region, which is
+bounded by the $3$ edges $uv, vw, wu$, i.e., a triangle.
+The old finite regions are unchanged and the rest of the outer region stays
+infinite (connected to infinity).
+So all finite regions of the new graph are triangles.
+
+\textsc{(b)} Yes. Take a node $v$ and a path $a_0, a_1, \ldots, a_9$, and use
+the $9$ triangles $v a_i a_{i+1}$ ($i = 0, \ldots, 8$) glued one after another
+(a \lq\lq fan''). Then $v$ has degree $10$, $a_0$ and $a_9$ have degree $2$, and
+$a_1, \ldots, a_8$ have degree $3$. So exactly one node has degree $10$.
+\begin{center}
+\begin{tikzpicture}[scale=1.2]
+\node (v) [shape=circle, draw, inner sep=2pt, label=below:$v$] at (0, 0) {};
+\foreach \i in {0,...,9} {
+  \node (a\i) [shape=circle, draw, inner sep=2pt, label={[label distance=0pt]{180-\i*20}:$a_{\i}$}] at ({3*cos(180-\i*20)}, {3*sin(180-\i*20)}) {};
+  \draw (v) -- (a\i);
+}
+\foreach \i [evaluate=\i as \j using int(\i+1)] in {0,...,8} {
+  \draw (a\i) -- (a\j);
+}
+\end{tikzpicture}
+\end{center}
+
+\textsc{(c)} Yes. Start with triangle $abc$, glue $abd$, $bce$, $caf$ on its
+three edges, then glue $adg$, $dbh$ on the two outer edges of $abd$ and
+$bei$, $ecj$ on the two outer edges of $bce$.
+The degrees are
+$a:5$, $b:6$, $c:5$, $d:4$, $e:4$ and $f, g, h, i, j: 2$.
+So exactly $5$ nodes have degree $2$.
+(Check: $10$ nodes, $2 \cdot 10 - 3 = 17$ edges, degree sum $34$.)
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+\tikzset{every node/.style={shape=circle, draw, inner sep=2pt}}
+\node (a) [label=left:$a$] at (0, 0) {};
+\node (b) [label=below right:$b$] at (4, 0) {};
+\node (c) [label=above:$c$] at (2, 3.4) {};
+\node (d) [label=below:$d$] at (2, -1.6) {};
+\node (e) [label=right:$e$] at (4.6, 2.3) {};
+\node (f) [label=left:$f$] at (-0.4, 2.4) {};
+\node (g) [label=below left:$g$] at (0.2, -1.9) {};
+\node (h) [label=below right:$h$] at (3.8, -1.9) {};
+\node (i) [label=right:$i$] at (5.8, 0.6) {};
+\node (j) [label=above right:$j$] at (4.0, 4.0) {};
+\draw (a) -- (b) -- (c) -- (a);
+\draw (a) -- (d) -- (b);
+\draw (b) -- (e) -- (c);
+\draw (c) -- (f) -- (a);
+\draw (a) -- (g) -- (d);
+\draw (d) -- (h) -- (b);
+\draw (b) -- (i) -- (e);
+\draw (e) -- (j) -- (c);
+\end{tikzpicture}
+\end{center}
+
+\textsc{(d)} Not possible.
+We prove by induction on the number of nodes $n \geq 4$ the statement
+$Q(n)$: a triangulation graph with $n$ nodes has at least two nodes of degree
+$2$, and no two nodes of degree $2$ are adjacent.
+(For $n = 3$, the triangle, all three nodes have degree $2$.)
+
+\textit{Base case $n = 4$:} the only triangulation is two triangles sharing an
+edge; the degrees are $2, 3, 3, 2$ and the two degree-$2$ nodes are not adjacent.
+
+\textit{Inductive step:} Let $n \geq 4$ and assume $Q(n)$.
+A triangulation $G'$ with $n + 1$ nodes is obtained from a triangulation $G$ with
+$n$ nodes by gluing a triangle $uvw$ on edge $uv$ of $G$ with new node $w$.
+In $G'$, $w$ has degree $2$, $u$ and $v$ have degree at least $3$, and all
+other degrees are unchanged.
+Let $S$ be the set of degree-$2$ nodes of $G$; $|S| \geq 2$ and no two are
+adjacent. Since $u, v$ are adjacent, at most one of them is in $S$.
+So at least one node of $S$ is still of degree $2$ in $G'$, and together with
+$w$, $G'$ has at least $2$ nodes of degree $2$.
+The degree-$2$ nodes of $G'$ are $w$ and nodes of $S - \{u, v\}$;
+$w$ is adjacent only to $u, v$ (degree $\geq 3$),
+and nodes of $S$ are pairwise nonadjacent. So $Q(n+1)$ holds.
+
+Hence every triangulation graph has a node of degree $2$.
+
+\textsc{(e)} Not possible.
+A triangulation graph with $5$ nodes has $2 \cdot 5 - 3 = 7$ edges, so the sum
+of its degrees is $2 \cdot 7 = 14$.
+But $2 + 2 + 2 + 2 + 4 = 12 \neq 14$.
+
+\textsc{(f)} Not possible.
+$2 + 2 + 3 + 3 + 3 = 13$ is odd, but the sum of degrees of any graph is twice the
+number of edges, which is even. (Also it should be $14$, as in (e).)
+
+\textsc{(g)} Not possible. By (d), every triangulation graph has a node of
+degree $2$.
+
+\textsc{(h)} True.
+Let $v$ have degree $2$ with neighbors $u, w$. Since $v$ is in some triangle,
+that triangle must be $uvw$.
+We prove by induction on $n \geq 4$: if $G$ is a triangulation with $n$
+nodes and $v$ has degree $2$, then $G - v$ is a triangulation.
+
+$G$ is obtained from a triangulation $G_0$ with $n - 1$ nodes by gluing a
+triangle with new node $x$ along an edge $ab$ of $G_0$.
+If $x = v$, then $G - v = G_0$, a triangulation.
+Otherwise $v$ is a node of $G_0$.
+$v \notin \{a, b\}$, since otherwise $v$ would have degree $2 - 1 = 1$ in $G_0$,
+but every node of a triangulation has degree $\geq 2$.
+So $v$ has degree $2$ in $G_0$ as well.
+\begin{tightlist}
+  \li If $n - 1 = 3$: $G_0$ is the triangle $vab$ and $G - v$ is the triangle $abx$.
+  \li If $n - 1 \geq 4$: by the induction hypothesis $G_0 - v$ is a
+  triangulation. It still contains the edge $ab$ (since $v \neq a, b$),
+  so gluing triangle $abx$ on $ab$ gives a triangulation, which is exactly $G - v$.
+\end{tightlist}
+
+In all cases $G - v$ is a triangulation graph.
+\qed

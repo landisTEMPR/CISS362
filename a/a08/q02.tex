@@ -1,0 +1,9 @@
+The error is the claim that $s = 0^p1^p$ \lq\lq cannot be pumped''.
+Example 1.73 shows that $s$ cannot be pumped \textit{in the language}
+$\{0^n1^n \mid n \geq 0\}$, because pumping changes the number of 0s but not the number of 1s.
+But here the language is $0^*1^*$, which has no condition relating the number of 0s and 1s.
+In $0^*1^*$ the string $s$ \textbf{can} be pumped: take $x = \ep$, $y = 0$, $z = 0^{p-1}1^p$
+(when $p \geq 1$).
+Then $|xy| = 1 \leq p$, $|y| = 1 > 0$, and $xy^iz = 0^{p - 1 + i}1^p \in 0^*1^*$ for every
+$i \geq 0$. So no contradiction is obtained.
+(Whether a string can be pumped depends on the language, so one cannot reuse Example 1.73.)

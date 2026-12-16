@@ -1,0 +1,47 @@
+The word \lq\lq or'' suggests using nondeterminism: the PDA guesses which of the two
+conditions holds and checks it.
+
+Informal description. At the start, push $\$$ and nondeterministically choose one of two branches.
+\begin{tightlist}
+\li \textit{Branch 1 (check $i = j$).} Read the $a$'s, pushing an $a$ for each one.
+Then read the $b$'s, popping one $a$ for each $b$. When $\$$ is on top of the stack (so the
+number of $b$'s equals the number of $a$'s), pop it and read any number of $c$'s, then accept.
+\li \textit{Branch 2 (check $j = k$).} Read the $a$'s without touching the stack.
+Read the $b$'s, pushing a $b$ for each. Read the $c$'s, popping one $b$ for each $c$. When $\$$
+is on top, pop it and accept.
+\end{tightlist}
+
+Since the transitions only allow $a$'s, then $b$'s, then $c$'s, any string not of the form
+$a^ib^jc^k$ is rejected on every branch. The PDA accepts iff some branch accepts, i.e., iff
+$i = j$ or $j = k$.
+
+State diagram (top row: branch 1, bottom row: branch 2):
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (2.6, 1.6) {$q_1$};
+    \node[state] (q2) at (5.2, 1.6) {$q_2$};
+    \node[state,accepting] (q3) at (7.8, 1.6) {$q_3$};
+    \node[state] (q4) at (2.6, -1.6) {$q_4$};
+    \node[state] (q5) at (5.2, -1.6) {$q_5$};
+    \node[state] (q6) at (7.8, -1.6) {$q_6$};
+    \node[state,accepting] (q7) at (10.4, -1.6) {$q_7$};
+
+    \path[->]
+    (q0) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow \$$\end{tabular}} (q1)
+    (q1) edge [loop above] node {\begin{tabular}{c}$a, \ep \rightarrow a$\end{tabular}} ()
+    (q1) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow \ep$\end{tabular}} (q2)
+    (q2) edge [loop above] node {\begin{tabular}{c}$b, a \rightarrow \ep$\end{tabular}} ()
+    (q2) edge  node {\begin{tabular}{c}$\ep, \$ \rightarrow \ep$\end{tabular}} (q3)
+    (q3) edge [loop above] node {\begin{tabular}{c}$c, \ep \rightarrow \ep$\end{tabular}} ()
+    (q0) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow \$$\end{tabular}} (q4)
+    (q4) edge [loop below] node {\begin{tabular}{c}$a, \ep \rightarrow \ep$\end{tabular}} ()
+    (q4) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow \ep$\end{tabular}} (q5)
+    (q5) edge [loop below] node {\begin{tabular}{c}$b, \ep \rightarrow b$\end{tabular}} ()
+    (q5) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow \ep$\end{tabular}} (q6)
+    (q6) edge [loop below] node {\begin{tabular}{c}$c, b \rightarrow \ep$\end{tabular}} ()
+    (q6) edge  node {\begin{tabular}{c}$\ep, \$ \rightarrow \ep$\end{tabular}} (q7)
+    ;
+  \end{tikzpicture}
+\end{center}
+(The PDA was checked by simulation on all strings over $\{a,b,c\}$ of length at most 8.)

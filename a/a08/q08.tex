@@ -1,1 +1,15 @@
-
+Suppose $ADD$ is regular and let $p$ be its pumping length. Let
+\[
+s = 1^p = 1^p + 0
+\]
+i.e., the string $1^p\!=\!1^p\!+\!0$. Since $1^p + 0 = 1^p$, $s \in ADD$, and $|s| \geq p$.
+Let $s = xyz$ with $|xy| \leq p$, $|y| \geq 1$.
+The first $p$ symbols of $s$ are the 1s of the left side, so $y = 1^k$ with $k \geq 1$.
+Then
+\[
+xy^2z = 1^{p+k} = 1^p + 0
+\]
+which is still of the form $x = y + z$ but the left side is the binary number $1^{p+k}$, which is
+larger than $1^p + 0$. So $xy^2z \notin ADD$, contradicting the pumping lemma.
+Therefore $ADD$ is not regular.
+\qed

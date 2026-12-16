@@ -1,0 +1,30 @@
+(b) $\{w \mid w \text{ starts and ends with the same symbol}\}$:
+\[
+\begin{cases}
+S \rightarrow 0A0 \mid 1A1 \mid 0 \mid 1 \\
+A \rightarrow 0A \mid 1A \mid \ep
+\end{cases}
+\]
+($A$ generates every string; the single symbols $0$ and $1$ also start and end with the same
+symbol.)
+
+(c) $\{w \mid \text{the length of $w$ is odd}\}$:
+\[
+\begin{cases}
+S \rightarrow C \mid CCS \\
+C \rightarrow 0 \mid 1
+\end{cases}
+\]
+
+(e) $\{w \mid w = w^R\}$ (palindromes):
+\[
+S \rightarrow 0S0 \mid 1S1 \mid 0 \mid 1 \mid \ep
+\]
+
+(f) The empty set:
+\[
+S \rightarrow S
+\]
+(No derivation ever ends with a string of terminals.)
+
+(All four grammars were checked by generating every string of length at most 9.)

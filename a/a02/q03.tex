@@ -1,0 +1,27 @@
+Let $P(n)$ be the statement
+\[
+  4(1^3 + 2^3 + \cdots + n^3) = n^2(n+1)^2
+\]
+(When $n = 0$ the sum on the left is empty and equals $0$.)
+We prove $P(n)$ for all $n \geq 0$ by (weak) mathematical induction.
+
+\textsc{Base case $n = 0$.}
+The left side is $4 \cdot 0 = 0$ and the right side is $0^2 \cdot 1^2 = 0$.
+Hence $P(0)$ holds.
+
+\textsc{Inductive step.}
+Let $n \geq 0$ and assume $P(n)$ holds, i.e.,
+$4(1^3 + \cdots + n^3) = n^2(n+1)^2$.
+Then
+\begin{align*}
+4(1^3 + \cdots + n^3 + (n+1)^3)
+&= 4(1^3 + \cdots + n^3) + 4(n+1)^3 \\
+&= n^2(n+1)^2 + 4(n+1)^3 && \text{(by $P(n)$)} \\
+&= (n+1)^2 \left( n^2 + 4(n + 1) \right) \\
+&= (n+1)^2 (n^2 + 4n + 4) \\
+&= (n+1)^2 (n+2)^2
+\end{align*}
+which is exactly $P(n+1)$.
+
+By mathematical induction, $P(n)$ holds for all $n \geq 0$.
+\qed

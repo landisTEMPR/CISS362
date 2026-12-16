@@ -1,0 +1,19 @@
+Let $M = (Q, \Sigma, \delta, q_0, F)$ be a DFA recognizing $A$.
+Define $M' = (Q, \Sigma, \delta, q_0, F')$, the same DFA with accept states
+\[
+F' = \{ q \in Q \mid \delta^*(q, x) \in F \text{ for some } x \in B \}
+\]
+($F'$ is a well defined subset of $Q$ for any language $B$, even though we might not be able
+to compute it; we only need that $M'$ exists.)
+Then for $w \in \Sigma^*$, writing $q = \delta^*(q_0, w)$ and using
+$\delta^*(q_0, wx) = \delta^*(q, x)$:
+\begin{align*}
+w \in A/B
+&\iff wx \in A \text{ for some } x \in B \\
+&\iff \delta^*(q_0, wx) \in F \text{ for some } x \in B \\
+&\iff \delta^*(q, x) \in F \text{ for some } x \in B \\
+&\iff q \in F' \\
+&\iff w \in L(M')
+\end{align*}
+So $A/B = L(M')$ is regular.
+\qed

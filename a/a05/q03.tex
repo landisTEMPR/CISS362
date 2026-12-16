@@ -1,0 +1,65 @@
+Following the proof of Theorem 1.49, a new start state $q_0$, which is accepting, is added with an $\ep$-transition to the old start state, and every accept state gets an $\ep$-transition back to the old start state. Dead states are omitted.
+
+(a) Star of 1.6b (at least three 1s):
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state] (q0) at (2, 0) {$b_{0}$};
+    \node[state] (q1) at (4, 0) {$b_{1}$};
+    \node[state] (q2) at (6, 0) {$b_{2}$};
+    \node[state,accepting] (q3) at (8, 0) {$b_{3}$};
+    \node[state,initial,accepting] (q4) at (0, 0) {$q_0$};
+
+    \path[->]
+    (q0) edge [loop above] node {$0$} ()
+    (q0) edge  node {$1$} (q1)
+    (q1) edge [loop above] node {$0$} ()
+    (q1) edge  node {$1$} (q2)
+    (q2) edge [loop above] node {$0$} ()
+    (q2) edge  node {$1$} (q3)
+    (q3) edge [loop above] node {$0,1$} ()
+    (q4) edge  node {$\ep$} (q0)
+    (q3) edge [bend left=40] node {$\ep$} (q0)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(b) Star of 1.6j (at least two 0s and at most one 1); state $j_{zo}$ means $z$ 0s (2 = two or more) and $o$ 1s have been read:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state] (q0) at (2.2, 0) {$j_{00}$};
+    \node[state] (q1) at (2.2, -2.2) {$j_{01}$};
+    \node[state] (q2) at (4.6, 0) {$j_{10}$};
+    \node[state] (q3) at (4.6, -2.2) {$j_{11}$};
+    \node[state,accepting] (q4) at (7, 0) {$j_{20}$};
+    \node[state,accepting] (q5) at (7, -2.2) {$j_{21}$};
+    \node[state,initial,accepting] (q6) at (0, 0) {$q_0$};
+
+    \path[->]
+    (q0) edge  node {$0$} (q2)
+    (q0) edge  node {$1$} (q1)
+    (q1) edge  node {$0$} (q3)
+    (q2) edge  node {$0$} (q4)
+    (q2) edge  node {$1$} (q3)
+    (q3) edge  node {$0$} (q5)
+    (q4) edge [loop right] node {$0$} ()
+    (q4) edge  node {$1$} (q5)
+    (q5) edge [loop right] node {$0$} ()
+    (q6) edge  node {$\ep$} (q0)
+    (q4) edge [bend right=40] node {$\ep$} (q0)
+    (q5) edge [bend left=50] node {$\ep$} (q0)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(c) Star of 1.6m (the empty set). The machine accepts only $\ep$, and indeed $\emptyset^* = \{\ep\}$:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state] (q0) at (2, 0) {$m_{0}$};
+    \node[state,initial,accepting] (q1) at (0, 0) {$q_0$};
+
+    \path[->]
+    (q0) edge [loop above] node {$0,1$} ()
+    (q1) edge  node {$\ep$} (q0)
+    ;
+  \end{tikzpicture}
+\end{center}

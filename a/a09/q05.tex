@@ -1,0 +1,32 @@
+(b) The complement of $\{a^nb^n \mid n \geq 0\}$ (over $\{a, b\}$).
+A string is \textit{not} of the form $a^nb^n$ iff it is $a^mb^n$ with $m > n$, or $a^mb^n$ with
+$m < n$, or it is not in $a^*b^*$, i.e., it contains the substring $ba$.
+\[
+\begin{cases}
+S \rightarrow X \mid Y \mid Z \\
+X \rightarrow aXb \mid aX \mid a & (a^mb^n, \; m > n) \\
+Y \rightarrow aYb \mid Yb \mid b & (a^mb^n, \; m < n) \\
+Z \rightarrow R\,ba\,R & \text{(contains $ba$)} \\
+R \rightarrow aR \mid bR \mid \ep & \text{(any string)}
+\end{cases}
+\]
+
+(d) $\{x_1\#x_2\#\cdots\#x_k \mid k \geq 1, \text{ each } x_i \in \{a,b\}^*, \text{ and for some }
+i, j, \; x_i = x_j^R\}$.
+\[
+\begin{cases}
+S \rightarrow P M Q \\
+P \rightarrow \ep \mid D\#P & \text{(blocks before $x_i$)} \\
+Q \rightarrow \ep \mid \#DQ & \text{(blocks after $x_j$)} \\
+D \rightarrow aD \mid bD \mid \ep & \text{(one block)} \\
+M \rightarrow aMa \mid bMb \mid H \mid K & \text{($x_i \ldots x_j$ with $x_i = x_j^R$)} \\
+H \rightarrow \#W & \text{($i < j$: the blocks strictly between)} \\
+W \rightarrow \ep \mid D\#W \\
+K \rightarrow aKa \mid bKb \mid a \mid b \mid \ep & \text{($i = j$: $x_i$ is a palindrome)}
+\end{cases}
+\]
+$M$ generates $u \, \# y_1 \# \cdots \# y_m \# \, u^R$ (with $m \geq 0$) or a palindrome
+$u = u^R$; $P$ and $Q$ add the remaining blocks in front and at the back.
+
+(Both grammars were checked against the definitions by generating all strings of length at
+most 9 and 7 respectively.)

@@ -1,7 +1,31 @@
+Let $A$ be regular and let $M = (Q, \Sigma, \delta, q_0, F)$ be a DFA recognizing $A$.
 
-(a)
+(a) (Solution in the textbook.) $NOPREFIX(A)$: modify $M$ so that every transition out of an
+accept state goes to a new dead state $q_d$ (with $\delta'(q_d, a) = q_d$ for all $a$), keeping
+everything else the same. Call the new DFA $M'$.
+If $w \in A$ and no proper prefix of $w$ is in $A$, then the run of $M$ on $w$ does not pass
+through an accept state before the end, so $M'$ makes the same moves as $M$ and accepts.
+Conversely, if $M'$ accepts $w$, the run never entered $q_d$, so it never left an accept state
+before the end; hence the run is a run of $M$, $w \in A$, and no proper prefix of $w$ ends in
+$F$, i.e., no proper prefix is in $A$.
+So $L(M') = NOPREFIX(A)$ and $NOPREFIX(A)$ is regular.
 
-(b)
+(b) $NOEXTEND(A)$: keep the DFA $M$ but change the accept states to
+\[
+F' = \{ q \in F \mid \text{there is no nonempty string $z$ with } \delta^*(q, z) \in F \}
+\]
+i.e., the accept states from which no accept state can be reached by a path of length
+$\geq 1$. (This is computable: do a graph search from the successors of $q$.)
+Let $M' = (Q, \Sigma, \delta, q_0, F')$.
+For $w \in \Sigma^*$ let $q = \delta^*(q_0, w)$. Then
+\begin{align*}
+w \in NOEXTEND(A)
+&\iff w \in A \text{ and } wz \notin A \text{ for all } z \neq \ep \\
+&\iff q \in F \text{ and } \delta^*(q, z) \notin F \text{ for all } z \neq \ep \\
+&\iff q \in F' \\
+&\iff w \in L(M')
+\end{align*}
+So $NOEXTEND(A)$ is regular.
 
-(c)
-
+(Both constructions were also tested on sample DFAs by comparing with the definitions on all
+short strings.)

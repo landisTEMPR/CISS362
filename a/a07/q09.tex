@@ -1,0 +1,25 @@
+Let $A$ and $B$ be regular, with DFAs $M_A = (Q_A, \Sigma, \delta_A, q_A, F_A)$ and
+$M_B = (Q_B, \Sigma, \delta_B, q_B, F_B)$.
+Now the pieces $a_i, b_i$ can be any strings, so a string in the shuffle is any interleaving
+of a string of $A$ with a string of $B$. An NFA can guess, for each symbol, whether it belongs
+to the $A$-part or the $B$-part.
+Define the NFA $N = (Q, \Sigma, \delta, q_0, F)$ where
+\begin{tightlist}
+\li $Q = Q_A \times Q_B$,
+\li $\delta((p, q), c) = \{ (\delta_A(p, c), q), \; (p, \delta_B(q, c)) \}$
+(advance $M_A$ or advance $M_B$),
+\li $q_0 = (q_A, q_B)$,
+\li $F = F_A \times F_B$.
+\end{tightlist}
+
+If $w = a_1b_1\cdots a_kb_k$ with $a = a_1 \cdots a_k \in A$ and $b = b_1 \cdots b_k \in B$, then
+the branch of $N$ that advances $M_A$ on the symbols of the $a_i$'s and $M_B$ on the symbols
+of the $b_i$'s ends in $(\delta_A^*(q_A, a), \delta_B^*(q_B, b)) \in F_A \times F_B$, so $N$ accepts $w$.
+Conversely, any branch of $N$ on $w$ splits the positions of $w$ into those where $M_A$
+advanced (forming a subsequence $a$) and those where $M_B$ advanced (forming $b$), and ends in
+$(\delta_A^*(q_A, a), \delta_B^*(q_B, b))$. If this is in $F$ then $a \in A$, $b \in B$, and
+grouping consecutive positions gives $w = a_1b_1\cdots a_kb_k$ (some pieces possibly empty).
+So $L(N)$ is the shuffle of $A$ and $B$, which is therefore regular.
+\qed
+
+(The construction was tested on sample DFAs against the definition on all short strings.)

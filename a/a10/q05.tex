@@ -1,0 +1,23 @@
+$G$: $S \rightarrow aSb \mid bY \mid Ya$, \ $Y \rightarrow bY \mid aY \mid \ep$.
+
+$Y$ generates every string in $\{a, b\}^*$. So $S$ generates the strings
+$a^n\,b\,y\,b^n$ and $a^n\,y\,a\,b^n$ for $n \geq 0$ and any $y$.
+
+\textsc{Description of $L(G)$:} all strings over $\{a, b\}$ that are \textbf{not} of the form
+$a^nb^n$, i.e.,
+\[
+L(G) = \overline{\{a^nb^n \mid n \geq 0\}}
+\]
+Reason: no string generated is of the form $a^nb^n$, because the middle part, after removing
+$n$ $a$'s on the left and $n$ $b$'s on the right, starts with $b$ or ends with $a$, i.e., it is
+nonempty and not of the form $a^mb^m$.
+Conversely, if $w$ is not of the form $a^nb^n$, remove matching $a \ldots b$ pairs from the
+outside as long as possible: $w = a^n u b^n$ where $u$ does not both start with $a$ and end
+with $b$, and $u \neq \ep$. So $u$ starts with $b$ ($u = by$) or ends with $a$ ($u = ya$),
+and $w$ is generated.
+
+\textsc{CFG for the complement} $\overline{L(G)} = \{a^nb^n \mid n \geq 0\}$:
+\[
+S \rightarrow aSb \mid \ep
+\]
+(Both descriptions were checked by generating all strings of length at most 10.)

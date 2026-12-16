@@ -1,0 +1,14 @@
+$M_{\text{bad}}$ is not a legitimate Turing machine (decider) description because its
+steps cannot all be carried out in a finite amount of time.
+
+Step 1 asks to try \textit{all} settings of $x_1, \ldots, x_k$ to integer values, and step 2 asks to
+evaluate $p$ on all of them. There are infinitely many such settings ($\Z^k$ is infinite), so these
+stages never finish, and the machine never gets to step 3. In particular, \lq\lq otherwise reject''
+can never happen: the machine can only reject after it has checked infinitely many settings,
+so when $p$ has no integer root the machine runs forever.
+Each stage of a TM description must be a finite procedure, so this is not a valid TM.
+
+(It can be repaired into a legitimate \textit{recognizer}: evaluate $p$ on the settings one at a
+time in some order that eventually reaches every setting, e.g., by increasing
+$|x_1| + \cdots + |x_k|$, and accept as soon as a root is found. This machine accepts exactly the
+polynomials with an integer root but loops on the others, so it is a recognizer, not a decider.)

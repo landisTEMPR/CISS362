@@ -1,0 +1,21 @@
+$\Sigma = \{1, 2, 3, 4\}$ and
+$C = \{w \in \Sigma^* \mid \#_1(w) = \#_2(w) \text{ and } \#_3(w) = \#_4(w)\}$.
+
+Suppose $C$ is context-free and let $p$ be its pumping length. Let
+\[
+s = 1^p3^p2^p4^p \in C
+\]
+Write $s = uvxyz$ with $|vxy| \leq p$ and $|vy| \geq 1$, and consider $s' = uv^2xy^2z$.
+Since $|vxy| \leq p$, the substring $vxy$ meets at most two \textit{adjacent} blocks, i.e., it lies in
+$1^p3^p$, in $3^p2^p$ or in $2^p4^p$. Note that the matched pairs $\{1, 2\}$ and $\{3, 4\}$ are never in
+adjacent blocks.
+\begin{tightlist}
+\li If $vy$ contains a 1: $vxy$ does not reach the 2s, so $\#_1(s') > p = \#_2(s')$.
+\li Else if $vy$ contains a 3: $vxy$ does not reach the 4s, so $\#_3(s') > p = \#_4(s')$.
+\li Else if $vy$ contains a 2: $vxy$ does not reach the 1s, so $\#_2(s') > p = \#_1(s')$.
+\li Else $vy$ contains only 4s, and $\#_4(s') > p = \#_3(s')$.
+\end{tightlist}
+
+In all cases $s' \notin C$, contradicting the pumping lemma.
+Therefore $C$ is not context-free.
+\qed

@@ -1,0 +1,52 @@
+(a) False. Counterexample: let $X = Y = \{0\}$.
+Then $X \times Y = \{(0, 0)\}$ and
+\[
+P(X \times Y) = \{ \emptyset, \{(0,0)\} \}
+\]
+which has $2$ elements, while
+\[
+P(X) \times P(Y) =
+\{ (\emptyset, \emptyset), (\emptyset, \{0\}), (\{0\}, \emptyset), (\{0\}, \{0\}) \}
+\]
+which has $4$ elements.
+(Also, the elements of $P(X \times Y)$ are sets of pairs while the elements of
+$P(X) \times P(Y)$ are pairs of sets.)
+So $P(X \times Y) \neq P(X) \times P(Y)$.
+
+(b) False. Counterexample: let $X = \{0\}$ and $Y = \{1\}$.
+Then $X \cup Y = \{0, 1\}$ and $\{0, 1\} \in P(X \cup Y)$.
+But $P(X) \cup P(Y) = \{ \emptyset, \{0\}, \{1\} \}$ does not contain $\{0, 1\}$.
+So $P(X \cup Y) \neq P(X) \cup P(Y)$.
+(It is true that $P(X) \cup P(Y) \subseteq P(X \cup Y)$.)
+
+(c) As literally written, the statement is false because the left side is a set
+and the right side is a number; e.g., for $X = \emptyset$,
+$P(X) = \{\emptyset\} \neq 1 = 2^0$.
+The intended statement is $|P(X)| = 2^{|X|}$ for finite $X$, and this is
+\textbf{true}. Proof by induction on $n = |X|$.
+
+Let $Q(n)$ be the statement: every set $X$ with $|X| = n$ satisfies
+$|P(X)| = 2^n$.
+
+\textsc{Base case $n = 0$.}
+Then $X = \emptyset$ and $P(X) = \{ \emptyset \}$, so $|P(X)| = 1 = 2^0$.
+
+\textsc{Inductive step.}
+Let $n \geq 0$ and assume $Q(n)$.
+Let $X$ be a set with $|X| = n + 1$.
+Pick $x \in X$ and let $X' = X - \{x\}$, so $|X'| = n$.
+Every subset $A$ of $X$ either does not contain $x$, in which case
+$A \subseteq X'$, or contains $x$, in which case $A = A' \cup \{x\}$ for a unique
+$A' \subseteq X'$ (namely $A' = A - \{x\}$).
+So
+\[
+P(X) = P(X') \cup \{ A' \cup \{x\} \mid A' \in P(X') \}
+\]
+where the two sets on the right are disjoint and each has $|P(X')|$ elements.
+By $Q(n)$,
+\[
+|P(X)| = 2 |P(X')| = 2 \cdot 2^n = 2^{n+1}
+\]
+which is $Q(n+1)$.
+By induction, $|P(X)| = 2^{|X|}$ for every finite set $X$.
+\qed

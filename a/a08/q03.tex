@@ -1,0 +1,90 @@
+Let $A$ be regular and let $M = (Q, \Sigma, \delta, q_0, F)$ be a DFA recognizing $A$.
+
+\textsc{Idea (proof by picture).}
+Make two copies of $M$: copy $0$ (\lq\lq nothing dropped yet'') and copy $1$
+(\lq\lq a symbol has been dropped'').
+The NFA starts in copy $0$ and runs $M$ there. At any moment it may guess that the dropped
+symbol $y$ comes now: it jumps with an $\ep$-transition from $q$ in copy $0$ to
+$\delta(q, y)$ in copy $1$, i.e., it simulates reading $y$ without reading anything.
+In copy $1$ it continues to run $M$. Only the accept states of copy $1$ accept.
+
+For example, for the DFA $M$
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_{0}$};
+    \node[state] (q1) at (3, 0) {$q_{1}$};
+    \node[state,accepting] (q2) at (6, 0) {$q_{2}$};
+
+    \path[->]
+    (q0) edge [bend left=15] node {$a$} (q1)
+    (q0) edge  node {$b$} (q2)
+    (q1) edge [bend left=15] node {$a$} (q0)
+    (q1) edge [loop above] node {$b$} ()
+    (q2) edge  node {$a$} (q1)
+    (q2) edge [loop above] node {$b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+(accepting strings with an even number of $a$'s ending in $b$) the construction gives
+the following NFA for DROP-OUT$(L(M))$. The top row is copy $0$, the bottom row is copy $1$,
+and the diagonal and vertical arrows are the $\ep$-moves that \lq\lq drop'' a symbol:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_{0}^{0}$};
+    \node[state] (q1) at (0, -3.2) {$q_{0}^{1}$};
+    \node[state] (q2) at (3, 0) {$q_{1}^{0}$};
+    \node[state] (q3) at (3, -3.2) {$q_{1}^{1}$};
+    \node[state] (q4) at (6, 0) {$q_{2}^{0}$};
+    \node[state,accepting] (q5) at (6, -3.2) {$q_{2}^{1}$};
+
+    \path[->]
+    (q0) edge [bend left=15] node {$a$} (q2)
+    (q1) edge [bend left=15] node {$a$} (q3)
+    (q0) edge  node {$\ep$} (q5)
+    (q0) edge  node {$\ep$} (q3)
+    (q0) edge  node {$b$} (q4)
+    (q1) edge  node {$b$} (q5)
+    (q2) edge [bend left=15] node {$a$} (q0)
+    (q3) edge [bend left=15] node {$a$} (q1)
+    (q2) edge  node {$\ep$} (q1)
+    (q2) edge  node {$\ep$} (q3)
+    (q2) edge [loop above] node {$b$} ()
+    (q3) edge [loop below] node {$b$} ()
+    (q4) edge  node {$a$} (q2)
+    (q5) edge  node {$a$} (q3)
+    (q4) edge  node {$\ep$} (q5)
+    (q4) edge  node {$\ep$} (q3)
+    (q4) edge [loop above] node {$b$} ()
+    (q5) edge [loop below] node {$b$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+\textsc{Formal construction.}
+Define the NFA $N = (Q', \Sigma, \delta', q_0', F')$ where
+\begin{tightlist}
+\li $Q' = Q \times \{0, 1\}$,
+\li $q_0' = (q_0, 0)$,
+\li $F' = F \times \{1\}$,
+\li for $q \in Q$, $a \in \Sigma$, $i \in \{0, 1\}$:
+\[
+\delta'((q, i), a) = \{ (\delta(q, a), i) \}, \,\,\,
+\delta'((q, 0), \ep) = \{ (\delta(q, y), 1) \mid y \in \Sigma \}, \,\,\,
+\delta'((q, 1), \ep) = \emptyset
+\]
+\end{tightlist}
+
+\textsc{Correctness.}
+If $xz \in$ DROP-OUT$(A)$ with $xyz \in A$, then $N$ can read $x$ in copy $0$ reaching
+$(\delta^*(q_0, x), 0)$, take the $\ep$-move to $(\delta^*(q_0, xy), 1)$, then read $z$ in copy $1$
+reaching $(\delta^*(q_0, xyz), 1) \in F'$. So $N$ accepts $xz$.
+Conversely, an accepting computation of $N$ on a string $u$ must use exactly one $\ep$-move
+(it starts in copy $0$, ends in copy $1$, and there is no way back),
+say after reading a prefix $x$ of $u = xz$, guessing symbol $y$. Then it ends in
+$(\delta^*(q_0, xyz), 1)$ with $\delta^*(q_0, xyz) \in F$, so $xyz \in A$ and
+$u = xz \in$ DROP-OUT$(A)$.
+Hence $L(N) =$ DROP-OUT$(A)$, which is therefore regular.
+\qed
+
+(The construction was tested against the definition, on the example above, for all strings of
+length at most 10.)

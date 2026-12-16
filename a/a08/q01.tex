@@ -1,0 +1,30 @@
+(a) $A_1 = \{0^n1^n2^n \mid n \geq 0\}$ (solution in the textbook).
+Suppose $A_1$ is regular with pumping length $p$. Let $s = 0^p1^p2^p \in A_1$.
+If $s = xyz$ with $|xy| \leq p$ and $|y| \geq 1$, then $y = 0^k$ with $k \geq 1$, so
+$xy^2z = 0^{p+k}1^p2^p \notin A_1$. Contradiction; $A_1$ is not regular.
+
+(b) $A_2 = \{www \mid w \in \{a,b\}^*\}$.
+Suppose $A_2$ is regular and let $p$ be its pumping length.
+Let
+\[
+s = a^p b \, a^p b \, a^p b = (a^pb)^3 \in A_2, \,\,\, |s| \geq p
+\]
+Let $s = xyz$ with $|xy| \leq p$, $|y| \geq 1$.
+Then $y$ lies in the first block of $a$'s: $y = a^k$, $k \geq 1$, and
+\[
+xy^2z = a^{p+k} b \, a^p b \, a^p b
+\]
+Suppose $xy^2z = www$. Each copy of $w$ contains the same number of $b$'s and there are $3$
+$b$'s in total, so $w$ contains exactly one $b$: $w = a^i b a^j$.
+Since $xy^2z$ ends with $b$, $j = 0$, so $w = a^ib$ and $www = a^iba^iba^ib$.
+Comparing with $a^{p+k}ba^pba^pb$ gives $i = p + k$ and $i = p$, so $k = 0$,
+a contradiction. Thus $xy^2z \notin A_2$, contradicting the pumping lemma.
+So $A_2$ is not regular.
+\qed
+
+(c) $A_3 = \{a^{2^n} \mid n \geq 0\}$ (solution in the textbook).
+Suppose $A_3$ is regular with pumping length $p$. Let $s = a^{2^p}$.
+If $s = xyz$ with $|xy| \leq p$, $|y| = k \geq 1$, then
+$|xy^2z| = 2^p + k$ and $2^p < 2^p + k \leq 2^p + p < 2^p + 2^p = 2^{p+1}$.
+So $|xy^2z|$ lies strictly between two consecutive powers of $2$, and $xy^2z \notin A_3$.
+Contradiction; $A_3$ is not regular.

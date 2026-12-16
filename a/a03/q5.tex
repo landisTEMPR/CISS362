@@ -1,0 +1,76 @@
+Besides the facts C1--C8, L1--L4, R1--R2, I will use the following:
+\begin{mylist}
+\item[F1] $(xy)^R = y^R x^R$ for all $x, y \in \Sigma^*$ (proven in Q3--Q4).
+\item[F2] If $a \in \Sigma$, then $a^R = a$.
+Proof: $a^R = (a \cdot \ep)^R = \ep^R \cdot a = \ep \cdot a = a$ by C7, R2, R1, C4.
+\item[F3] $|xy| = |x| + |y|$ and $|x^R| = |x|$ (basic facts about length).
+\item[F4] (Cancellation) If $a, b \in \Sigma$ and $u, v \in \Sigma^*$ with $au = bv$,
+then $a = b$ and $u = v$ (a word has a unique first symbol, C8).
+Similarly if $ua = vb$ then $a = b$ and $u = v$; and if $aub = avb$ then $u = v$.
+\end{mylist}
+
+Let $P(n)$ be the statement:
+for every $x \in \Sigma^*$ with $|x| = n$,
+$x = x^R$ iff
+(a) $|x| = 0$, or (b) $|x| = 1$, or (c) $x = x'x''x'$ with $x' \in \Sigma$ and
+$x'' = (x'')^R$.
+We prove $P(n)$ for all $n \geq 0$ by strong induction on $n$.
+
+\textsc{($\Longleftarrow$, for every $n$).}
+This direction does not depend on $n$, so I prove it once.
+\begin{tightlist}
+\li If (a) holds, then $x = \ep$ by Q1, and $x^R = \ep^R = \ep = x$ by R1.
+\li If (b) holds, then $x \neq \ep$ so $x = x'x''$ with $x' \in \Sigma$ (C8) and
+$1 = |x| = 1 + |x''|$ (L2), so $|x''| = 0$ and $x'' = \ep$ (Q1).
+Hence $x = x'\ep = x'$ (C6) is a single symbol, and $x^R = x$ by F2.
+\li If (c) holds, $x = x'x''x'$ with $x' \in \Sigma$ and $x'' = (x'')^R$. Then
+\begin{align*}
+x^R
+&= (x' \cdot (x''x'))^R \\
+&= (x''x')^R \, (x')^R          & & \text{by F1} \\
+&= (x')^R \, (x'')^R \, (x')^R  & & \text{by F1} \\
+&= x' \, (x'')^R \, x'          & & \text{by F2} \\
+&= x' x'' x'                    & & \text{since $x''$ is a palindrome} \\
+&= x
+\end{align*}
+\end{tightlist}
+
+So in all three cases $x = x^R$.
+
+\textsc{($\Longrightarrow$).}
+
+\textit{Base case $n = 0$.} If $|x| = 0$ then (a) holds.
+
+\textit{Base case $n = 1$.} If $|x| = 1$ then (b) holds.
+
+\textit{Inductive step.}
+Let $n \geq 1$ and assume $P(0), \ldots, P(n)$.
+Let $x \in \Sigma^*$ with $|x| = n + 1 \geq 2$ and $x = x^R$.
+Since $|x| \neq 0$, $x \neq \ep$ (Q2), so by C8,
+$x = a z$ with $a \in \Sigma$, $z \in \Sigma^*$, and $|z| = n \geq 1$ (L2).
+By R2, $x^R = z^R a$.
+Since $|z^R| = |z| \geq 1$ (F3), $z^R \neq \ep$, so by C8
+$z^R = b w$ with $b \in \Sigma$, $w \in \Sigma^*$. Then
+\[
+a z = x = x^R = z^R a = b w a
+\]
+By F4, $a = b$ and $z = wa$. Therefore
+\[
+x = a z = a w a
+\]
+Now compute $x^R$ as in the ($\Longleftarrow$) part:
+$x^R = (awa)^R = a^R w^R a^R = a w^R a$ (F1, F2).
+Since $x = x^R$, $a w a = a w^R a$, and by F4, $w = w^R$.
+So $x = x' x'' x'$ with $x' = a \in \Sigma$ and $x'' = w$ a palindrome,
+i.e., (c) holds.
+Hence $P(n+1)$ holds.
+
+(The inductive step does not actually need the induction hypothesis because
+(c) only asks that $x''$ is a palindrome. If one unrolls (c) recursively,
+i.e., asks that $x''$ itself satisfies (a), (b) or (c), then the
+induction hypothesis $P(n - 1)$ applied to $x'' = w$, with $|w| = n - 1$,
+is exactly what is needed.)
+
+By strong induction, $P(n)$ holds for all $n \geq 0$, i.e.,
+$x$ is a palindrome iff (a), (b) or (c) holds.
+\qed

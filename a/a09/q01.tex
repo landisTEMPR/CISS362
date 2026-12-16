@@ -1,5 +1,40 @@
-
 (a)
+\begin{align*}
+  E &\implies T \implies F \implies \texttt{a}
+\end{align*}
+\begin{python}
+from latextool_basic import *
+p = Plot()
+
+d = positions(r"""
+A
+B
+C
+D
+""", xscale=0.7)
+edges = {'A':['B'],
+  'B':['C'],
+  'C':['D'],
+  }
+labels = {'A':r'$E$',
+  'B':r'$T$',
+  'C':r'$F$',
+  'D':r'\texttt{a}',
+}
+
+def draw(p, d, edges):
+    rects = {}
+    for k,(x,y) in d.items():
+        rects[k] = Rect(x0=x, y0=y-0.3, x1=x, y1=y+0.3, label=labels[k],
+                        name=k, linecolor='white')
+        p += rects[k]
+    for k,v in edges.items():
+        for _ in v:
+            p += Line(points=[rects[k].bottom(), rects[_].top()])
+
+draw(p, d, edges)
+print(p)
+\end{python}
 
 (b)
 \begin{align*}
@@ -54,6 +89,132 @@ draw(p, d, edges)
 print(p)
 \end{python}
 
+\newpage
 (c)
+\begin{align*}
+  E &\implies E \texttt{+} T \\
+  &\implies E \texttt{+} T \texttt{+} T \\
+  &\implies T \texttt{+} T \texttt{+} T \\
+  &\implies F \texttt{+} T \texttt{+} T \\
+  &\implies \texttt{a+} T \texttt{+} T \\
+  &\implies \texttt{a+} F \texttt{+} T \\
+  &\implies \texttt{a+a+} T \\
+  &\implies \texttt{a+a+} F \\
+  &\implies \texttt{a+a+a}
+\end{align*}
+\begin{python}
+from latextool_basic import *
+p = Plot()
 
+d = positions(r"""
+     A
+  B   K L
+C G H   M
+D   I   N
+E   J
+F
+""", xscale=0.7)
+edges = {'A':['B', 'K', 'L'],
+  'B':['C', 'G', 'H'],
+  'C':['D'],
+  'D':['E'],
+  'E':['F'],
+  'H':['I'],
+  'I':['J'],
+  'L':['M'],
+  'M':['N'],
+  }
+labels = {'A':r'$E$',
+  'B':r'$E$',
+  'C':r'$E$',
+  'D':r'$T$',
+  'E':r'$F$',
+  'F':r'\texttt{a}',
+  'G':r'\texttt{+}',
+  'H':r'$T$',
+  'I':r'$F$',
+  'J':r'\texttt{a}',
+  'K':r'\texttt{+}',
+  'L':r'$T$',
+  'M':r'$F$',
+  'N':r'\texttt{a}',
+}
+
+def draw(p, d, edges):
+    rects = {}
+    for k,(x,y) in d.items():
+        rects[k] = Rect(x0=x, y0=y-0.3, x1=x, y1=y+0.3, label=labels[k],
+                        name=k, linecolor='white')
+        p += rects[k]
+    for k,v in edges.items():
+        for _ in v:
+            p += Line(points=[rects[k].bottom(), rects[_].top()])
+
+draw(p, d, edges)
+print(p)
+\end{python}
+
+\newpage
 (d)
+\begin{align*}
+  E &\implies T \implies F \implies \texttt{(} E \texttt{)}
+     \implies \texttt{(} T \texttt{)} \implies \texttt{(} F \texttt{)}
+     \implies \texttt{((} E \texttt{))} \\
+  &\implies \texttt{((} T \texttt{))} \implies \texttt{((} F \texttt{))}
+     \implies \texttt{((a))}
+\end{align*}
+\begin{python}
+from latextool_basic import *
+p = Plot()
+
+d = positions(r"""
+    A
+    B
+    C
+D   E   N
+    F
+    G
+  H I M
+    J
+    K
+    L
+""", xscale=0.7)
+edges = {'A':['B'],
+  'B':['C'],
+  'C':['D', 'E', 'N'],
+  'E':['F'],
+  'F':['G'],
+  'G':['H', 'I', 'M'],
+  'I':['J'],
+  'J':['K'],
+  'K':['L'],
+  }
+labels = {'A':r'$E$',
+  'B':r'$T$',
+  'C':r'$F$',
+  'D':r'\texttt{(}',
+  'E':r'$E$',
+  'F':r'$T$',
+  'G':r'$F$',
+  'H':r'\texttt{(}',
+  'I':r'$E$',
+  'J':r'$T$',
+  'K':r'$F$',
+  'L':r'\texttt{a}',
+  'M':r'\texttt{)}',
+  'N':r'\texttt{)}',
+}
+
+def draw(p, d, edges):
+    rects = {}
+    for k,(x,y) in d.items():
+        rects[k] = Rect(x0=x, y0=y-0.3, x1=x, y1=y+0.3, label=labels[k],
+                        name=k, linecolor='white')
+        p += rects[k]
+    for k,v in edges.items():
+        for _ in v:
+            p += Line(points=[rects[k].bottom(), rects[_].top()])
+
+draw(p, d, edges)
+print(p)
+\end{python}

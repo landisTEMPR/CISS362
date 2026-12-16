@@ -1,0 +1,29 @@
+$G_4$: $E \rightarrow E + T \mid T$, \ $T \rightarrow T \times F \mid F$, \
+$F \rightarrow (E) \mid a$.
+
+Following Theorem 2.20, the PDA has states $q_{\text{start}}$, $q_{\text{loop}}$, $q_{\text{accept}}$
+(plus the extra states needed to push a string one symbol at a time, which are drawn using the
+shorthand $c, b \rightarrow xyz$ meaning \lq\lq push the string $xyz$, with $x$ on top'').
+\begin{tightlist}
+\li $q_{\text{start}}$: push $\$$ and the start variable $E$.
+\li In $q_{\text{loop}}$: if a variable is on top, replace it by the right side of one of its rules
+($\ep, A \rightarrow w$); if a terminal is on top, read the same terminal from the input and pop it
+($c, c \rightarrow \ep$).
+\li When $\$$ is on top, pop it and go to $q_{\text{accept}}$.
+\end{tightlist}
+
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_{\text{start}}$};
+    \node[state] (q1) at (4, 0) {$q_{\text{loop}}$};
+    \node[state,accepting] (q2) at (8, 0) {$q_{\text{accept}}$};
+
+    \path[->]
+    (q0) edge  node {\begin{tabular}{c}$\ep, \ep \rightarrow E\$$\end{tabular}} (q1)
+    (q1) edge [loop above] node {\begin{tabular}{c}$\ep, E \rightarrow E+T$\\$\ep, E \rightarrow T$\\$\ep, T \rightarrow T\times F$\\$\ep, T \rightarrow F$\\$\ep, F \rightarrow (E)$\\$\ep, F \rightarrow a$\\$a, a \rightarrow \ep$\\$+, + \rightarrow \ep$\\$\times , \times  \rightarrow \ep$\\$(, ( \rightarrow \ep$\\$), ) \rightarrow \ep$\end{tabular}} ()
+    (q1) edge  node {\begin{tabular}{c}$\ep, \$ \rightarrow \ep$\end{tabular}} (q2)
+    ;
+  \end{tikzpicture}
+\end{center}
+(The PDA was checked by simulation against the language of $G_4$ on all strings over
+$\{a, +, \times, (, )\}$ of length at most 5.)

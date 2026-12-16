@@ -1,0 +1,36 @@
+Each symbol is a column $\left[\begin{smallmatrix}x\\y\end{smallmatrix}\right]$.
+Again we show that $C^R$ is regular and use Problem 1.31.
+In $C^R$ the columns are read least significant bit first.
+Since $3x = x + 2x$, and the $i$-th bit of $2x$ is the $(i-1)$-st bit of $x$, the bottom bit in
+column $i$ must be $(x_i + x_{i-1} + \text{carry}) \bmod 2$.
+So the DFA remembers the previous top bit $p$ and the carry $k$: state $q_{pk}$.
+On column $\left[\begin{smallmatrix}x\\y\end{smallmatrix}\right]$ in state $q_{pk}$, let
+$s = x + p + k$ ($\leq 3$, so the carry stays in $\{0,1\}$).
+If $s \bmod 2 = y$ go to $q_{x \lfloor s/2 \rfloor}$, otherwise go to the dead state $d$.
+At the end, the bits of $3x$ that have not been written yet are $p + k$, which must be $0$
+(the bottom row has the same length as the top row), so $q_{00}$ is the only accept state:
+(Missing transitions go to a dead state $d$, which is not drawn.)
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$q_{00}$};
+    \node[state] (q1) at (4, 0) {$q_{10}$};
+    \node[state] (q2) at (0, -3.5) {$q_{01}$};
+    \node[state] (q3) at (4, -3.5) {$q_{11}$};
+
+    \path[->]
+    (q0) edge [loop above] node {$\left[\begin{smallmatrix}0\\0\end{smallmatrix}\right]$} ()
+    (q0) edge [bend left=15] node {$\left[\begin{smallmatrix}1\\1\end{smallmatrix}\right]$} (q1)
+    (q2) edge  node {$\left[\begin{smallmatrix}0\\1\end{smallmatrix}\right]$} (q0)
+    (q2) edge [bend left=15] node {$\left[\begin{smallmatrix}1\\0\end{smallmatrix}\right]$} (q3)
+    (q1) edge [bend left=15] node {$\left[\begin{smallmatrix}0\\1\end{smallmatrix}\right]$} (q0)
+    (q1) edge  node {$\left[\begin{smallmatrix}1\\0\end{smallmatrix}\right]$} (q3)
+    (q3) edge [bend left=15] node {$\left[\begin{smallmatrix}0\\0\end{smallmatrix}\right]$} (q2)
+    (q3) edge [loop below] node {$\left[\begin{smallmatrix}1\\1\end{smallmatrix}\right]$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+Hence $C^R$ is regular, and so $C = (C^R)^R$ is regular by Problem 1.31.
+(For example $\left[\begin{smallmatrix}0\\0\end{smallmatrix}\right]
+\left[\begin{smallmatrix}0\\1\end{smallmatrix}\right]
+\left[\begin{smallmatrix}1\\1\end{smallmatrix}\right] \in C$: the top row is $001 = 1$ and the
+bottom row is $011 = 3$.)

@@ -1,79 +1,95 @@
-
-(b)
+(b) $\{w \mid w \text{ contains the substring } 0101\}$ with five states:
 \begin{center}
   \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (2.2, 0) {$q_1$};
+    \node[state] (q2) at (4.4, 0) {$q_2$};
+    \node[state] (q3) at (6.6, 0) {$q_3$};
+    \node[state,accepting] (q4) at (8.8, 0) {$q_4$};
+
+    \path[->]
+    (q0) edge  node {$0$} (q1)
+    (q0) edge [loop above] node {$0,1$} ()
+    (q1) edge  node {$1$} (q2)
+    (q2) edge  node {$0$} (q3)
+    (q3) edge  node {$1$} (q4)
+    (q4) edge [loop above] node {$0,1$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(c) $\{w \mid w \text{ contains an even number of 0s, or contains exactly two 1s}\}$ with six states. The top branch ($e$/$o$) tracks the parity of 0s and the bottom branch ($c_i$) counts the 1s:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state,accepting] (q1) at (2.5, 1.5) {$e$};
+    \node[state] (q2) at (5.5, 1.5) {$o$};
+    \node[state] (q3) at (2.5, -1.5) {$c_0$};
+    \node[state] (q4) at (5, -1.5) {$c_1$};
+    \node[state,accepting] (q5) at (7.5, -1.5) {$c_2$};
+
+    \path[->]
+    (q0) edge  node {$\ep$} (q1)
+    (q0) edge  node {$\ep$} (q3)
+    (q1) edge [loop above] node {$1$} ()
+    (q1) edge [bend left=15] node {$0$} (q2)
+    (q2) edge [bend left=15] node {$0$} (q1)
+    (q2) edge [loop above] node {$1$} ()
+    (q3) edge [loop below] node {$0$} ()
+    (q3) edge  node {$1$} (q4)
+    (q4) edge [loop below] node {$0$} ()
+    (q4) edge  node {$1$} (q5)
+    (q5) edge [loop below] node {$0$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(d) $\{0\}$ with two states:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state,accepting] (q1) at (2.5, 0) {$q_1$};
+
+    \path[->]
+    (q0) edge  node {$0$} (q1)
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(e) $0^*1^*0^+$ with three states:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (2.5, 0) {$q_1$};
+    \node[state,accepting] (q2) at (5, 0) {$q_2$};
+
+    \path[->]
+    (q0) edge [loop above] node {$0$} ()
+    (q0) edge  node {$\ep$} (q1)
+    (q1) edge [loop above] node {$1$} ()
+    (q1) edge  node {$0$} (q2)
+    (q2) edge [loop above] node {$0$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(g) $\{\ep\}$ with one state:
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial,accepting] (q0) at (0, 0) {$q_0$};
 
     \path[->]
     ;
   \end{tikzpicture}
 \end{center}
 
-
-
-(c)
+(h) $0^*$ with one state:
 \begin{center}
   \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
+    \node[state,initial,accepting] (q0) at (0, 0) {$q_0$};
 
     \path[->]
-    ;
-  \end{tikzpicture}
-\end{center}
-
-
-
-
-(d)
-\begin{center}
-  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
-
-    \path[->]
-    ;
-  \end{tikzpicture}
-\end{center}
-
-
-
-(e)
-\begin{center}
-  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
-
-    \path[->]
-    ;
-  \end{tikzpicture}
-\end{center}
-
-
-
-
-(g)
-\begin{center}
-  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
-
-    \path[->]
-    ;
-  \end{tikzpicture}
-\end{center}
-
-
-
-
-(h)
-\begin{center}
-  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
-    
-    \node[state,initial]   (q0) at (0, 0) {$q_0$};
-
-    \path[->]
+    (q0) edge [loop above] node {$0$} ()
     ;
   \end{tikzpicture}
 \end{center}

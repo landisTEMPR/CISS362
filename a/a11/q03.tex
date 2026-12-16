@@ -1,24 +1,268 @@
+The TMs below were implemented and tested with a small simulator, \verb!tm.py! (in this
+directory; run \verb!python tm.py!). Each line \verb!q s -> r t M! means: in state \verb!q! reading
+\verb!s!, go to state \verb!r!, write \verb!t! and move \verb!M! ($\in \{L, R\}$); \verb!_! is the
+blank. A missing transition means reject. Symbols \verb!0^!, \verb!1^!, \verb!x^!, \ldots are
+\lq\lq marked'' versions used only for the first cell so the machine can find the left end of the
+tape. Each machine was tested on all inputs of length at most 10 (at most 7 for (d)).
+(If your simulator uses a different input format, the tables translate line by line.)
 
-(b)
+
+(b) $\{w \mid w \text{ contains twice as many 0s as 1s}\}$.
+
+\textit{Implementation-level description.} $M$ = \lq\lq On input $w$:
+\begin{mylist}
+\item If the tape is empty, \textit{accept}. Mark the first cell.
+\item Scan right from the left end for an uncrossed 1. If there is none, go to stage 5.
+Otherwise cross it off.
+\item Return to the left end and scan right for an uncrossed 0; if there is none, \textit{reject};
+otherwise cross it off.
+\item Repeat stage 3 once more (a second 0), then go to stage 2.
+\item Return to the left end and scan the tape. If any uncrossed 0 remains, \textit{reject};
+otherwise \textit{accept}.''
+\end{mylist}
+
+Each round crosses off one 1 and two 0s, so the input is accepted iff the 0s and 1s run out
+together, i.e., iff $\#0 = 2 \cdot \#1$.
 \begin{answercode}
-
+chk    0   -> qreject  0   R
+chk    0^  -> qreject  0^  R
+chk    1   -> qreject  1   R
+chk    1^  -> qreject  1^  R
+chk    _   -> qaccept  _   R
+chk    x   -> chk      x   R
+chk    x^  -> chk      x^  R
+find0  0   -> find0    0   R
+find0  0^  -> find0    0^  R
+find0  1   -> rw1      x   L
+find0  1^  -> rw1      x^  L
+find0  _   -> rwc      _   L
+find0  x   -> find0    x   R
+find0  x^  -> find0    x^  R
+find1  0   -> rw2      x   L
+find1  0^  -> rw2      x^  L
+find1  1   -> find1    1   R
+find1  1^  -> find1    1^  R
+find1  _   -> qreject  _   R
+find1  x   -> find1    x   R
+find1  x^  -> find1    x^  R
+find2  0   -> rw0      x   L
+find2  0^  -> rw0      x^  L
+find2  1   -> find2    1   R
+find2  1^  -> find2    1^  R
+find2  _   -> qreject  _   R
+find2  x   -> find2    x   R
+find2  x^  -> find2    x^  R
+q0     0   -> find0    0^  L
+q0     1   -> find0    1^  L
+q0     _   -> qaccept  _   R
+rw0    0   -> rw0      0   L
+rw0    0^  -> find0    0^  L
+rw0    1   -> rw0      1   L
+rw0    1^  -> find0    1^  L
+rw0    x   -> rw0      x   L
+rw0    x^  -> find0    x^  L
+rw1    0   -> rw1      0   L
+rw1    0^  -> find1    0^  L
+rw1    1   -> rw1      1   L
+rw1    1^  -> find1    1^  L
+rw1    x   -> rw1      x   L
+rw1    x^  -> find1    x^  L
+rw2    0   -> rw2      0   L
+rw2    0^  -> find2    0^  L
+rw2    1   -> rw2      1   L
+rw2    1^  -> find2    1^  L
+rw2    x   -> rw2      x   L
+rw2    x^  -> find2    x^  L
+rwc    0   -> rwc      0   L
+rwc    0^  -> chk      0^  L
+rwc    1   -> rwc      1   L
+rwc    1^  -> chk      1^  L
+rwc    x   -> rwc      x   L
+rwc    x^  -> chk      x^  L
 \end{answercode}
+
 (Put your code above.)
 
+\newpage
+(c) $\{w \mid w \text{ does not contain twice as many 0s as 1s}\}$.
 
-(c)
+\textit{Implementation-level description.} Run the decider from (b) and output the opposite answer:
+since that machine always halts, swapping $q_{\text{accept}}$ and $q_{\text{reject}}$ gives a decider
+for the complement. In the code, every missing transition of (b) is first made an explicit move
+to \verb!qreject!, and then \verb!qaccept! and \verb!qreject! are swapped.
 \begin{answercode}
-
+chk    0   -> qaccept  0   R
+chk    0^  -> qaccept  0^  R
+chk    1   -> qaccept  1   R
+chk    1^  -> qaccept  1^  R
+chk    _   -> qreject  _   R
+chk    x   -> chk      x   R
+chk    x^  -> chk      x^  R
+find0  0   -> find0    0   R
+find0  0^  -> find0    0^  R
+find0  1   -> rw1      x   L
+find0  1^  -> rw1      x^  L
+find0  _   -> rwc      _   L
+find0  x   -> find0    x   R
+find0  x^  -> find0    x^  R
+find1  0   -> rw2      x   L
+find1  0^  -> rw2      x^  L
+find1  1   -> find1    1   R
+find1  1^  -> find1    1^  R
+find1  _   -> qaccept  _   R
+find1  x   -> find1    x   R
+find1  x^  -> find1    x^  R
+find2  0   -> rw0      x   L
+find2  0^  -> rw0      x^  L
+find2  1   -> find2    1   R
+find2  1^  -> find2    1^  R
+find2  _   -> qaccept  _   R
+find2  x   -> find2    x   R
+find2  x^  -> find2    x^  R
+q0     0   -> find0    0^  L
+q0     0^  -> qaccept  0^  R
+q0     1   -> find0    1^  L
+q0     1^  -> qaccept  1^  R
+q0     _   -> qreject  _   R
+q0     x   -> qaccept  x   R
+q0     x^  -> qaccept  x^  R
+rw0    0   -> rw0      0   L
+rw0    0^  -> find0    0^  L
+rw0    1   -> rw0      1   L
+rw0    1^  -> find0    1^  L
+rw0    _   -> qaccept  _   R
+rw0    x   -> rw0      x   L
+rw0    x^  -> find0    x^  L
+rw1    0   -> rw1      0   L
+rw1    0^  -> find1    0^  L
+rw1    1   -> rw1      1   L
+rw1    1^  -> find1    1^  L
+rw1    _   -> qaccept  _   R
+rw1    x   -> rw1      x   L
+rw1    x^  -> find1    x^  L
+rw2    0   -> rw2      0   L
+rw2    0^  -> find2    0^  L
+rw2    1   -> rw2      1   L
+rw2    1^  -> find2    1^  L
+rw2    _   -> qaccept  _   R
+rw2    x   -> rw2      x   L
+rw2    x^  -> find2    x^  L
+rwc    0   -> rwc      0   L
+rwc    0^  -> chk      0^  L
+rwc    1   -> rwc      1   L
+rwc    1^  -> chk      1^  L
+rwc    _   -> qaccept  _   R
+rwc    x   -> rwc      x   L
+rwc    x^  -> chk      x^  L
 \end{answercode}
 
 
-(d)
-\begin{answercode}
+\newpage
+(d) $\{w \in \{a,b,c\}^* \mid w \text{ has the same number of $a$'s, $b$'s and $c$'s}\}$.
 
+\textit{Implementation-level description.} $M$ = \lq\lq On input $w$:
+\begin{mylist}
+\item If the tape is empty, \textit{accept}. Mark the first cell.
+\item Scan from the left end for an uncrossed $a$. If there is none, go to stage 5;
+otherwise cross it off.
+\item Return to the left end and find and cross off an uncrossed $b$; if there is none,
+\textit{reject}.
+\item Return to the left end and find and cross off an uncrossed $c$; if there is none,
+\textit{reject}. Go to stage 2.
+\item Return to the left end and scan the tape. If any uncrossed symbol remains, \textit{reject};
+otherwise \textit{accept}.''
+\end{mylist}
+
+\begin{answercode}
+chk    _   -> qaccept  _   R
+chk    a   -> qreject  a   R
+chk    a^  -> qreject  a^  R
+chk    b   -> qreject  b   R
+chk    b^  -> qreject  b^  R
+chk    c   -> qreject  c   R
+chk    c^  -> qreject  c^  R
+chk    x   -> chk      x   R
+chk    x^  -> chk      x^  R
+find0  _   -> rwc      _   L
+find0  a   -> rw1      x   L
+find0  a^  -> rw1      x^  L
+find0  b   -> find0    b   R
+find0  b^  -> find0    b^  R
+find0  c   -> find0    c   R
+find0  c^  -> find0    c^  R
+find0  x   -> find0    x   R
+find0  x^  -> find0    x^  R
+find1  _   -> qreject  _   R
+find1  a   -> find1    a   R
+find1  a^  -> find1    a^  R
+find1  b   -> rw2      x   L
+find1  b^  -> rw2      x^  L
+find1  c   -> find1    c   R
+find1  c^  -> find1    c^  R
+find1  x   -> find1    x   R
+find1  x^  -> find1    x^  R
+find2  _   -> qreject  _   R
+find2  a   -> find2    a   R
+find2  a^  -> find2    a^  R
+find2  b   -> find2    b   R
+find2  b^  -> find2    b^  R
+find2  c   -> rw0      x   L
+find2  c^  -> rw0      x^  L
+find2  x   -> find2    x   R
+find2  x^  -> find2    x^  R
+q0     _   -> qaccept  _   R
+q0     a   -> find0    a^  L
+q0     b   -> find0    b^  L
+q0     c   -> find0    c^  L
+rw0    a   -> rw0      a   L
+rw0    a^  -> find0    a^  L
+rw0    b   -> rw0      b   L
+rw0    b^  -> find0    b^  L
+rw0    c   -> rw0      c   L
+rw0    c^  -> find0    c^  L
+rw0    x   -> rw0      x   L
+rw0    x^  -> find0    x^  L
+rw1    a   -> rw1      a   L
+rw1    a^  -> find1    a^  L
+rw1    b   -> rw1      b   L
+rw1    b^  -> find1    b^  L
+rw1    c   -> rw1      c   L
+rw1    c^  -> find1    c^  L
+rw1    x   -> rw1      x   L
+rw1    x^  -> find1    x^  L
+rw2    a   -> rw2      a   L
+rw2    a^  -> find2    a^  L
+rw2    b   -> rw2      b   L
+rw2    b^  -> find2    b^  L
+rw2    c   -> rw2      c   L
+rw2    c^  -> find2    c^  L
+rw2    x   -> rw2      x   L
+rw2    x^  -> find2    x^  L
+rwc    a   -> rwc      a   L
+rwc    a^  -> chk      a^  L
+rwc    b   -> rwc      b   L
+rwc    b^  -> chk      b^  L
+rwc    c   -> rwc      c   L
+rwc    c^  -> chk      c^  L
+rwc    x   -> rwc      x   L
+rwc    x^  -> chk      x^  L
 \end{answercode}
 
-(e)
-\begin{answercode}
 
-\end{answercode}
+\newpage
+(e) (Optional.) Implementation-level description of a TM deciding
+$\{1^n \mid n \text{ is prime}\}$.
+$M$ = \lq\lq On input $1^n$:
+\begin{mylist}
+\item If $n < 2$, \textit{reject}.
+\item Write the divisor $d = 2$ in unary on a second region of the tape (after a $\#$).
+\item If $d = n$ (compare by matching symbols), \textit{accept}.
+\item Test whether $d$ divides $n$: repeatedly cross off $d$ symbols of the input (using the copy
+of $d$ as a counter, restoring it after each pass). If the input runs out exactly at the end of a
+pass, $d \mid n$: \textit{reject}. Otherwise restore the input.
+\item Increase $d$ by one and go to stage 3.''
+\end{mylist}
 
+Since $d$ only goes up to $n$, $M$ always halts. To decide the composite numbers, swap
+\textit{accept} and \textit{reject} after stage 1, i.e., reject $n < 2$ and otherwise output the
+opposite of $M$.

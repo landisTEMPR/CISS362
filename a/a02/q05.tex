@@ -1,0 +1,26 @@
+\textsc{Proof.}
+Let $a, b$ be integers with $a \geq 0$ and $b > 0$.
+Consider the set
+\[
+S = \{ a - bq \mid q \in \Z, \; q \geq 0, \; a - bq \geq 0 \}
+\]
+$S$ is a subset of $\N$.
+$S$ is nonempty: for $q = 0$ we get $a - b \cdot 0 = a \geq 0$, so $a \in S$.
+By WOP, $S$ has a least element $r$.
+Since $r \in S$, there is some integer $q \geq 0$ with
+\[
+r = a - bq, \,\,\, r \geq 0
+\]
+i.e., $a = bq + r$ with $q \geq 0$ and $0 \leq r$.
+
+It remains to show $r < b$.
+Suppose not, i.e., $r \geq b$.
+Let $r' = r - b = a - b(q + 1)$.
+Then $r' \geq 0$ and $q + 1 \geq 0$, so $r' \in S$.
+But $b > 0$ implies $r' = r - b < r$, contradicting the fact that $r$ is the
+least element of $S$.
+Therefore $r < b$.
+
+So we have found integers $q \geq 0$ and $r$ with
+$a = bq + r$ and $0 \leq r < b$.
+\qed

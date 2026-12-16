@@ -1,0 +1,38 @@
+$\Sigma = \{a, b, /, \#\}$.
+
+(a) DFA. $q_0 \xrightarrow{/} q_1 \xrightarrow{\#} q_2$ reads the opening delimiter.
+In $q_2$ we are inside the comment and the last symbol read is not $\#$;
+in $q_3$ we are inside the comment and the last symbol read is $\#$.
+Reading $/$ in $q_3$ closes the comment ($q_4$). Any symbol after the comment is closed,
+or a bad opening, goes to the dead state $d$.
+\begin{center}
+  \begin{tikzpicture}[shorten >=1pt,>=triangle 60,double distance=2pt,node distance=2cm,auto,initial text=]
+    \node[state,initial] (q0) at (0, 0) {$q_0$};
+    \node[state] (q1) at (2.5, 0) {$q_1$};
+    \node[state] (q2) at (5, 0) {$q_2$};
+    \node[state] (q3) at (7.5, 0) {$q_3$};
+    \node[state,accepting] (q4) at (10, 0) {$q_4$};
+    \node[state] (q5) at (5, -3) {$d$};
+
+    \path[->]
+    (q0) edge  node {$/$} (q1)
+    (q0) edge [bend right=20] node {$a,b,\#$} (q5)
+    (q1) edge  node {$\#$} (q2)
+    (q1) edge  node {$a,b,/$} (q5)
+    (q2) edge [loop above] node {$a,b,/$} ()
+    (q2) edge [bend left=30] node {$\#$} (q3)
+    (q3) edge [loop above] node {$\#$} ()
+    (q3) edge [bend left=30] node {$a,b$} (q2)
+    (q3) edge  node {$/$} (q4)
+    (q4) edge [bend left=20] node {$a,b,/,\#$} (q5)
+    (q5) edge [loop below] node {$a,b,/,\#$} ()
+    ;
+  \end{tikzpicture}
+\end{center}
+
+(b) Regular expression (obtained by reading off the loops at $q_2$, $q_3$):
+\[
+/\#\big(a \cup b \cup / \cup \#\#^*(a \cup b)\big)^*\#\#^*/
+\]
+Inside the comment, every maximal block of $\#$'s other than the last one must be followed by
+$a$ or $b$ (not by $/$); the last block of $\#$'s is followed by the closing $/$.
