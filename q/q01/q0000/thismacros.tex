@@ -1,4 +1,4 @@
-\newcommand\topmattertwo{
+\providecommand\topmattertwo{
 \topmatter
 \score \\ \\
 Open \texttt{main.tex} and enter answers (look for
@@ -9,15 +9,15 @@ To build a gzip-tar file, in bash shell execute \texttt{make s} and
 you'll get \texttt{submit.tar.gz}.
 }
 
-\newcommand\tf{T or F or M}
-\newcommand\answerbox[1]{\textbox{\phantom{|}\hspace{-4mm}#1}}
-\newcommand\codebox[1]{\begin{console}#1\end{console}}
+\providecommand\tf{T or F or M}
+\providecommand\answerbox[1]{\textbox{\phantom{|}\hspace{-4mm}#1}}
+\providecommand\codebox[1]{\begin{console}#1\end{console}}
 
-\newcommand{\cmark}{\textred{\ding{51}}}
-\newcommand{\xmark}{\textred{\ding{55}}}
+\providecommand{\cmark}{\textred{\ding{51}}}
+\providecommand{\xmark}{\textred{\ding{55}}}
 
-\newcounter{qc}
-\newcommand\nextq{
+\ifcsname c@qc\endcsname\else\newcounter{qc}\fi
+\providecommand\nextq{
 %\newpage
 \addtocounter{qc}{1}
 Q{\theqc}.
@@ -27,6 +27,7 @@ Q{\theqc}.
  {answercode}{Verbatim}
  {frame=single,fontsize=\footnotesize}
 
+\let\largebox\relax\let\endlargebox\relax
 \newenvironment{largebox}[1]{%
  \boxparone{#1}
 }
@@ -42,15 +43,17 @@ Q{\theqc}.
  \]
 }
 
+\let\answerlong\relax\let\endanswerlong\relax
 \NewEnviron{answerlong}%
   {\vspace{-1mm} \global\let\tmp\BODY\aftergroup\doboxpar}
 
-\newcommand\doboxpar{%
+\providecommand\doboxpar{%
   \let\quote=\oldquote
   \let\endquote=\endoldquote
   \boxpar{\tmp}
 }
 
+\let\mcq\relax\let\endmcq\relax
 \newenvironment{mcq}[7]%
 {% begin code
 #1 \dotfill{#2}
@@ -66,7 +69,7 @@ Q{\theqc}.
 } 
 
 \renewcommand\EMAIL{}
-\newcommand\score{%
+\providecommand\score{%
 \vspace{-0.6in}
 \begin{flushright}
 Score: \answerbox{\POINTS}
@@ -76,11 +79,11 @@ Score: \answerbox{\POINTS}
 \vspace{0.2in}
 }
 
-\newcommand\blankline{\mbox{}\\ }
+\providecommand\blankline{\mbox{}\\ }
 
-\newcommand\ANSWER{\textsc{Answer:}\vspace{-2mm}}
+\providecommand\ANSWER{\textsc{Answer:}\vspace{-2mm}}
 
-\newcommand\LATEXHELPTHREEFIVEZERO{
+\providecommand\LATEXHELPTHREEFIVEZERO{
 In the \texttt{answerlong}, you will need to enter \LaTeX\ code for
 mathematical notation.
 Some incomplete or wrong answers are included in the \texttt{answerlong}
@@ -117,7 +120,7 @@ click on Yes you are one of my students, scroll down to the Tutorials
 section and click on latex.pdf.
 }
 
-\newcommand\LATEXHELPTHREEFIVEZEROB{
+\providecommand\LATEXHELPTHREEFIVEZEROB{
 In the \texttt{answerlong}, you will need to enter \LaTeX\ code for
 mathematical notation.
 Some incomplete or wrong answers are included in the \texttt{answerlong}

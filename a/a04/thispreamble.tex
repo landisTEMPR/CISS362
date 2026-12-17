@@ -1,12 +1,12 @@
-\makeatletter
-\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
-\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
-\DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
-\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
-\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
-\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
-\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
-\makeatother
+%\makeatletter
+%\DeclareOldFontCommand{\rm}{\normalfont\rmfamily}{\mathrm}
+%\DeclareOldFontCommand{\sf}{\normalfont\sffamily}{\mathsf}
+%\DeclareOldFontCommand{\tt}{\normalfont\ttfamily}{\mathtt}
+%\DeclareOldFontCommand{\bf}{\normalfont\bfseries}{\mathbf}
+%\DeclareOldFontCommand{\it}{\normalfont\itshape}{\mathit}
+%\DeclareOldFontCommand{\sl}{\normalfont\slshape}{\@nomath\sl}
+%\DeclareOldFontCommand{\sc}{\normalfont\scshape}{\@nomath\sc}
+%\makeatother
 
 \input{myassignmentpreamble}
 \input{yliow}
@@ -22,12 +22,12 @@
 \newcommand{\cmark}{\textred{\ding{51}}}
 \newcommand{\xmark}{\textred{\ding{55}}}
 
-\newcounter{qc}
-\newcommand\nextq{
-%\newpage
-\addtocounter{qc}{1}
-Q{\theqc}.
-}
+% (already in mymacro-new.sty) \newcounter{qc}
+% (already in mymacro-new.sty) \newcommand\nextq{
+% (already in mymacro-new.sty) %\newpage
+% (already in mymacro-new.sty) \addtocounter{qc}{1}
+% (already in mymacro-new.sty) Q{\theqc}.
+% (already in mymacro-new.sty) }
 
 \DefineVerbatimEnvironment%
  {answercode}{Verbatim}
